@@ -28,6 +28,7 @@ h1,h2,p{margin:0}
 .card .outline{margin-top:12px}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 .units,.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.units{grid-template-columns:repeat(auto-fit,minmax(5rem,1fr))}
 .units div,.metrics div{background:#201e20;border-radius:8px;padding:7px 3px;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
 output{display:block;color:var(--gold);font-size:14px}
 .screen{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;height:100%;max-height:100dvh;background:var(--base)}
@@ -77,7 +78,7 @@ dialog::backdrop{background:#0009}
       <button type="button" data-karat="14" aria-pressed="false">14K</button>
     </nav>
     <div class="units"><div>每錢<output id="per-qian">Pro 功能</output></div><div>每克<output id="per-gram">Pro 功能</output></div><div>每台兩<output id="per-tael">Pro 功能</output></div></div>
-    <small>新台幣試算，以現貨金價及重量換算，未含工費。</small>
+    <small>金額為新台幣（TWD），以現貨金價及重量換算，未含工費。</small>
   </section>
   <small>現貨報價 Gold API · 匯率 ExchangeRate-API</small>
 </main>
@@ -130,7 +131,7 @@ const periods = [
   { label:"3月", days:90 }, { label:"半年", days:182 }, { label:"1年", days:365 }
 ];
 const USD = new Intl.NumberFormat("zh-TW",{style:"currency",currency:"USD",currencyDisplay:"code"});
-const TWD = new Intl.NumberFormat("zh-TW",{style:"currency",currency:"TWD",currencyDisplay:"code"});
+const amount = new Intl.NumberFormat("zh-TW",{minimumFractionDigits:2,maximumFractionDigits:2});
 const dateFormat = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
 const longDate = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:"numeric",month:"numeric",day:"numeric"});
 const prices = {};
@@ -239,7 +240,7 @@ function updateUnits() {
   });
   const gram = prices.gold?.value / 31.1034768 * exchangeRate * karat / 24;
   Object.entries({ qian:3.75, gram:1, tael:37.5 }).forEach(([unit, weight]) => {
-    element("per-" + unit).textContent = !pro ? "Pro 功能" : Number.isFinite(gram) ? TWD.format(gram * weight) : "等待報價及匯率";
+    element("per-" + unit).textContent = !pro ? "Pro 功能" : Number.isFinite(gram) ? amount.format(gram * weight) : "等待報價及匯率";
   });
 }
 document.querySelectorAll("[data-karat]").forEach(button => button.addEventListener("click", () => {
