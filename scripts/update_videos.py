@@ -35,6 +35,7 @@ TOPIC = re.compile(r"黃金(?!時段|時間|交叉|比例|年代|地段|週|周|
 CJK = re.compile(r"[\u3400-\u9fff]")
 SIMPLIFIED = re.compile(r"[价银这会涨发显资贸稳总买卖国现趋线]")
 NOW = datetime.now(timezone.utc)
+TAIPEI = ZoneInfo("Asia/Taipei")
 NAMESPACES = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 NETWORK_ERRORS = (OSError, ValueError, ET.ParseError)
 YOUTUBE_DATE_ZONE = ZoneInfo("America/Los_Angeles")
@@ -161,7 +162,7 @@ def item(video_id, title, channel, published, source):
     return {
         "id": video_id, "title": title, "channel": channel, "url": WATCH + video_id,
         "publishedAt": published.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "publishedDate": published.strftime("%Y/%m/%d"),
+        "publishedDate": published.astimezone(TAIPEI).strftime("%Y/%m/%d"),
     }
 
 
@@ -179,7 +180,7 @@ def verify(video_id, prior, atom):
         if not publish_date or not details:
             raise ValueError("YouTube publication metadata unavailable")
         title = metadata.get("title", {}).get("simpleText") or details.get("title", "")
-        published = iso(publish_date)
+        published = atom.published if atom and len(publish_date) == 10 else iso(publish_date)
         if (details.get("videoId") != video_id or details.get("channelId") not in CHANNELS
                 or metadata.get("isUnlisted") is not False or metadata.get("isShortsEligible")
                 or re.search(r'"canonicalUrl":"[^"]*/shorts/', html)
@@ -235,7 +236,9 @@ def main():
         ids = list(dict.fromkeys([*prior, *latest[:36]]))
         checked = list(pool.map(lambda video_id: verify(video_id, prior.get(video_id), atom.get(video_id)), ids))
 
-    videos = sorted((item for item in checked if item), key=lambda video: video["publishedAt"], reverse=True)[:6]
+    videos = sorted((dict(item) for item in checked if item), key=lambda video: video["publishedAt"], reverse=True)[:6]
+    for video in videos:
+        video["publishedDate"] = iso(video["publishedAt"]).astimezone(TAIPEI).strftime("%Y/%m/%d")
     if not videos:
         raise SystemExit("No fresh verified videos. Retained the previous file; clients discard expired entries.")
     if videos != previous["videos"]:

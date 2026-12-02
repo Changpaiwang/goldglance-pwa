@@ -21,7 +21,7 @@ export default [
     "channel": "MTF CHANNEL",
     "url": "https://www.youtube.com/watch?v=mg7L5jFGvok",
     "publishedAt": "2026-12-01T04:35:19Z",
-    "publishedDate": "2026/11/30"
+    "publishedDate": "2026/12/01"
   },
   {
     "id": "GaHuh729iB8",

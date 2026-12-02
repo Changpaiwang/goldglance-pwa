@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121215">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GoldGlance Pro 試看">
+<title>GoldGlance Pro 試看</title>
+<style>
+:root{color-scheme:dark;--base:#121215;--card:#1c1b1d;--line:#393335;--gold:#f3d89e;--text:#f5f0e9;--muted:#c8bfb1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--base);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:var(--text);background:#222124;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true],.primary{background:var(--gold);border-color:var(--gold);color:#221a11;font-weight:650}
+button:disabled{opacity:.55;cursor:default}
+main{max-width:700px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,p{margin:0}
+.brand{font-size:26px;letter-spacing:-.03em;color:var(--gold);margin-bottom:12px}
+.muted,small{font-size:13px;color:var(--muted)}
+#view-toggle{margin:12px 0 16px;max-width:100%}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:var(--card)}
+.card h2{font-size:18px}
+.card .price{font-size:27px;font-weight:650;font-variant-numeric:tabular-nums;margin:6px 0}
+.card .outline{margin-top:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+.units,.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.units div,.metrics div{background:#201e20;border-radius:8px;padding:7px 3px;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+output{display:block;color:var(--gold);font-size:14px}
+.screen{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;height:100%;max-height:100dvh;background:var(--base)}
+.toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.toolbar h2{font-size:16px;text-align:center;color:var(--gold)}
+.toolbar button{font-size:14px;padding-inline:8px}
+.chart-content{overflow:auto;max-width:740px;width:100%;margin:0 auto;padding:12px max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#periods button{white-space:nowrap;padding-inline:3px;font-size:14px}
+#periods button[data-locked=true]{color:var(--muted)}
+#readout{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;gap:8px}
+#readout strong{color:var(--gold);font-size:18px}
+#trend{width:100%;height:clamp(180px,33vh,330px);display:block;touch-action:none;background:#18171a;border:1px solid var(--line);border-radius:12px}
+.chart-note{display:block;margin-top:12px}
+#advanced-stage{flex:1;position:relative;min-height:0;padding-bottom:env(safe-area-inset-bottom)}
+#advanced-frame{position:absolute;width:100%;height:100%;border:0}
+#advanced-status{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;background:#121215}
+dialog{width:min(92vw,430px);border:1px solid #776043;color:var(--text);background:var(--card);border-radius:16px;padding:20px}
+dialog h2{color:var(--gold);margin-bottom:8px}
+dialog button{margin:14px 4px 0 0}
+dialog::backdrop{background:#0009}
+</style>
+</head>
+<body>
+<main id="preview-home">
+  <h1 class="brand">GoldGlance Pro 試看</h1>
+  <p class="muted">個人試看 · 切換方案不會收費</p>
+  <button id="view-toggle" type="button" aria-pressed="false">目前：免費視角 · 切換 Pro 完整解鎖</button>
+  <p id="quote-status" class="muted" role="status">正在取得即時報價…</p>
+  <button id="quote-retry" hidden type="button">重新取得報價</button>
+  <section class="card">
+    <h2>國際現貨金 <small>XAU/USD</small></h2>
+    <p class="price" id="preview-gold-price" aria-live="polite">載入中</p>
+    <button class="outline" type="button" id="preview-gold">看黃金走勢圖</button>
+  </section>
+  <section class="card">
+    <h2>國際現貨銀 <small>XAG/USD</small></h2>
+    <p class="price" id="preview-silver-price" aria-live="polite">載入中</p>
+    <button class="outline" type="button" id="preview-silver">看白銀走勢圖</button>
+  </section>
+  <section class="card">
+    <h2>Ｋ金純度換算</h2>
+    <nav id="karats" aria-label="黃金純度">
+      <button type="button" data-karat="24" aria-pressed="false">24K</button>
+      <button type="button" data-karat="22" aria-pressed="false">22K</button>
+      <button type="button" data-karat="18" aria-pressed="false">18K</button>
+      <button type="button" data-karat="14" aria-pressed="false">14K</button>
+    </nav>
+    <div class="units"><div>每錢<output id="per-qian">Pro 功能</output></div><div>每克<output id="per-gram">Pro 功能</output></div><div>每台兩<output id="per-tael">Pro 功能</output></div></div>
+    <small>新台幣試算，以現貨金價及重量換算，未含工費。</small>
+  </section>
+  <small>現貨報價 Gold API · 匯率 ExchangeRate-API</small>
+</main>
+<section id="preview-chart" class="screen" aria-labelledby="preview-chart-title" hidden>
+  <header class="toolbar">
+    <button id="preview-back" type="button">← 返回</button>
+    <h2 id="preview-chart-title"></h2>
+    <button id="show-advanced" type="button">進階 K 線</button>
+  </header>
+  <div class="chart-content">
+    <nav id="periods" aria-label="走勢期間"></nav>
+    <p id="chart-guide" class="muted">拖曳圖表查詢示範價格</p>
+    <div id="chart-data" hidden>
+      <div id="readout"><time id="point-time"></time><strong id="point-price"></strong></div>
+      <svg id="trend" viewBox="0 0 360 240" preserveAspectRatio="none" tabindex="0" role="slider" aria-label="示範曲線時間點" aria-valuemin="0" aria-valuemax="63">
+        <defs><linearGradient id="gold-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#edc878" stop-opacity=".35"/><stop offset="1" stop-color="#edc878" stop-opacity="0"/></linearGradient></defs>
+        <path d="M12 55H348 M12 110H348 M12 165H348 M12 220H348" stroke="#514139" fill="none"/>
+        <path id="trend-fill" fill="url(#gold-fill)"/>
+        <path id="trend-line" fill="none" stroke="#f1cc85" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <line id="crosshair" y1="12" y2="220" stroke="#f1cc85" stroke-dasharray="4 4"/>
+        <circle id="crosspoint" r="4" fill="#f1cc85"/>
+      </svg>
+      <div class="metrics"><div>區間漲跌<output id="move"></output></div><div>最高價<output id="high"></output></div><div>最低價<output id="low"></output></div></div>
+    </div>
+    <small class="chart-note">試看模式示範曲線（即時現貨為真實報價；接入 NT$225～285/月商用 API 後切換真實歷史點位）。圖表金額為美元／金衡盎司。</small>
+  </div>
+</section>
+<section id="preview-advanced" class="screen" aria-labelledby="advanced-title" hidden>
+  <header class="toolbar"><button id="advanced-back" type="button">← 返回</button><h2 id="advanced-title"></h2></header>
+  <div id="advanced-stage"><div id="advanced-status"><p id="advanced-message" role="status"></p><button id="advanced-retry" hidden type="button">重試</button></div></div>
+</section>
+<dialog id="preview-paywall" aria-labelledby="paywall-title">
+  <h2 id="paywall-title">解鎖 GoldGlance Pro</h2>
+  <p>Pro 會員解鎖完整 1 年歷史走勢＋Ｋ金純度換算＋零廣告。</p>
+  <p class="muted">這是功能試看，歷史為示範資料。無須登入或付款。</p>
+  <button id="unlock-preview" type="button" class="primary">試看模式一鍵體驗</button>
+  <form method="dialog" style="display:inline"><button type="submit">返回</button></form>
+</dialog>
+<script>
+"use strict";
+const element = id => document.getElementById(id);
+const home = element("preview-home"), chart = element("preview-chart"), advanced = element("preview-advanced");
+const paywall = element("preview-paywall"), svg = element("trend");
+const products = {
+  gold: { code:"XAU", symbol:"OANDA:XAUUSD", name:"國際現貨金" },
+  silver: { code:"XAG", symbol:"OANDA:XAGUSD", name:"國際現貨銀" }
+};
+const periods = [
+  { label:"24小時", days:1 }, { label:"1週", days:7 }, { label:"1月", days:30 },
+  { label:"3月", days:90 }, { label:"半年", days:182 }, { label:"1年", days:365 }
+];
+const USD = new Intl.NumberFormat("zh-TW",{style:"currency",currency:"USD",currencyDisplay:"code"});
+const TWD = new Intl.NumberFormat("zh-TW",{style:"currency",currency:"TWD",currencyDisplay:"code"});
+const dateFormat = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+const longDate = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:"numeric",month:"numeric",day:"numeric"});
+const prices = {};
+let exchangeRate, pro = false, karat = 24, metal = "gold", period = 0;
+let plotted = [], pointIndex = 0, pendingUnlock, frame, frameTimeout, navigationPending = false;
+
+class CommercialHistoryProvider {
+  getHistory({ product, interval, spot, endTime }) {
+    throw new Error("A licensed history provider is required");
+  }
+}
+
+class DemoHistoryProvider extends CommercialHistoryProvider {
+  getHistory({ product, interval, spot, endTime }) {
+    const swing = Math.min(0.25, 0.011 * Math.sqrt(interval.days));
+    const shift = (product.code === "XAU" ? 0.6 : 2) + Math.log1p(interval.days) * .44;
+    const frequency = 7 + Math.log1p(interval.days) * .85;
+    const pointCount = 64;
+    return Array.from({ length:pointCount }, (_, index) => {
+      const progress = index / (pointCount - 1);
+      const wave = Math.sin(progress * frequency + shift) * .29 + Math.sin(progress * 31 + shift) * .11 + progress * .51 - .35;
+      return {
+        time:endTime - (1 - progress) * interval.days * 86400000,
+        price:spot * (1 + swing * wave * (1 - progress))
+      };
+    });
+  }
+}
+
+const historyProvider = new DemoHistoryProvider();
+const rangeNav = element("periods");
+periods.forEach(({ label }, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.period = index;
+  button.textContent = label;
+  button.addEventListener("click", () => requirePro(index >= 3, () => { period = index; draw(); }));
+  rangeNav.append(button);
+});
+
+async function requestJson(url) {
+  const abort = new AbortController();
+  const timeout = setTimeout(() => abort.abort(), 10000);
+  try {
+    const response = await fetch(url, { signal:abort.signal, cache:"no-store" });
+    if (!response.ok) throw new Error("Source unavailable");
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function loadQuotes() {
+  element("quote-retry").hidden = true;
+  element("quote-status").textContent = "正在取得即時報價…";
+  const results = await Promise.allSettled([
+    ...Object.entries(products).map(async ([name, product]) => {
+      const data = await requestJson("https://api.gold-api.com/price/" + product.code);
+      if (!Number.isFinite(data.price) || data.price <= 0) throw new Error("Invalid spot price");
+      const time = Date.parse(data.updatedAt);
+      prices[name] = { value:data.price, time:Number.isFinite(time) ? time : Date.now() };
+      element("preview-" + name + "-price").textContent = USD.format(data.price) + "／金衡盎司";
+    }),
+    requestJson("https://open.er-api.com/v6/latest/USD").then(data => {
+      const rate = data.rates?.TWD;
+      if (!Number.isFinite(rate) || rate <= 0) throw new Error("Invalid exchange rate");
+      exchangeRate = rate;
+    })
+  ]);
+  const missing = Object.keys(products).filter(name => !prices[name]);
+  missing.forEach(name => { element("preview-" + name + "-price").textContent = "暫時無法取得"; });
+  const unavailable = results.some(result => result.status === "rejected");
+  element("quote-status").textContent = unavailable ? "部分即時資料無法取得，請檢查網路後重試。" : "已取得即時報價";
+  element("quote-retry").hidden = !unavailable;
+  updateUnits();
+  if (!chart.hidden) draw();
+}
+element("quote-retry").addEventListener("click", loadQuotes);
+
+function setPro(value) {
+  pro = value;
+  const toggle = element("view-toggle");
+  toggle.setAttribute("aria-pressed", pro);
+  toggle.textContent = pro ? "目前：Pro 完整解鎖 · 切換免費視角" : "目前：免費視角 · 切換 Pro 完整解鎖";
+  if (!pro && period >= 3) period = 0;
+  updateUnits();
+  draw();
+}
+function requirePro(locked, callback) {
+  if (!locked || pro) { callback(); return; }
+  pendingUnlock = callback;
+  paywall.showModal();
+}
+element("view-toggle").addEventListener("click", () => setPro(!pro));
+element("unlock-preview").addEventListener("click", () => {
+  const action = pendingUnlock;
+  paywall.close();
+  setPro(true);
+  action?.();
+});
+paywall.addEventListener("close", () => { pendingUnlock = undefined; });
+
+function updateUnits() {
+  document.querySelectorAll("[data-karat]").forEach(button => {
+    button.setAttribute("aria-pressed", pro && Number(button.dataset.karat) === karat);
+  });
+  const gram = prices.gold?.value / 31.1034768 * exchangeRate * karat / 24;
+  Object.entries({ qian:3.75, gram:1, tael:37.5 }).forEach(([unit, weight]) => {
+    element("per-" + unit).textContent = !pro ? "Pro 功能" : Number.isFinite(gram) ? TWD.format(gram * weight) : "等待報價及匯率";
+  });
+}
+document.querySelectorAll("[data-karat]").forEach(button => button.addEventListener("click", () => {
+  requirePro(true, () => { karat = Number(button.dataset.karat); updateUnits(); });
+}));
+
+function showPoint(index) {
+  pointIndex = Math.min(Math.max(index, 0), plotted.length - 1);
+  const point = plotted[pointIndex];
+  if (!point) return;
+  const date = (periods[period].days <= 7 ? dateFormat : longDate).format(point.time);
+  element("point-time").textContent = date;
+  element("point-price").textContent = USD.format(point.price);
+  svg.setAttribute("aria-valuenow", pointIndex);
+  svg.setAttribute("aria-valuetext", date + " " + USD.format(point.price));
+  ["x1","x2"].forEach(key => element("crosshair").setAttribute(key, point.x));
+  element("crosspoint").setAttribute("cx", point.x);
+  element("crosspoint").setAttribute("cy", point.y);
+}
+
+function draw() {
+  Array.from(rangeNav.children).forEach((button, index) => {
+    button.setAttribute("aria-pressed", period === index);
+    button.dataset.locked = !pro && index >= 3;
+    button.setAttribute("aria-label", periods[index].label + (!pro && index >= 3 ? "，Pro 功能" : ""));
+    button.textContent = periods[index].label + (!pro && index >= 3 ? " 🔒" : "");
+  });
+  const spot = prices[metal];
+  element("chart-data").hidden = !spot;
+  element("chart-guide").textContent = spot ? "拖曳圖表查詢示範價格" : "等待即時報價，取得報價後才會顯示示範曲線。";
+  if (!spot) return;
+  const history = historyProvider.getHistory({product:products[metal],interval:periods[period],spot:spot.value,endTime:spot.time});
+  const values = history.map(point => point.price);
+  const high = Math.max(...values), low = Math.min(...values);
+  const spread = Math.max(high - low, spot.value * .001);
+  plotted = history.map((point, index) => ({...point,x:12 + index * 336 / (history.length - 1),y:206 - (point.price - low) / spread * 178}));
+  const path = plotted.map(({x,y}, index) => (index ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join(" ");
+  element("trend-line").setAttribute("d", path);
+  element("trend-fill").setAttribute("d", path + " L348 220 L12 220 Z");
+  const change = (values.at(-1) / values[0] - 1) * 100;
+  element("move").textContent = (change >= 0 ? "+" : "") + change.toFixed(2) + "%";
+  element("high").textContent = USD.format(high);
+  element("low").textContent = USD.format(low);
+  showPoint(history.length - 1);
+}
+
+function scrub(event) {
+  const box = svg.getBoundingClientRect();
+  const proportion = ((event.clientX - box.left) / box.width * 360 - 12) / 336;
+  showPoint(Math.round(proportion * (plotted.length - 1)));
+}
+svg.addEventListener("pointerdown", event => { svg.setPointerCapture(event.pointerId); scrub(event); });
+svg.addEventListener("pointermove", event => { if (svg.hasPointerCapture(event.pointerId)) scrub(event); });
+svg.addEventListener("keydown", event => {
+  const target = {ArrowLeft:pointIndex-1,ArrowRight:pointIndex+1,Home:0,End:plotted.length-1}[event.key];
+  if (target !== undefined) { event.preventDefault(); showPoint(target); }
+});
+
+function showScreen() {
+  navigationPending = false;
+  if (paywall.open) paywall.close();
+  const screen = history.state?.goldglancePreview;
+  const active = screen?.layer;
+  home.hidden = Boolean(active);
+  chart.hidden = active !== "chart";
+  advanced.hidden = active !== "advanced";
+  if (active) metal = screen.metal;
+  if (active === "chart") {
+    element("preview-chart-title").textContent = products[metal].name;
+    draw();
+    element("preview-back").focus({preventScroll:true});
+  }
+  if (active === "advanced") {
+    element("advanced-title").textContent = products[metal].name + " K 線";
+    startAdvanced();
+    element("advanced-back").focus({preventScroll:true});
+  } else {
+    clearFrame();
+  }
+}
+function openLayer(layer) {
+  history.pushState({goldglancePreview:{layer,metal}}, "");
+  showScreen();
+}
+window.previewBack = () => {
+  if (paywall.open) { paywall.close(); return true; }
+  if (!history.state?.goldglancePreview) return false;
+  if (!navigationPending) { navigationPending = true; history.back(); }
+  return true;
+};
+window.addEventListener("popstate", showScreen);
+window.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !paywall.open && window.previewBack()) event.preventDefault();
+});
+Object.keys(products).forEach(name => element("preview-" + name).addEventListener("click", () => {
+  metal = name;
+  period = 0;
+  openLayer("chart");
+}));
+element("preview-back").addEventListener("click", window.previewBack);
+element("advanced-back").addEventListener("click", window.previewBack);
+element("show-advanced").addEventListener("click", () => openLayer("advanced"));
+
+function clearFrame() {
+  clearTimeout(frameTimeout);
+  frame?.remove();
+  frame = undefined;
+}
+function chartState(message, retry) {
+  element("advanced-message").textContent = message;
+  element("advanced-retry").hidden = !retry;
+  element("advanced-status").hidden = false;
+}
+function failAdvanced() {
+  clearFrame();
+  chartState("無法載入進階 K 線，請檢查網路後重試。",true);
+}
+function startAdvanced() {
+  clearFrame();
+  if (!navigator.onLine) { failAdvanced(); return; }
+  chartState("正在載入進階 K 線…", false);
+  const options = JSON.stringify({autosize:true,symbol:products[metal].symbol,interval:"D",timezone:"Asia/Taipei",theme:"dark",style:"1",locale:"zh_TW",allow_symbol_change:false,backgroundColor:"#121215"});
+  frame = document.createElement("iframe");
+  frame.id = "advanced-frame";
+  frame.title = "TradingView 互動 K 線";
+  frame.referrerPolicy = "no-referrer";
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+  frame.srcdoc = `<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{height:100%;margin:0;background:#121215;color-scheme:dark;font:12px system-ui}.tradingview-widget-container{height:100%}.tradingview-widget-container__widget{height:calc(100% - 28px)}.tradingview-widget-copyright{height:28px;display:grid;place-items:center}.blue-text{color:#aec3f6}</style>
+<script>
+const watch=new MutationObserver(()=>{const chart=document.querySelector("iframe");if(!chart)return;watch.disconnect();chart.addEventListener("load",()=>parent.postMessage("preview-widget-loaded","*"),{once:true});});watch.observe(document.documentElement,{childList:true,subtree:true});
+addEventListener("error",event=>{if(event.target.id==="tv")parent.postMessage("preview-widget-error","*");},true);
+<\/script>
+<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
+<script id="tv" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>${options}<\/script></div></html>`;
+  element("advanced-stage").prepend(frame);
+  frameTimeout = setTimeout(failAdvanced, 15000);
+}
+element("advanced-retry").addEventListener("click", startAdvanced);
+window.addEventListener("message", event => {
+  if (!frame || event.source !== frame.contentWindow) return;
+  if (event.data === "preview-widget-error") failAdvanced();
+  if (event.data === "preview-widget-loaded") {
+    clearTimeout(frameTimeout);
+    element("advanced-status").hidden = true;
+  }
+});
+setPro(false);
+showScreen();
+loadQuotes();
+</script>
+</body>
+</html>

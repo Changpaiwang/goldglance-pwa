@@ -3,8 +3,8 @@ import bundledVideos from "./videos.js";
 const translations = {
   "zh-TW": {
     "approx_value": "約 %1$s / %2$s",
-    "chart_external_note": "在 TradingView 查看公開 K 線",
-    "chart_link": "看走勢圖 ↗",
+    "chart_external_note": "由 TradingView 提供的互動 K 線",
+    "chart_link": "看走勢圖",
     "convert": "換算",
     "converter_disclaimer": "換算結果僅供參考，不代表官方或銀行牌價。",
     "converter_subtitle": "以實際接通的國際現貨與匯率計算",
@@ -47,12 +47,17 @@ const translations = {
     "unit_tael": "台兩",
     "refreshing": "更新中…",
     "invalid_range": "重量超出可換算範圍",
-    "tabs": "分頁"
+    "tabs": "分頁",
+    "overlay_back": "← 返回",
+    "chart_loading": "正在載入走勢圖…",
+    "chart_error": "無法載入走勢圖，請檢查網路後重試。",
+    "chart_retry": "重試",
+    "policy_open": "開啟隱私政策網站"
   },
   "zh-CN": {
     "approx_value": "约 %1$s／%2$s",
-    "chart_external_note": "在 TradingView 查看公开 K 线",
-    "chart_link": "查看走势图 ↗",
+    "chart_external_note": "由 TradingView 提供的互动 K 线",
+    "chart_link": "查看走势图",
     "convert": "换算",
     "converter_disclaimer": "换算结果仅供参考，不代表官方或银行报价。",
     "converter_subtitle": "根据已接入的国际现货报价和汇率计算",
@@ -95,12 +100,17 @@ const translations = {
     "unit_tael": "台湾两",
     "refreshing": "更新中…",
     "invalid_range": "重量超出可换算范围",
-    "tabs": "标签页"
+    "tabs": "标签页",
+    "overlay_back": "← 返回",
+    "chart_loading": "正在加载走势图…",
+    "chart_error": "无法加载走势图，请检查网络后重试。",
+    "chart_retry": "重试",
+    "policy_open": "打开隐私政策网站"
   },
   "en": {
     "approx_value": "Approx. %1$s per %2$s",
-    "chart_external_note": "Opens the public candlestick chart on TradingView",
-    "chart_link": "View chart ↗",
+    "chart_external_note": "Interactive candlesticks by TradingView",
+    "chart_link": "View chart",
     "convert": "Convert",
     "converter_disclaimer": "Estimates are for reference only. Official and bank quotes may differ.",
     "converter_subtitle": "Uses global spot prices and exchange rates from connected sources",
@@ -143,12 +153,17 @@ const translations = {
     "unit_tael": "Taiwan tael (37.5 g)",
     "refreshing": "Refreshing…",
     "invalid_range": "Weight is outside the supported range",
-    "tabs": "Tabs"
+    "tabs": "Tabs",
+    "overlay_back": "← Back",
+    "chart_loading": "Loading chart…",
+    "chart_error": "The chart could not load. Check your connection and try again.",
+    "chart_retry": "Retry",
+    "policy_open": "Open privacy policy website"
   },
   "ar": {
     "approx_value": "نحو %1$s لكل %2$s",
-    "chart_external_note": "يفتح مخطط الشموع العام على TradingView",
-    "chart_link": "عرض الرسم البياني ↗",
+    "chart_external_note": "مخطط شموع تفاعلي من TradingView",
+    "chart_link": "عرض الرسم البياني",
     "convert": "التحويل",
     "converter_disclaimer": "نتائج التحويل مرجعية فقط، وقد تختلف عن الأسعار الرسمية وأسعار البنوك.",
     "converter_subtitle": "الحساب باستخدام الأسعار الفورية العالمية وأسعار الصرف الواردة من مصادر البيانات",
@@ -191,12 +206,17 @@ const translations = {
     "unit_tael": "تايل تايواني (٣٧٫٥ غ)",
     "refreshing": "جارٍ التحديث…",
     "invalid_range": "الوزن خارج النطاق المدعوم",
-    "tabs": "علامات التبويب"
+    "tabs": "علامات التبويب",
+    "overlay_back": "→ رجوع",
+    "chart_loading": "جارٍ تحميل الرسم البياني…",
+    "chart_error": "تعذّر تحميل الرسم البياني. تحقّق من الاتصال ثم أعد المحاولة.",
+    "chart_retry": "إعادة المحاولة",
+    "policy_open": "فتح موقع سياسة الخصوصية"
   },
   "hi": {
     "approx_value": "लगभग %1$s प्रति %2$s",
-    "chart_external_note": "TradingView पर सार्वजनिक कैंडलस्टिक चार्ट खोलता है",
-    "chart_link": "चार्ट देखें ↗",
+    "chart_external_note": "TradingView का इंटरैक्टिव कैंडलस्टिक चार्ट",
+    "chart_link": "चार्ट देखें",
     "convert": "रूपांतरण",
     "converter_disclaimer": "रूपांतरण केवल संदर्भ के लिए है। आधिकारिक और बैंक भाव अलग हो सकते हैं।",
     "converter_subtitle": "उपलब्ध वैश्विक हाजिर भाव और विनिमय दरों के आधार पर गणना",
@@ -239,12 +259,17 @@ const translations = {
     "unit_tael": "ताइवानी टेल (37.5 ग्राम)",
     "refreshing": "अपडेट हो रहा है…",
     "invalid_range": "वज़न समर्थित सीमा से बाहर है",
-    "tabs": "टैब"
+    "tabs": "टैब",
+    "overlay_back": "← वापस",
+    "chart_loading": "चार्ट लोड हो रहा है…",
+    "chart_error": "चार्ट लोड नहीं हो सका। कनेक्शन जाँचकर फिर कोशिश करें।",
+    "chart_retry": "फिर कोशिश करें",
+    "policy_open": "गोपनीयता नीति की वेबसाइट खोलें"
   },
   "id": {
     "approx_value": "Sekitar %1$s per %2$s",
-    "chart_external_note": "Membuka grafik candlestick publik di TradingView",
-    "chart_link": "Lihat grafik ↗",
+    "chart_external_note": "Grafik candlestick interaktif oleh TradingView",
+    "chart_link": "Lihat grafik",
     "convert": "Konversi",
     "converter_disclaimer": "Hasil konversi hanya sebagai acuan. Harga resmi dan harga bank dapat berbeda.",
     "converter_subtitle": "Dihitung dari harga spot global dan kurs yang diperoleh dari sumber data",
@@ -287,12 +312,17 @@ const translations = {
     "unit_tael": "Tael Taiwan (37,5 g)",
     "refreshing": "Memperbarui…",
     "invalid_range": "Berat di luar rentang yang didukung",
-    "tabs": "Tab"
+    "tabs": "Tab",
+    "overlay_back": "← Kembali",
+    "chart_loading": "Memuat grafik…",
+    "chart_error": "Grafik tidak dapat dimuat. Periksa koneksi lalu coba lagi.",
+    "chart_retry": "Coba lagi",
+    "policy_open": "Buka situs kebijakan privasi"
   },
   "ja": {
     "approx_value": "約 %1$s／%2$s",
-    "chart_external_note": "TradingViewで公開ローソク足チャートを開きます",
-    "chart_link": "チャートを見る ↗",
+    "chart_external_note": "TradingView のインタラクティブなローソク足チャート",
+    "chart_link": "チャートを見る",
     "convert": "換算",
     "converter_disclaimer": "換算結果は参考値です。公表価格や銀行の提示価格とは異なる場合があります。",
     "converter_subtitle": "取得した国際スポット価格と為替レートで計算します",
@@ -335,12 +365,17 @@ const translations = {
     "unit_tael": "台湾両（37.5 g）",
     "refreshing": "更新中…",
     "invalid_range": "換算できる重量の範囲を超えています",
-    "tabs": "タブ"
+    "tabs": "タブ",
+    "overlay_back": "← 戻る",
+    "chart_loading": "チャートを読み込み中…",
+    "chart_error": "チャートを読み込めませんでした。接続を確認して再試行してください。",
+    "chart_retry": "再試行",
+    "policy_open": "プライバシーポリシーのサイトを開く"
   },
   "th": {
     "approx_value": "ประมาณ %1$s ต่อ %2$s",
-    "chart_external_note": "เปิดกราฟแท่งเทียนสาธารณะบน TradingView",
-    "chart_link": "ดูกราฟ ↗",
+    "chart_external_note": "กราฟแท่งเทียนแบบโต้ตอบจาก TradingView",
+    "chart_link": "ดูกราฟ",
     "convert": "แปลงราคา",
     "converter_disclaimer": "ผลการคำนวณใช้เป็นข้อมูลอ้างอิง ราคาอย่างเป็นทางการและราคาของธนาคารอาจแตกต่างกัน",
     "converter_subtitle": "คำนวณจากราคาสปอตโลกและอัตราแลกเปลี่ยนที่ได้รับจากแหล่งข้อมูล",
@@ -383,12 +418,17 @@ const translations = {
     "unit_tael": "ตำลึงไต้หวัน (37.5 กรัม)",
     "refreshing": "กำลังอัปเดต…",
     "invalid_range": "น้ำหนักเกินช่วงที่รองรับ",
-    "tabs": "แท็บ"
+    "tabs": "แท็บ",
+    "overlay_back": "← กลับ",
+    "chart_loading": "กำลังโหลดกราฟ…",
+    "chart_error": "โหลดกราฟไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองใหม่",
+    "chart_retry": "ลองใหม่",
+    "policy_open": "เปิดเว็บไซต์นโยบายความเป็นส่วนตัว"
   },
   "tr": {
     "approx_value": "%2$s başına yaklaşık %1$s",
-    "chart_external_note": "TradingView’de herkese açık mum grafiğini açar",
-    "chart_link": "Grafiği görüntüle ↗",
+    "chart_external_note": "TradingView etkileşimli mum grafiği",
+    "chart_link": "Grafiği görüntüle",
     "convert": "Dönüştür",
     "converter_disclaimer": "Dönüştürme sonucu yalnızca bilgi amaçlıdır. Resmî fiyatlar ve banka fiyatları farklı olabilir.",
     "converter_subtitle": "Küresel spot fiyatlar ve veri kaynağından alınan döviz kurlarıyla hesaplanır",
@@ -431,12 +471,17 @@ const translations = {
     "unit_tael": "Tayvan taeli (37,5 g)",
     "refreshing": "Güncelleniyor…",
     "invalid_range": "Ağırlık desteklenen aralığın dışında",
-    "tabs": "Sekmeler"
+    "tabs": "Sekmeler",
+    "overlay_back": "← Geri",
+    "chart_loading": "Grafik yükleniyor…",
+    "chart_error": "Grafik yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "chart_retry": "Tekrar dene",
+    "policy_open": "Gizlilik politikası sitesini aç"
   },
   "vi": {
     "approx_value": "Khoảng %1$s mỗi %2$s",
-    "chart_external_note": "Mở biểu đồ nến công khai trên TradingView",
-    "chart_link": "Xem biểu đồ ↗",
+    "chart_external_note": "Biểu đồ nến tương tác của TradingView",
+    "chart_link": "Xem biểu đồ",
     "convert": "Quy đổi",
     "converter_disclaimer": "Kết quả quy đổi chỉ để tham khảo và có thể khác giá niêm yết chính thức hoặc của ngân hàng.",
     "converter_subtitle": "Tính theo giá giao ngay quốc tế và tỷ giá từ nguồn dữ liệu",
@@ -479,7 +524,12 @@ const translations = {
     "unit_tael": "Lạng Đài Loan (37,5 g)",
     "refreshing": "Đang cập nhật…",
     "invalid_range": "Trọng lượng ngoài phạm vi hỗ trợ",
-    "tabs": "Thẻ"
+    "tabs": "Thẻ",
+    "overlay_back": "← Quay lại",
+    "chart_loading": "Đang tải biểu đồ…",
+    "chart_error": "Không tải được biểu đồ. Hãy kiểm tra kết nối rồi thử lại.",
+    "chart_retry": "Thử lại",
+    "policy_open": "Mở trang chính sách quyền riêng tư"
   }
 };
 
@@ -747,3 +797,152 @@ if ("serviceWorker" in navigator) {
     // The quote and converter views remain available online without a service worker.
   });
 }
+
+const detail = $("detail-overlay");
+const detailContent = $("detail-content");
+const detailStatus = $("detail-status");
+const chartLocales = { "zh-TW": "zh_TW", "zh-CN": "zh_CN", id: "id_ID", ar: "ar_AE", hi: "in" };
+const details = {
+  gold: { trigger: $("gold-chart"), symbol: "OANDA:XAUUSD", title: labels.spot_gold + " · XAU/USD" },
+  silver: { trigger: $("silver-chart"), symbol: "OANDA:XAGUSD", title: labels.spot_silver + " · XAG/USD" },
+  privacy: { trigger: $("privacy-link"), title: labels.privacy_policy }
+};
+let currentDetail;
+let detailFrame;
+let chartTimeout;
+let detailClosing = false;
+let detailScroll = 0;
+let previousRestoration = "auto";
+
+function clearDetailFrame() {
+  clearTimeout(chartTimeout);
+  detailFrame?.remove();
+  detailFrame = null;
+}
+
+function showChartStatus(message, retry) {
+  $("detail-message").textContent = message;
+  $("detail-retry").hidden = !retry;
+  detailStatus.hidden = false;
+}
+
+function chartDocument(symbol) {
+  const config = JSON.stringify({
+    autosize: true, symbol, interval: "D", timezone: "Asia/Taipei",
+    theme: "dark", style: "1", locale: chartLocales[locale] ?? locale,
+    allow_symbol_change: false, hide_top_toolbar: false, backgroundColor: "#101114"
+  });
+  return `<!doctype html><html lang="${locale}"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{height:100%;margin:0;background:#101114;color:#d5d5d5;font:12px system-ui;color-scheme:dark}
+.tradingview-widget-container{height:100%}.tradingview-widget-container__widget{height:calc(100% - 32px)}
+.tradingview-widget-copyright{height:32px;display:grid;place-items:center}.blue-text{color:#8aafff}
+</style>
+<script>
+const observe = new MutationObserver(() => {
+  const frame = document.querySelector(".tradingview-widget-container iframe");
+  if (!frame) return;
+  observe.disconnect();
+  frame.addEventListener("load", () => { parent.postMessage("goldglance-chart-loaded","*"); }, {once:true});
+});
+observe.observe(document.documentElement, {childList:true, subtree:true});
+addEventListener("error", event=>{
+  if(event.target.id==="advanced-chart") parent.postMessage("goldglance-chart-error","*");
+},true);
+</script>
+<div class="tradingview-widget-container">
+<div class="tradingview-widget-container__widget"></div>
+<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
+<script id="advanced-chart" type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>${config}</script>
+</div></html>`;
+}
+
+function failChart() {
+  clearDetailFrame();
+  showChartStatus(labels.chart_error, true);
+}
+
+function loadDetail() {
+  clearDetailFrame();
+  detailStatus.hidden = true;
+  const { title, symbol, trigger } = details[currentDetail];
+  if (symbol && !navigator.onLine) {
+    failChart();
+    return;
+  }
+  detailFrame = document.createElement("iframe");
+  detailFrame.className = "detail-frame";
+  detailFrame.title = title;
+  detailFrame.referrerPolicy = "no-referrer";
+  if (symbol) {
+    showChartStatus(labels.chart_loading, false);
+    detailFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+    detailFrame.setAttribute("aria-hidden", "true");
+    detailFrame.srcdoc = chartDocument(symbol);
+    chartTimeout = setTimeout(failChart, 14000);
+  } else {
+    detailFrame.setAttribute("sandbox", "allow-same-origin");
+    detailFrame.src = trigger.href;
+  }
+  detailContent.prepend(detailFrame);
+}
+
+function syncDetail() {
+  const next = history.state?.goldglanceOverlay;
+  if (next === currentDetail) return;
+  const previous = currentDetail;
+  currentDetail = Object.hasOwn(details, next) ? next : undefined;
+  if (!currentDetail) {
+    detailClosing = false;
+    clearDetailFrame();
+    if (detail.open) detail.close();
+    if (previous) {
+      details[previous].trigger.focus({ preventScroll: true });
+      window.scrollTo(0, detailScroll);
+      history.scrollRestoration = previousRestoration;
+    }
+    return;
+  }
+  const { title, trigger, symbol } = details[currentDetail];
+  detailScroll = history.state?.goldglanceScroll ?? window.scrollY;
+  $("detail-title").textContent = title;
+  const external = $("detail-external");
+  external.hidden = false;
+  external.setAttribute("aria-label", symbol ? "TradingView ↗" : labels.policy_open);
+  external.href = symbol
+    ? "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(symbol)
+    : trigger.href;
+  if (!detail.open) detail.showModal();
+  loadDetail();
+}
+
+function closeDetail() {
+  if (!detail.open || detailClosing) return;
+  detailClosing = true;
+  history.back();
+}
+
+for (const [key, { trigger }] of Object.entries(details)) {
+  trigger.addEventListener("click", event => {
+    event.preventDefault();
+    if (detail.open) return;
+    previousRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    history.pushState({ ...history.state, goldglanceOverlay: key, goldglanceScroll: window.scrollY }, "");
+    syncDetail();
+  });
+}
+$("detail-back").addEventListener("click", closeDetail);
+$("detail-retry").addEventListener("click", loadDetail);
+detail.addEventListener("cancel", event => { event.preventDefault(); closeDetail(); });
+window.addEventListener("popstate", syncDetail);
+window.addEventListener("message", event => {
+  if (event.source !== detailFrame?.contentWindow || !details[currentDetail]?.symbol) return;
+  if (event.data === "goldglance-chart-loaded") {
+    clearTimeout(chartTimeout);
+    detailFrame.removeAttribute("aria-hidden");
+    detailStatus.hidden = true;
+  }
+  if (event.data === "goldglance-chart-error") failChart();
+});
+syncDetail();
