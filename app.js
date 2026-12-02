@@ -1,5 +1,6 @@
 import baseline from "./baseline.js";
 import bundledVideos from "./videos.js";
+import { initHistory } from "./history.js";
 
 const $ = id => document.getElementById(id);
 const currencies = Object.keys(baseline.FX.rates);
@@ -97,6 +98,19 @@ function renderConverter() {
   $("converter-fx").textContent = fxSource();
 }
 
+const historyChart = initHistory({
+  find: $, load, save,
+  pricing: () => {
+    const unit = units[$("market-unit").value];
+    const currency = $("market-currency").value;
+    const rate = quotes.FX.rates[currency];
+    return {
+      label: currency + "／" + unit.label + (currency === "USD" ? "" : " · 依目前匯率換算"),
+      format: value => formatMoney(value * unit.grams / units.ounce.grams * rate, currency)
+    };
+  }
+});
+
 function renderMarket() {
   const unit = $("market-unit").value;
   const currency = $("market-currency").value;
@@ -107,6 +121,7 @@ function renderMarket() {
   $("silver-source").textContent = quoteSource("XAG");
   $("local-price").textContent = "約 " + formatMoney(amount("XAU", 1, 1, unit, currency), currency) + " / " + units[unit].label;
   $("market-fx").textContent = fxSource();
+  historyChart.render();
 }
 
 async function fetchQuote(key, signal) {
@@ -139,7 +154,8 @@ async function refresh() {
       try {
         await Promise.allSettled([
           ...Object.keys(endpoints).map(key => fetchQuote(key, controller.signal)),
-          fetchVideos(controller.signal)
+          fetchVideos(controller.signal),
+          historyChart.update(controller.signal)
         ]);
       } finally {
         clearTimeout(timeout);

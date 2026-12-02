@@ -29,11 +29,13 @@
           <div class="select"><select id="market-currency" aria-label="行情幣別"></select></div>
           <div class="select"><select id="market-unit" aria-label="行情重量單位"></select></div>
         </div>
-        <article class="card gold">
+        <article class="card gold history-card">
           <h2>國際現貨金</h2>
           <p class="meta">XAU / USD · 美元／盎司</p>
           <p id="gold-price" class="price"></p>
           <p id="gold-source" class="meta"></p>
+          <p id="gold-change" class="market-change" hidden></p>
+          <button id="gold-history" class="history-toggle" type="button" aria-expanded="false" aria-controls="history-panel">歷史走勢 <span aria-hidden="true">▾</span></button>
           <div class="local">
             <h3>當地換算參考</h3>
             <p id="local-price" class="local-price" aria-live="polite"></p>
@@ -43,11 +45,13 @@
         </article>
         <h2 class="section-title">其他參考</h2>
         <div class="secondary">
-          <article class="card">
+          <article class="card history-card">
             <h3>國際現貨銀</h3>
             <p class="meta">XAG / USD · 美元／盎司</p>
             <p id="silver-price" class="secondary-price"></p>
             <p id="silver-source" class="meta"></p>
+            <p id="silver-change" class="market-change" hidden></p>
+            <button id="silver-history" class="history-toggle" type="button" aria-expanded="false" aria-controls="history-panel">歷史走勢 <span aria-hidden="true">▾</span></button>
           </article>
           <article class="card">
             <h3>金銀比</h3>
@@ -55,6 +59,41 @@
             <p class="meta">盎司金 ÷ 盎司銀</p>
           </article>
         </div>
+        <section id="history-panel" class="card history-panel" aria-labelledby="history-title" hidden>
+          <header class="history-heading">
+            <h2 id="history-title"></h2>
+            <p id="history-unit" class="meta"></p>
+          </header>
+          <div class="periods" role="group" aria-label="走勢期間">
+            <button type="button" data-period="week" aria-pressed="false">1週</button>
+            <button type="button" data-period="month" aria-pressed="true">1月</button>
+            <button type="button" data-period="quarter" aria-pressed="false">3月</button>
+            <button type="button" data-period="year" aria-pressed="false">1年</button>
+          </div>
+          <p id="history-status" class="meta" role="status">正在讀取歷史收盤資料…</p>
+          <div id="history-data" hidden>
+            <p id="history-selection" class="history-selection" aria-live="polite"></p>
+            <svg id="history-plot" viewBox="0 0 320 160" tabindex="0" role="img"
+              aria-label="金銀收盤價走勢。點按或滑動查看單日，鍵盤可用左右方向鍵。">
+              <path id="history-grid" d="M12 16H308 M12 74H308 M12 132H308"></path>
+              <path id="history-area"></path>
+              <path id="history-line"></path>
+              <line id="history-guide" y1="16" y2="132"></line>
+              <circle id="history-dot" r="4"></circle>
+              <text id="history-start" x="12" y="153"></text>
+              <text id="history-end" x="308" y="153" text-anchor="end"></text>
+            </svg>
+            <dl class="history-stats">
+              <div><dt>區間最高</dt><dd id="history-high"></dd></div>
+              <div><dt>區間最低</dt><dd id="history-low"></dd></div>
+              <div><dt>區間漲跌幅</dt><dd id="history-change"></dd></div>
+            </dl>
+          </div>
+          <footer class="history-footer">
+            <p class="meta">歷史走勢為國際期貨日收盤參考，非官方或銀行牌價。</p>
+            <a id="history-external" class="outline" href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener noreferrer">看完整專業 K 線 ↗</a>
+          </footer>
+        </section>
         <div class="notes">
           <p>國際現貨參考價，非官方或銀行牌價。</p>
           <p>金銀報價由 gold-api.com 提供。<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">匯率由 ExchangeRate-API 提供</a>。</p>

@@ -135,3 +135,54 @@ button, .outline { min-height: 44px; touch-action: manipulation; cursor: pointer
 }
 .dock button[aria-pressed="true"] { color: var(--gold); background: #292316; font-weight: 700; }
 html { scroll-padding-bottom: calc(var(--nav-height) + 12px); }
+
+.history-card { cursor: pointer; }
+.history-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+.history-toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+.market-change { margin-top: 6px; font-size: 13px; font-weight: 680; }
+[data-direction="up"] { color: #a8d3b9; }
+[data-direction="down"] { color: #f0a6a2; }
+.history-panel {
+  margin: 9px 0 12px;
+  border-color: var(--gold-border);
+  background: #101318;
+}
+.history-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.periods, .history-stats { display: grid; gap: 6px; margin: 12px 0 10px; }
+.periods { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.periods button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 14px;
+}
+.periods button[aria-pressed="true"] { border-color: var(--gold-border); background: #292316; color: var(--gold); }
+.history-selection { color: var(--gold); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#history-plot { display: block; width: 100%; height: auto; margin-top: 3px; touch-action: pan-y; cursor: crosshair; }
+#history-grid, #history-guide { fill: none; stroke: var(--line); stroke-width: 1; }
+#history-guide { stroke: var(--gold-border); stroke-dasharray: 3 3; }
+#history-line { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; }
+#history-area { fill: #d4af6a16; }
+#history-dot { fill: var(--gold); stroke: #101318; stroke-width: 1.5; }
+#history-plot text { fill: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.history-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.history-stats > div { padding: 8px 5px; border-top: 1px solid var(--line); }
+.history-stats dt { color: var(--muted); font-size: 12px; }
+.history-stats dd { margin: 2px 0 0; font-size: 14px; font-weight: 730; overflow-wrap: anywhere; }
+.history-footer { display: grid; gap: 7px; }
+.history-footer .outline { justify-self: end; font-size: 13px; }
