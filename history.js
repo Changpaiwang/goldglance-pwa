@@ -1,4 +1,4 @@
-const periods = { week: { days: 7 }, month: { months: 1 }, quarter: { months: 3 }, year: { months: 12 } };
+const periods = { week: { days: 7 }, month: { months: 1 }, quarter: { months: 3 }, halfYear: { months: 6 }, year: { months: 12 } };
 const instruments = {
   xau: { card: "gold", title: "黃金歷史走勢", url: "https://www.tradingview.com/symbols/XAUUSD/" },
   xag: { card: "silver", title: "白銀歷史走勢", url: "https://www.tradingview.com/symbols/XAGUSD/" }
@@ -12,6 +12,19 @@ function validSeries(rows) {
     row && /^\d{4}-\d{2}-\d{2}$/.test(row.d) && Number.isFinite(row.c) && row.c > 0 &&
     (index === 0 || row.d > rows[index - 1].d));
 }
+
+function validIntraday(rows) {
+  return Array.isArray(rows) && rows.length >= 2 && rows.every((row, index) =>
+    row && Number.isSafeInteger(row.t) && row.t > 0 && Number.isFinite(row.c) && row.c > 0 &&
+    (index === 0 || row.t > rows[index - 1].t)) && rows.at(-1).t - rows[0].t <= 86400;
+}
+
+const intradayTime = new Intl.DateTimeFormat("zh-TW", {
+  timeZone: "Asia/Taipei", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+const timeLabel = row => row.t ? intradayTime.format(new Date(row.t * 1000)) : row.d;
+const epoch = row => row.t ? row.t * 1000 : Date.parse(row.d);
 
 function rangeStart(last, period) {
   const [year, month, day] = last.split("-").map(Number);
@@ -40,7 +53,7 @@ export function initHistory({ find, load, save, pricing }) {
     if (!points.length) return;
     selected = Math.max(0, Math.min(points.length - 1, index));
     const point = points[selected];
-    find("history-selection").textContent = point.d + " · " + pricing().format(point.c);
+    find("history-selection").textContent = timeLabel(point) + " · " + pricing().format(point.c);
     find("history-dot").setAttribute("cx", point.x);
     find("history-dot").setAttribute("cy", point.y);
     find("history-guide").setAttribute("x1", point.x);
@@ -60,11 +73,12 @@ export function initHistory({ find, load, save, pricing }) {
     }
 
     if (!active) return;
-    const rows = data?.[active];
-    const hasData = validSeries(rows);
+    const intraday = period === "day";
+    const rows = intraday ? data?.intraday?.[active] : data?.[active];
+    const hasData = intraday ? validIntraday(rows) : validSeries(rows);
     find("history-data").hidden = !hasData;
     find("history-status").hidden = hasData;
-    find("history-status").textContent = loading ? "正在讀取歷史收盤資料…" : "暫無歷史資料，連線後可按更新。";
+    find("history-status").textContent = loading ? "正在讀取歷史期貨資料…" : "暫無歷史資料，連線後可按更新。";
     const prices = pricing();
     find("history-unit").textContent = prices.label;
     if (!hasData) {
@@ -72,30 +86,30 @@ export function initHistory({ find, load, save, pricing }) {
       return;
     }
 
-    const last = rows.at(-1).d;
-    const start = rangeStart(last, periods[period]);
-    const visible = rows.filter(row => Date.parse(row.d) >= start.getTime());
-    const first = visible[0].d;
-    const from = Date.parse(first);
-    const width = Date.parse(last) - from;
+    const last = rows.at(-1);
+    const start = intraday ? last.t * 1000 - 86400000 : +rangeStart(last.d, periods[period]);
+    const visible = rows.filter(row => epoch(row) >= start);
+    const first = visible[0];
+    const from = epoch(first);
+    const width = epoch(last) - from;
     const values = visible.map(row => row.c);
     const high = Math.max(...values);
     const low = Math.min(...values);
-    const previousDate = points[selected]?.d;
+    const previousTime = points[selected] && epoch(points[selected]);
     points = visible.map(row => ({
       ...row,
-      x: width ? 12 + 296 * (Date.parse(row.d) - from) / width : 160,
+      x: width ? 12 + 296 * (epoch(row) - from) / width : 160,
       y: high === low ? 74 : 132 - 116 * (row.c - low) / (high - low)
     }));
     const line = points.map(({x, y}, i) => (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2)).join(" ");
     find("history-line").setAttribute("d", line);
     find("history-area").setAttribute("d", line + " L" + points.at(-1).x + " 132 L" + points[0].x + " 132 Z");
-    find("history-start").textContent = first;
-    find("history-end").textContent = first === last ? "" : last;
+    find("history-start").textContent = timeLabel(first);
+    find("history-end").textContent = first === last ? "" : timeLabel(last);
     find("history-high").textContent = prices.format(high);
     find("history-low").textContent = prices.format(low);
     setChange(find("history-change"), visible.at(-1).c / visible[0].c - 1);
-    const previous = points.findIndex(point => point.d === previousDate);
+    const previous = points.findIndex(point => epoch(point) === previousTime);
     selectPoint(previous >= 0 ? previous : points.length - 1);
   }
 
@@ -162,6 +176,11 @@ export function initHistory({ find, load, save, pricing }) {
       if (!response.ok) return;
       const next = await response.json();
       if (!validSeries(next.xau) || !validSeries(next.xag)) return;
+      if (["xau", "xag"].some(metal =>
+        (validSeries(data?.[metal]) && next[metal].at(-1).d < data[metal].at(-1).d) ||
+        (validIntraday(data?.intraday?.[metal]) &&
+          (!validIntraday(next.intraday?.[metal]) || next.intraday[metal].at(-1).t < data.intraday[metal].at(-1).t))
+      )) return;
       data = next;
       save("history", next);
     } finally {

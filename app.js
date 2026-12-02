@@ -2,7 +2,71 @@ import baseline from "./baseline.js";
 import bundledVideos from "./videos.js";
 import { initHistory } from "./history.js";
 
+const spotLabels = {
+  "zh-TW": {
+    "gold": "國際現貨金",
+    "silver": "國際現貨銀",
+    "usd_unit": "美元/盎司"
+  },
+  "zh-CN": {
+    "gold": "国际现货黄金",
+    "silver": "国际现货白银",
+    "usd_unit": "美元／金衡盎司"
+  },
+  "en": {
+    "gold": "Global spot gold",
+    "silver": "Global spot silver",
+    "usd_unit": "USD per troy ounce"
+  },
+  "ar": {
+    "gold": "السعر الفوري العالمي للذهب",
+    "silver": "السعر الفوري العالمي للفضة",
+    "usd_unit": "دولار أمريكي للأونصة الترويسية"
+  },
+  "hi": {
+    "gold": "सोने का वैश्विक हाजिर भाव",
+    "silver": "चाँदी का वैश्विक हाजिर भाव",
+    "usd_unit": "अमेरिकी डॉलर प्रति ट्रॉय औंस"
+  },
+  "id": {
+    "gold": "Harga spot emas global",
+    "silver": "Harga spot perak global",
+    "usd_unit": "USD per ons troy"
+  },
+  "ja": {
+    "gold": "金の国際スポット価格",
+    "silver": "銀の国際スポット価格",
+    "usd_unit": "米ドル／トロイオンス"
+  },
+  "th": {
+    "gold": "ราคาสปอตทองคำโลก",
+    "silver": "ราคาสปอตเงินโลก",
+    "usd_unit": "ดอลลาร์สหรัฐต่อทรอยออนซ์"
+  },
+  "tr": {
+    "gold": "Küresel spot altın",
+    "silver": "Küresel spot gümüş",
+    "usd_unit": "Troy ons başına ABD doları"
+  },
+  "vi": {
+    "gold": "Giá vàng giao ngay quốc tế",
+    "silver": "Giá bạc giao ngay quốc tế",
+    "usd_unit": "USD mỗi ounce troy"
+  }
+};
+
 const $ = id => document.getElementById(id);
+const browserLocale = navigator.language || "zh-TW";
+const [language] = browserLocale.split("-");
+const spotLocale = language === "zh" ? (/Hans|CN|SG/i.test(browserLocale) ? "zh-CN" : "zh-TW") :
+  Object.hasOwn(spotLabels, language) ? language : "zh-TW";
+const labels = spotLabels[spotLocale];
+for (const metal of ["gold", "silver"]) {
+  $(metal + "-heading").lang = spotLocale;
+  $(metal + "-heading").dir = spotLocale === "ar" ? "rtl" : "ltr";
+  $(metal + "-title").textContent = labels[metal];
+  $(metal + "-unit").textContent = labels.usd_unit;
+}
 const currencies = Object.keys(baseline.FX.rates);
 const units = {
   taelCash: { label: "台錢", grams: 3.75 },

@@ -1,8 +1,8 @@
 const prefix = "goldglance-pwa-";
-const version = prefix + "4";
+const version = prefix + "5";
 const root = new URL("./", self.location);
 const live = ["./", "./index.html", "./style.css", "./app.js", "./videos.js", "./videos.json", "./history.js", "./history.json", "./baseline.js"];
-const shell = [...live, "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
+const shell = [...live, "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./spot-gold.png", "./spot-silver.png"];
 const absolute = paths => new Set(paths.map(path => new URL(path, root).href));
 const shellURLs = absolute(shell);
 const liveURLs = absolute(live);

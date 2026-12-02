@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0B0D10">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,8 +30,10 @@
           <div class="select"><select id="market-unit" aria-label="行情重量單位"></select></div>
         </div>
         <article class="card gold history-card">
-          <h2>國際現貨金</h2>
-          <p class="meta">XAU / USD · 美元／盎司</p>
+          <div class="spot-heading" id="gold-heading">
+            <h2><img src="./spot-gold.png" width="28" height="28" alt=""><span id="gold-title">國際現貨金</span></h2>
+            <p id="gold-unit" class="meta">美元/盎司</p>
+          </div>
           <p id="gold-price" class="price"></p>
           <p id="gold-source" class="meta"></p>
           <p id="gold-change" class="market-change" hidden></p>
@@ -46,8 +48,10 @@
         <h2 class="section-title">其他參考</h2>
         <div class="secondary">
           <article class="card history-card">
-            <h3>國際現貨銀</h3>
-            <p class="meta">XAG / USD · 美元／盎司</p>
+            <div class="spot-heading" id="silver-heading">
+            <h3><img src="./spot-silver.png" width="28" height="28" alt=""><span id="silver-title">國際現貨銀</span></h3>
+            <p id="silver-unit" class="meta">美元/盎司</p>
+          </div>
             <p id="silver-price" class="secondary-price"></p>
             <p id="silver-source" class="meta"></p>
             <p id="silver-change" class="market-change" hidden></p>
@@ -65,16 +69,18 @@
             <p id="history-unit" class="meta"></p>
           </header>
           <div class="periods" role="group" aria-label="走勢期間">
-            <button type="button" data-period="week" aria-pressed="false">1週</button>
-            <button type="button" data-period="month" aria-pressed="true">1月</button>
-            <button type="button" data-period="quarter" aria-pressed="false">3月</button>
-            <button type="button" data-period="year" aria-pressed="false">1年</button>
+            <button type="button" data-period="day" aria-pressed="false">24H</button>
+            <button type="button" data-period="week" aria-pressed="false">1W</button>
+            <button type="button" data-period="month" aria-pressed="true">1M</button>
+            <button type="button" data-period="quarter" aria-pressed="false">3M</button>
+            <button type="button" data-period="halfYear" aria-pressed="false">6M</button>
+            <button type="button" data-period="year" aria-pressed="false">1Y</button>
           </div>
-          <p id="history-status" class="meta" role="status">正在讀取歷史收盤資料…</p>
+          <p id="history-status" class="meta" role="status">正在讀取歷史期貨資料…</p>
           <div id="history-data" hidden>
             <p id="history-selection" class="history-selection" aria-live="polite"></p>
             <svg id="history-plot" viewBox="0 0 320 160" tabindex="0" role="img"
-              aria-label="金銀收盤價走勢。點按或滑動查看單日，鍵盤可用左右方向鍵。">
+              aria-label="金銀期貨走勢。點按、滑動或用左右方向鍵查看各筆資料。">
               <path id="history-grid" d="M12 16H308 M12 74H308 M12 132H308"></path>
               <path id="history-area"></path>
               <path id="history-line"></path>
@@ -90,7 +96,7 @@
             </dl>
           </div>
           <footer class="history-footer">
-            <p class="meta">歷史走勢為國際期貨日收盤參考，非官方或銀行牌價。</p>
+            <p class="meta">24H 為期貨盤中取樣（台灣時間），其餘為期貨日收盤。</p>
             <a id="history-external" class="outline" href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener noreferrer">看完整專業 K 線 ↗</a>
           </footer>
         </section>
