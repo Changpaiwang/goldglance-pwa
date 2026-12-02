@@ -7,7 +7,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +37,15 @@ SIMPLIFIED = re.compile(r"[价银这会涨发显资贸稳总买卖国现趋线]"
 NOW = datetime.now(timezone.utc)
 NAMESPACES = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
 NETWORK_ERRORS = (OSError, ValueError, ET.ParseError)
+YOUTUBE_DATE_ZONE = ZoneInfo("America/Los_Angeles")
+
+
+@dataclass(frozen=True)
+class AtomVideo:
+    id: str
+    title: str
+    published: datetime
+
 
 
 def read(url):
@@ -65,19 +76,52 @@ def feed_candidates(channel_id):
     try:
         feed = ET.fromstring(read(f"{YOUTUBE}/feeds/videos.xml?channel_id={channel_id}"))
         print(f"RSS OK {feed.findtext('a:title', '', NAMESPACES)} ({channel_id})")
-        return [
-            (entry.findtext("yt:videoId", "", NAMESPACES), iso(entry.findtext("a:published", "", NAMESPACES)))
-            for entry in feed.findall("a:entry", NAMESPACES)
-            if relevant(entry.findtext("a:title", "", NAMESPACES))
-        ]
+        videos = []
+        for entry in feed.findall("a:entry", NAMESPACES):
+            title = entry.findtext("a:title", "", NAMESPACES)
+            if not relevant(title):
+                continue
+            published = iso(entry.findtext("a:published", "", NAMESPACES))
+            if fresh(published):
+                videos.append(AtomVideo(entry.findtext("yt:videoId", "", NAMESPACES), title, published))
+        official_videos = normal_uploads(channel_id) if videos else set()
+        return videos, official_videos
     except NETWORK_ERRORS as error:
         print(f"RSS {channel_id}: {error}")
-        return []
+        return [], set()
 
 
 def page_json(html, name):
     marker = re.search(r"\b" + name + r"\s*=\s*", html)
     return json.JSONDecoder().raw_decode(html[marker.end():])[0] if marker else {}
+
+
+def normal_uploads(channel_id):
+    # The official Videos tab excludes Shorts and live streams. It also remains
+    # accessible when the individual watch pages omit their player metadata.
+    try:
+        page = read(f"{YOUTUBE}/channel/{channel_id}/videos?hl=zh-TW")
+        data = page_json(page, "ytInitialData")
+        browse = data.get("contents", {}).get("twoColumnBrowseResultsRenderer", {})
+        tabs = [item.get("tabRenderer", {}) for item in browse.get("tabs", [])]
+        tab = next((item for item in tabs if item.get("selected")
+                    and item.get("endpoint", {}).get("commandMetadata", {})
+                    .get("webCommandMetadata", {}).get("url", "").rstrip("/").endswith("/videos")), {})
+        grid = tab.get("content", {}).get("richGridRenderer", {})
+        ids = set()
+        for row in grid.get("contents", []):
+            item = row.get("richItemRenderer", {}).get("content", {})
+            video = item.get("videoRenderer", {}).get("videoId", "")
+            lockup = item.get("lockupViewModel", {})
+            if lockup.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO":
+                video = lockup.get("contentId", "")
+            if ID.fullmatch(video):
+                ids.add(video)
+        print(f"Videos tab {channel_id}: {len(ids)} regular uploads")
+        return ids
+    except NETWORK_ERRORS as error:
+        print(f"Videos tab {channel_id}: {error}")
+        return set()
 
 
 def search_candidates(query):
@@ -107,7 +151,21 @@ def search_candidates(query):
         return []
 
 
-def verify(video_id, prior):
+def embed_channel(url):
+    data = json.loads(read(YOUTUBE + "/oembed?" + urllib.parse.urlencode({"url": url, "format": "json"})))
+    return data.get("author_name") if data.get("title") and data.get("type") == "video" else None
+
+
+def item(video_id, title, channel, published, source):
+    print(f"Verified {video_id} {published.isoformat()} {channel} ({source})")
+    return {
+        "id": video_id, "title": title, "channel": channel, "url": WATCH + video_id,
+        "publishedAt": published.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "publishedDate": published.strftime("%Y/%m/%d"),
+    }
+
+
+def verify(video_id, prior, atom):
     url = WATCH + video_id
     try:
         html = read(url + "&hl=zh-TW")
@@ -128,20 +186,30 @@ def verify(video_id, prior):
                 or int(details.get("lengthSeconds", 0)) < 90
                 or not fresh(published) or not relevant(title)):
             return None
-        embed = json.loads(read(YOUTUBE + "/oembed?" + urllib.parse.urlencode({"url": url, "format": "json"})))
-        if not embed.get("author_name") or not embed.get("title") or embed.get("type") != "video":
-            return None
-        print(f"Verified {video_id} {publish_date} {embed['author_name']}")
-        return {
-            "id": video_id, "title": title, "channel": embed["author_name"], "url": url,
-            "publishedAt": published.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
-            "publishedDate": published.strftime("%Y/%m/%d"),
-        }
+        channel = embed_channel(url)
+        return item(video_id, title, channel, published, "watch") if channel else None
     except urllib.error.HTTPError as error:
         print(f"{video_id}: {error}")
-        return None if error.code in (401, 404, 410) else prior
+        if error.code in (401, 404, 410):
+            return None
     except NETWORK_ERRORS as error:
         print(f"{video_id}: {error}")
+
+    if atom is None:
+        return prior
+    try:
+        channel = embed_channel(url)
+        if not channel:
+            return None
+        verified = item(video_id, atom.title, channel, atom.published.astimezone(YOUTUBE_DATE_ZONE),
+                        "Atom + public Videos tab + oEmbed")
+        # Preserve the exact watch publishDate for a previously verified item.
+        return prior or verified
+    except urllib.error.HTTPError as error:
+        print(f"{video_id} Atom/oEmbed: {error}")
+        return None if error.code in (401, 404, 410) else prior
+    except NETWORK_ERRORS as error:
+        print(f"{video_id} Atom/oEmbed: {error}")
         return prior
 
 
@@ -151,14 +219,21 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         search = [pool.submit(search_candidates, query) for query in QUERIES]
         candidates = {key: iso(video["publishedAt"]) for key, video in prior.items()}
-        for rows in list(pool.map(feed_candidates, CHANNELS)) + [task.result() for task in search]:
-            for video_id, published in rows:
-                if ID.fullmatch(video_id) and fresh(published):
-                    candidates[video_id] = min(candidates.get(video_id, published), published)
+        atom = {}
+        for rows, official_videos in pool.map(feed_candidates, CHANNELS):
+            for video in rows:
+                if ID.fullmatch(video.id):
+                    candidates[video.id] = video.published
+                    if video.id in official_videos:
+                        atom[video.id] = video
+        for task in search:
+            for video_id, published in task.result():
+                if ID.fullmatch(video_id):
+                    candidates.setdefault(video_id, published)
         latest = sorted(candidates, key=candidates.get, reverse=True)
         # Always recheck the existing feed, including when search returns many new candidates.
         ids = list(dict.fromkeys([*prior, *latest[:36]]))
-        checked = list(pool.map(lambda video_id: verify(video_id, prior.get(video_id)), ids))
+        checked = list(pool.map(lambda video_id: verify(video_id, prior.get(video_id), atom.get(video_id)), ids))
 
     videos = sorted((item for item in checked if item), key=lambda video: video["publishedAt"], reverse=True)[:6]
     if not videos:
