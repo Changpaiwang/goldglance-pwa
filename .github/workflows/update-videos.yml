@@ -1,0 +1,73 @@
+name: Update and publish GoldGlance data
+
+on:
+  schedule:
+    - cron: "17 0,12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: goldglance-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    outputs:
+      degraded: ${{ steps.update.outputs.degraded }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update verified videos and daily futures closes
+        if: github.event_name != 'push'
+        id: update
+        shell: bash
+        run: |
+          status=0
+          python3 scripts/update_videos.py || status=1
+          python3 scripts/update_history.py || status=1
+          echo "degraded=$status" >> "$GITHUB_OUTPUT"
+      - name: Save verified feed changes
+        if: github.event_name != 'push'
+        run: |
+          git add videos.json videos.js history.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh GoldGlance public data'
+            git push origin HEAD:main
+          fi
+      - name: Stage the static application
+        run: |
+          mkdir _site
+          cp index.html app.js history.js style.css sw.js baseline.js videos.js videos.json history.json manifest.webmanifest *.png _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the application and verified data
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Report any unavailable source
+        if: needs.build.outputs.degraded == '1'
+        run: |
+          echo "::error::A source could not be fully refreshed. The available verified data was deployed."
+          exit 1
