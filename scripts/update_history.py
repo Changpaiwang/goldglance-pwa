@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 HISTORY = Path(__file__).resolve().parents[1] / "history.json"
 SYMBOLS = {"xau": "GC=F", "xag": "SI=F"}
 SOURCES = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
+INTRADAY_INTERVAL = 15 * 60
 
 
 def fetch_chart(symbol, period, interval):
@@ -71,10 +72,20 @@ def intraday(symbol):
     now = datetime.now(timezone.utc).timestamp()
     if not now - 4 * 86400 <= last <= now:
         raise ValueError(f"{symbol}: stale or invalid intraday timestamps")
-    rows = [{"t": stamp, "c": samples[stamp]} for stamp in sorted(samples) if stamp >= last - 86400]
+    rows = merge_intraday([], [{"t": stamp, "c": value} for stamp, value in samples.items()])
     if len(rows) < 2:
         raise ValueError(f"{symbol}: insufficient intraday samples")
     return rows
+
+
+def merge_intraday(previous, current):
+    # Keep previously verified prices if the source omits part of the 24-hour window.
+    buckets = {}
+    for point in sorted(previous + current, key=lambda row: row["t"]):
+        buckets[point["t"] // INTRADAY_INTERVAL] = point
+    rows = list(buckets.values())
+    start = rows[-1]["t"] - 86400 if rows else 0
+    return [point for point in rows if point["t"] >= start]
 
 
 def main():
@@ -87,13 +98,15 @@ def main():
             if previous.get(key) and rows[-1]["d"] < previous[key][-1]["d"]:
                 raise ValueError(f"{key}: upstream would replace a newer close")
             old = previous.get("intraday", {}).get(key)
-            if old and data["intraday"][key][-1]["t"] < old[-1]["t"]:
-                lag = old[-1]["t"] - data["intraday"][key][-1]["t"]
-                if lag > 2 * 15 * 60:
+            if old:
+                current = data["intraday"][key]
+                lag = old[-1]["t"] - current[-1]["t"]
+                if lag > 2 * INTRADAY_INTERVAL:
                     raise ValueError(f"{key}: upstream intraday data lagged the published sample by {lag}s")
                 # Yahoo can return a cached chart from an earlier 15-minute bucket.
-                print(f"{key}: upstream is {lag}s behind the published intraday series; retaining newer prices")
-                data["intraday"][key] = old
+                if lag > 0:
+                    print(f"{key}: upstream is {lag}s behind the published intraday series; retaining newer prices")
+                data["intraday"][key] = merge_intraday(old, current)
     except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
         raise SystemExit(f"History unchanged: {error}") from error
 
