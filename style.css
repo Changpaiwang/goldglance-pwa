@@ -215,3 +215,15 @@ body:has(.detail-overlay[open]) { overflow: hidden; }
   padding: 24px;
   text-align: center;
 }
+
+/* Language picker in the brand bar */
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand .lang { margin-inline-start: auto; min-width: 8.5rem; }
+.brand .lang select { min-height: 40px; font-size: 14px; }
+.detail-tools { display: flex; gap: 8px; align-items: center; }
+.detail-tools .outline { min-width: 44px; text-align: center; }
+/* Chart overlay follows the white/black choice; white is the default */
+.detail-overlay[data-theme="light"] { background: #ffffff; color: #171915; color-scheme: light; }
+.detail-overlay[data-theme="light"] .detail-toolbar { background: #f7f5ef; border-bottom-color: #d4cfc2; }
+.detail-overlay[data-theme="light"] .detail-toolbar .outline,
+.detail-overlay[data-theme="light"] .detail-status .outline { color: #735011; border-color: #9a7b47; background: transparent; }

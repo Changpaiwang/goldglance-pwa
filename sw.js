@@ -1,5 +1,5 @@
 const prefix = "goldglance-pwa-";
-const version = prefix + "10";
+const version = prefix + "11";
 const root = new URL("./", self.location);
 const live = ["./", "./index.html", "./style.css", "./app.js", "./history.js", "./videos.js", "./videos.json", "./baseline.js"];
 const shell = [...live, "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./spot-gold.png", "./spot-silver.png"];
@@ -25,8 +25,9 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   const requestURL = new URL(event.request.url);
-  const preview = requestURL.pathname === root.pathname && requestURL.search === "?preview=pro";
-  const url = preview ? root.href : requestURL.href;
+  const entry = requestURL.pathname === root.pathname &&
+    [...requestURL.searchParams.keys()].every(key => key === "preview" || key === "lang");
+  const url = entry ? root.href : requestURL.href;
   if (event.request.method !== "GET" || !shellURLs.has(url)) return;
   event.respondWith((async () => {
     const cache = await caches.open(version);

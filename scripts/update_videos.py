@@ -12,6 +12,8 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
+import update_locale_videos
+
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "videos.json"
 BUNDLE = ROOT / "videos.js"
@@ -244,7 +246,7 @@ def main():
     if videos != previous["videos"]:
         payload = {"updatedAt": NOW.isoformat(timespec="seconds").replace("+00:00", "Z"), "videos": videos}
         FEED.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    BUNDLE.write_text("export default " + json.dumps(videos[:4], ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    update_locale_videos.main(videos)  # writes byLocale + the bundled videos.js
     print(f"Feed contains {len(videos)} videos")
     if len(videos) < 4:
         raise SystemExit("Fewer than four fresh videos. The file only contains verified, unexpired entries.")

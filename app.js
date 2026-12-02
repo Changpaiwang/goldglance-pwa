@@ -1,5 +1,5 @@
 import baseline from "./baseline.js";
-import bundledVideos from "./videos.js";
+import bundledFeed from "./videos.js";
 const translations = {
   "zh-TW": {
     "approx_value": "約 %1$s / %2$s",
@@ -533,11 +533,38 @@ const translations = {
   }
 };
 
+const extraText = {
+  "zh-TW": { language: "語言", chart_light: "白底", chart_dark: "黑底", chart_theme: "切換圖表底色", video_lang: "影片語言" },
+  "zh-CN": { language: "语言", chart_light: "白底", chart_dark: "黑底", chart_theme: "切换图表底色", video_lang: "视频语言" },
+  en: { language: "Language", chart_light: "Light", chart_dark: "Dark", chart_theme: "Switch chart background", video_lang: "Video language" },
+  ar: { language: "اللغة", chart_light: "فاتح", chart_dark: "داكن", chart_theme: "تبديل خلفية الرسم", video_lang: "لغة الفيديو" },
+  hi: { language: "भाषा", chart_light: "सफ़ेद", chart_dark: "गहरा", chart_theme: "चार्ट की पृष्ठभूमि बदलें", video_lang: "वीडियो भाषा" },
+  id: { language: "Bahasa", chart_light: "Terang", chart_dark: "Gelap", chart_theme: "Ganti latar grafik", video_lang: "Bahasa video" },
+  ja: { language: "言語", chart_light: "白", chart_dark: "黒", chart_theme: "チャートの背景を切り替え", video_lang: "動画の言語" },
+  th: { language: "ภาษา", chart_light: "สว่าง", chart_dark: "มืด", chart_theme: "สลับพื้นหลังกราฟ", video_lang: "ภาษาวิดีโอ" },
+  tr: { language: "Dil", chart_light: "Açık", chart_dark: "Koyu", chart_theme: "Grafik arka planını değiştir", video_lang: "Video dili" },
+  vi: { language: "Ngôn ngữ", chart_light: "Sáng", chart_dark: "Tối", chart_theme: "Đổi nền biểu đồ", video_lang: "Ngôn ngữ video" }
+};
+for (const [code, values] of Object.entries(extraText)) Object.assign(translations[code], values);
+const languageNames = {
+  "zh-TW": "繁體中文", "zh-CN": "简体中文", en: "English", ar: "العربية", hi: "हिन्दी",
+  id: "Bahasa Indonesia", ja: "日本語", th: "ไทย", tr: "Türkçe", vi: "Tiếng Việt"
+};
+
 const $ = id => document.getElementById(id);
 const browserLocale = navigator.language || "zh-TW";
-const language = browserLocale.split("-")[0].toLowerCase();
-const locale = language === "zh" ? (/Hans|CN|SG/i.test(browserLocale) ? "zh-CN" : "zh-TW") :
-  Object.hasOwn(translations, language) ? language : "en";
+function detectLocale(tag) {
+  const language = String(tag).split("-")[0].toLowerCase();
+  if (language === "zh") return /Hans|CN|SG/i.test(tag) ? "zh-CN" : "zh-TW";
+  if (language === "in") return "id";
+  return Object.hasOwn(translations, language) ? language : "en";
+}
+const requestedLang = new URLSearchParams(location.search).get("lang");
+const requestedLocale = Object.keys(translations).find(code => code.toLowerCase() === String(requestedLang).toLowerCase());
+let savedLocale = null;
+try { savedLocale = localStorage.getItem("goldglance-lang"); } catch { /* storage may be blocked */ }
+const locale = requestedLocale ?? (Object.hasOwn(translations, savedLocale) ? savedLocale : detectLocale(browserLocale));
+try { localStorage.setItem("goldglance-lang", locale); } catch { /* the choice still applies through ?lang= */ }
 const labels = translations[locale];
 document.documentElement.lang = locale;
 document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
@@ -549,6 +576,16 @@ for (const view of [document, $("video-template").content]) {
     node.setAttribute("aria-label", labels[node.dataset.label]);
   });
 }
+const languageSelect = $("lang-select");
+for (const [code, name] of Object.entries(languageNames)) languageSelect.add(new Option(name, code));
+languageSelect.value = locale;
+languageSelect.setAttribute("aria-label", labels.language);
+languageSelect.addEventListener("change", () => {
+  try { localStorage.setItem("goldglance-lang", languageSelect.value); } catch { /* ?lang= carries it */ }
+  const next = new URL(location.href);
+  next.searchParams.set("lang", languageSelect.value);
+  location.replace(next);
+});
 const format = (key, ...values) => labels[key].replace(/%(\d+)\$s/g, (_, index) => values[Number(index) - 1]);
 const currencies = Object.keys(baseline.FX.rates);
 const units = {
@@ -719,7 +756,16 @@ const videoList = $("video-list");
 const maxVideoAge = 30 * 24 * 60 * 60 * 1000;
 const youtubeWatch = "https://www.youtube.com/watch?v=";
 const validVideoId = /^[A-Za-z0-9_-]{11}$/;
-let currentVideos = load("videos");
+const bundledVideos = [...(bundledFeed.hodaOriginals ?? []), ...(bundledFeed.byLocale?.[locale] ?? [])];
+let currentVideos = load("videos-" + locale);
+const hanTitle = /[\u3400-\u9fff]/;
+const kanaTitle = /[\u3040-\u30ff]/;
+// A non-Chinese interface never receives Chinese-only titles; Japanese must contain kana.
+const localeFits = video => locale.startsWith("zh") || (locale === "ja" ? kanaTitle.test(video.title) : !hanTitle.test(video.title));
+const feedFor = feed => [
+  ...(feed.hodaOriginals ?? []).filter(video => !video.locale || video.locale === locale || video.locale === "all"),
+  ...(feed.byLocale?.[locale] ?? (locale === "zh-TW" ? feed.videos : []) ?? [])
+];
 
 function freshVideos(source) {
   if (!Array.isArray(source)) return [];
@@ -728,7 +774,7 @@ function freshVideos(source) {
   return source.filter(video => {
     if (!video || !validVideoId.test(video.id) || video.url !== youtubeWatch + video.id ||
         seen.has(video.id) || !video.title || !video.channel ||
-        !/^\d{4}\/\d{2}\/\d{2}$/.test(video.publishedDate)) return false;
+        !/^\d{4}\/\d{2}\/\d{2}$/.test(video.publishedDate) || !localeFits(video)) return false;
     const published = Date.parse(video.publishedAt);
     if (!(published <= now && published >= now - maxVideoAge)) return false;
     seen.add(video.id);
@@ -739,10 +785,10 @@ function freshVideos(source) {
 async function fetchVideos(signal) {
   const response = await fetch("./videos.json", { cache: "no-store", signal });
   if (!response.ok) return;
-  const next = freshVideos((await response.json()).videos);
+  const next = freshVideos(feedFor(await response.json()));
   if (next.length) {
     currentVideos = next;
-    save("videos", next);
+    save("videos-" + locale, next);
   }
 }
 
@@ -801,6 +847,11 @@ if ("serviceWorker" in navigator) {
 const detail = $("detail-overlay");
 const detailContent = $("detail-content");
 const detailStatus = $("detail-status");
+const chartThemes = {
+  light: { background: "#ffffff", text: "#131722", link: "#2962ff" },
+  dark: { background: "#101114", text: "#d5d5d5", link: "#8aafff" }
+};
+let chartTheme = load("chart-theme") === "dark" ? "dark" : "light";
 const chartLocales = { "zh-TW": "zh_TW", "zh-CN": "zh_CN", id: "id_ID", ar: "ar_AE", hi: "in" };
 const details = {
   gold: { trigger: $("gold-chart"), symbol: "OANDA:XAUUSD", title: labels.spot_gold + " · XAU/USD" },
@@ -827,16 +878,17 @@ function showChartStatus(message, retry) {
 }
 
 function chartDocument(symbol) {
+  const palette = chartThemes[chartTheme];
   const config = JSON.stringify({
     autosize: true, symbol, interval: "D", timezone: "Asia/Taipei",
-    theme: "dark", style: "1", locale: chartLocales[locale] ?? locale,
-    allow_symbol_change: false, hide_top_toolbar: false, backgroundColor: "#101114"
+    theme: chartTheme, style: "1", locale: chartLocales[locale] ?? locale,
+    allow_symbol_change: false, hide_top_toolbar: false, backgroundColor: palette.background
   });
   return `<!doctype html><html lang="${locale}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{height:100%;margin:0;background:#101114;color:#d5d5d5;font:12px system-ui;color-scheme:dark}
+<style>html,body{height:100%;margin:0;background:${palette.background};color:${palette.text};font:12px system-ui;color-scheme:${chartTheme}}
 .tradingview-widget-container{height:100%}.tradingview-widget-container__widget{height:calc(100% - 32px)}
-.tradingview-widget-copyright{height:32px;display:grid;place-items:center}.blue-text{color:#8aafff}
+.tradingview-widget-copyright{height:32px;display:grid;place-items:center}.blue-text{color:${palette.link}}
 </style>
 <script>
 const observe = new MutationObserver(() => {
@@ -855,6 +907,14 @@ addEventListener("error", event=>{
 <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
 <script id="advanced-chart" type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>${config}</script>
 </div></html>`;
+}
+
+function syncThemeControls(isChart) {
+  detail.dataset.theme = chartTheme;
+  const button = $("detail-theme");
+  button.hidden = !isChart;
+  button.textContent = chartTheme === "light" ? labels.chart_dark : labels.chart_light;
+  button.setAttribute("aria-pressed", String(chartTheme === "dark"));
 }
 
 function failChart() {
@@ -908,6 +968,7 @@ function syncDetail() {
   $("detail-title").textContent = title;
   const external = $("detail-external");
   external.hidden = false;
+  syncThemeControls(Boolean(symbol));
   external.setAttribute("aria-label", symbol ? "TradingView ↗" : labels.policy_open);
   external.href = symbol
     ? "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(symbol)
@@ -935,6 +996,12 @@ for (const [key, { trigger }] of Object.entries(details)) {
 }
 $("detail-back").addEventListener("click", closeDetail);
 $("detail-retry").addEventListener("click", loadDetail);
+$("detail-theme").addEventListener("click", () => {
+  chartTheme = chartTheme === "light" ? "dark" : "light";
+  save("chart-theme", chartTheme);
+  syncThemeControls(true);
+  loadDetail();
+});
 detail.addEventListener("cancel", event => { event.preventDefault(); closeDetail(); });
 window.addEventListener("popstate", syncDetail);
 window.addEventListener("message", event => {

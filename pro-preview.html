@@ -1,21 +1,22 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121215">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GoldGlance Pro 試看">
 <title>GoldGlance Pro 試看</title>
 <style>
-:root{color-scheme:dark;--base:#121215;--card:#1c1b1d;--line:#393335;--gold:#f3d89e;--text:#f5f0e9;--muted:#c8bfb1}
+:root{color-scheme:light;--base:#ffffff;--card:#f7f4ec;--line:#cfc6b2;--gold:#7a5a12;--text:#16140f;--muted:#4a443a;--btn:#efe9da;--tile:#f0ebde;--chart-bg:#ffffff;--grid:#d7cfbd;--chart-line:#9a7416;--press-bg:#7a5a12;--press-text:#ffffff;--axis:#2b2619}
+:root[data-theme=dark]{color-scheme:dark;--base:#121215;--card:#1c1b1d;--line:#393335;--gold:#f3d89e;--text:#f5f0e9;--muted:#c8bfb1;--btn:#222124;--tile:#201e20;--chart-bg:#18171a;--grid:#514139;--chart-line:#f1cc85;--press-bg:#f3d89e;--press-text:#221a11;--axis:#e8dfcf}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--base);color:var(--text);font:16px/1.5 system-ui,sans-serif}
-button{font:inherit;cursor:pointer;color:var(--text);background:#222124;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
+button{font:inherit;cursor:pointer;color:var(--text);background:var(--btn);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-button[aria-pressed=true],.primary{background:var(--gold);border-color:var(--gold);color:#221a11;font-weight:650}
+button[aria-pressed=true],.primary{background:var(--press-bg);border-color:var(--press-bg);color:var(--press-text);font-weight:650}
 button:disabled{opacity:.55;cursor:default}
 main{max-width:700px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 h1,h2,p{margin:0}
@@ -29,113 +30,177 @@ h1,h2,p{margin:0}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 .units,.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
 .units{grid-template-columns:repeat(auto-fit,minmax(5rem,1fr))}
-.units div,.metrics div{background:#201e20;border-radius:8px;padding:7px 3px;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.units div,.metrics div{background:var(--tile);border-radius:8px;padding:7px 3px;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
 output{display:block;color:var(--gold);font-size:14px}
 .screen{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;height:100%;max-height:100dvh;background:var(--base)}
-.toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(10px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
 .toolbar h2{font-size:16px;text-align:center;color:var(--gold)}
 .toolbar button{font-size:14px;padding-inline:8px}
 .chart-content{overflow:auto;max-width:740px;width:100%;margin:0 auto;padding:12px max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 #periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 #periods button{white-space:nowrap;padding-inline:3px;font-size:14px}
-#periods button[data-locked=true]{color:var(--muted)}
+#periods button[data-locked=true]:not([aria-pressed=true]){color:var(--muted)}
 #readout{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;gap:8px}
 #readout strong{color:var(--gold);font-size:18px}
-#trend{width:100%;height:clamp(180px,33vh,330px);display:block;touch-action:none;background:#18171a;border:1px solid var(--line);border-radius:12px}
+#trend{width:100%;height:clamp(180px,33vh,330px);display:block;touch-action:none;background:var(--chart-bg);border:1px solid var(--line);border-radius:12px}
 .chart-note{display:block;margin-top:12px}
 #advanced-stage{flex:1;position:relative;min-height:0;padding-bottom:env(safe-area-inset-bottom)}
 #advanced-frame{position:absolute;width:100%;height:100%;border:0}
-#advanced-status{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;background:#121215}
-dialog{width:min(92vw,430px);border:1px solid #776043;color:var(--text);background:var(--card);border-radius:16px;padding:20px}
+#advanced-status{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;background:var(--base)}
+dialog{width:min(92vw,430px);border:1px solid var(--line);color:var(--text);background:var(--card);border-radius:16px;padding:20px}
 dialog h2{color:var(--gold);margin-bottom:8px}
 dialog button{margin:14px 4px 0 0}
 dialog::backdrop{background:#0009}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.top .tools{display:flex;gap:6px;align-items:center}
+.top select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--btn);color:var(--text);font:inherit;padding:0 8px;max-width:9.5rem}
+.top .brand{margin:0}
+.axis{fill:var(--axis);font-size:10px}
+#chart-stage{position:relative}
+#chart-stage[data-locked=true] #trend,#chart-stage[data-locked=true] .metrics{filter:blur(5px);opacity:.55;pointer-events:none}
+#lock-cta{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);max-width:92%}
+.demo-badge{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-inline-start:4px;color:var(--gold);vertical-align:middle}
+:root[dir=rtl] .toolbar{direction:rtl}
 </style>
 </head>
 <body>
 <main id="preview-home">
-  <h1 class="brand">GoldGlance Pro 試看</h1>
-  <p class="muted">個人試看 · 切換方案不會收費</p>
+  <div class="top"><h1 class="brand" data-i="title">GoldGlance Pro 試看</h1><div class="tools"><button id="theme-toggle" type="button" data-theme-btn></button><select id="lang-select"></select></div></div>
+  <p class="muted" data-i="sub">個人試看 · 切換方案不會收費</p>
   <button id="view-toggle" type="button" aria-pressed="false">目前：免費視角 · 切換 Pro 完整解鎖</button>
   <p id="quote-status" class="muted" role="status">正在取得即時報價…</p>
-  <button id="quote-retry" hidden type="button">重新取得報價</button>
+  <button id="quote-retry" hidden type="button" data-i="q_retry">重新取得報價</button>
   <section class="card">
-    <h2>國際現貨金 <small>XAU/USD</small></h2>
+    <h2><span data-i="gold">國際現貨金</span> <small>XAU/USD</small></h2>
     <p class="price" id="preview-gold-price" aria-live="polite">載入中</p>
-    <button class="outline" type="button" id="preview-gold">看黃金走勢圖</button>
+    <button class="outline" type="button" id="preview-gold" data-i="view_gold">看黃金走勢圖</button>
   </section>
   <section class="card">
-    <h2>國際現貨銀 <small>XAG/USD</small></h2>
+    <h2><span data-i="silver">國際現貨銀</span> <small>XAG/USD</small></h2>
     <p class="price" id="preview-silver-price" aria-live="polite">載入中</p>
-    <button class="outline" type="button" id="preview-silver">看白銀走勢圖</button>
+    <button class="outline" type="button" id="preview-silver" data-i="view_silver">看白銀走勢圖</button>
   </section>
   <section class="card">
-    <h2>Ｋ金純度換算</h2>
-    <nav id="karats" aria-label="黃金純度">
+    <h2 data-i="karat_title">Ｋ金純度換算</h2>
+    <nav id="karats" data-a="karat_aria">
       <button type="button" data-karat="24" aria-pressed="false">24K</button>
       <button type="button" data-karat="22" aria-pressed="false">22K</button>
       <button type="button" data-karat="18" aria-pressed="false">18K</button>
       <button type="button" data-karat="14" aria-pressed="false">14K</button>
     </nav>
-    <div class="units"><div>每錢<output id="per-qian">Pro 功能</output></div><div>每克<output id="per-gram">Pro 功能</output></div><div>每台兩<output id="per-tael">Pro 功能</output></div></div>
-    <small>金額為新台幣（TWD），以現貨金價及重量換算，未含工費。</small>
+    <div class="units"><div><span data-i="per_qian">每錢</span><output id="per-qian"></output></div><div><span data-i="per_gram">每克</span><output id="per-gram"></output></div><div><span data-i="per_tael">每台兩</span><output id="per-tael"></output></div></div>
+    <small data-i="karat_note">金額為新台幣（TWD），以現貨金價及重量換算，未含工費。</small>
   </section>
-  <small>現貨報價 Gold API · 匯率 ExchangeRate-API</small>
+  <small data-i="src">現貨報價 Gold API · 匯率 ExchangeRate-API</small>
 </main>
 <section id="preview-chart" class="screen" aria-labelledby="preview-chart-title" hidden>
   <header class="toolbar">
-    <button id="preview-back" type="button">← 返回</button>
+    <button id="preview-back" type="button" data-i="back">← 返回</button>
     <h2 id="preview-chart-title"></h2>
-    <button id="show-advanced" type="button">進階 K 線</button>
+    <button id="show-advanced" type="button" data-i="advanced">進階 K 線</button><button type="button" data-theme-btn></button>
   </header>
   <div class="chart-content">
-    <nav id="periods" aria-label="走勢期間"></nav>
+    <nav id="periods" data-a="periods_aria"></nav>
     <p id="chart-guide" class="muted">拖曳圖表查詢示範價格</p>
     <div id="chart-data" hidden>
-      <div id="readout"><time id="point-time"></time><strong id="point-price"></strong></div>
-      <svg id="trend" viewBox="0 0 360 240" preserveAspectRatio="none" tabindex="0" role="slider" aria-label="示範曲線時間點" aria-valuemin="0" aria-valuemax="63">
-        <defs><linearGradient id="gold-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#edc878" stop-opacity=".35"/><stop offset="1" stop-color="#edc878" stop-opacity="0"/></linearGradient></defs>
-        <path d="M12 55H348 M12 110H348 M12 165H348 M12 220H348" stroke="#514139" fill="none"/>
-        <path id="trend-fill" fill="url(#gold-fill)"/>
-        <path id="trend-line" fill="none" stroke="#f1cc85" stroke-width="2" vector-effect="non-scaling-stroke"/>
-        <line id="crosshair" y1="12" y2="220" stroke="#f1cc85" stroke-dasharray="4 4"/>
-        <circle id="crosspoint" r="4" fill="#f1cc85"/>
-      </svg>
-      <div class="metrics"><div>區間漲跌<output id="move"></output></div><div>最高價<output id="high"></output></div><div>最低價<output id="low"></output></div></div>
+      <div id="chart-stage">
+        <div id="readout"><time id="point-time"></time><strong id="point-price"></strong></div>
+        <svg id="trend" viewBox="0 0 360 240" preserveAspectRatio="none" tabindex="0" role="slider" data-a="slider_aria" aria-valuemin="0" aria-valuemax="63">
+          <defs><linearGradient id="gold-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop style="stop-color:var(--chart-line)" stop-opacity=".32"/><stop offset="1" style="stop-color:var(--chart-line)" stop-opacity="0"/></linearGradient></defs>
+          <path d="M12 55H348 M12 110H348 M12 165H348 M12 220H348" style="stroke:var(--grid)" fill="none"/>
+          <path id="trend-fill" fill="url(#gold-fill)"/>
+          <path id="trend-line" fill="none" style="stroke:var(--chart-line)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+          <line id="crosshair" y1="12" y2="220" style="stroke:var(--chart-line)" stroke-dasharray="4 4"/>
+          <circle id="crosspoint" r="4" style="fill:var(--chart-line)"/>
+        </svg>
+        <button id="lock-cta" type="button" class="primary" data-i="lock_cta" hidden></button>
+        <div class="metrics"><div><span data-i="m_move"></span><output id="move"></output></div><div><span data-i="m_high"></span><output id="high"></output></div><div><span data-i="m_low"></span><output id="low"></output></div></div>
+      </div>
     </div>
-    <small class="chart-note">試看模式示範曲線（即時現貨為真實報價；接入 NT$225～285/月商用 API 後切換真實歷史點位）。圖表金額為美元／金衡盎司。</small>
+    <small class="chart-note" data-i="chart_note"></small>
   </div>
 </section>
 <section id="preview-advanced" class="screen" aria-labelledby="advanced-title" hidden>
-  <header class="toolbar"><button id="advanced-back" type="button">← 返回</button><h2 id="advanced-title"></h2></header>
-  <div id="advanced-stage"><div id="advanced-status"><p id="advanced-message" role="status"></p><button id="advanced-retry" hidden type="button">重試</button></div></div>
+  <header class="toolbar"><button id="advanced-back" type="button" data-i="back">← 返回</button><h2 id="advanced-title"></h2><span></span><button type="button" data-theme-btn></button></header>
+  <div id="advanced-stage"><div id="advanced-status"><p id="advanced-message" role="status"></p><button id="advanced-retry" hidden type="button" data-i="adv_retry">重試</button></div></div>
 </section>
 <dialog id="preview-paywall" aria-labelledby="paywall-title">
-  <h2 id="paywall-title">解鎖 GoldGlance Pro</h2>
-  <p>Pro 會員解鎖完整 1 年歷史走勢＋Ｋ金純度換算＋零廣告。</p>
-  <p class="muted">這是功能試看，歷史為示範資料。無須登入或付款。</p>
-  <button id="unlock-preview" type="button" class="primary">試看模式一鍵體驗</button>
-  <form method="dialog" style="display:inline"><button type="submit">返回</button></form>
+  <h2 id="paywall-title" data-i="pw_title">解鎖 GoldGlance Pro</h2>
+  <p data-i="pw_body"></p>
+  <p class="muted" data-i="pw_note"></p>
+  <button id="unlock-preview" type="button" class="primary" data-i="pw_unlock"></button>
+  <form method="dialog" style="display:inline"><button type="submit" data-i="pw_back"></button></form>
 </dialog>
 <script>
 "use strict";
+const I18N = {
+"zh-TW": {title:"GoldGlance Pro 試看",sub:"個人試看 · 切換方案不會收費",toggle_free:"目前：免費視角 · 切換 Pro 完整解鎖",toggle_pro:"目前：Pro 完整解鎖 · 切換免費視角",q_loading:"正在取得即時報價…",q_ok:"已取得即時報價",q_partial:"部分即時資料無法取得，請檢查網路後重試。",q_retry:"重新取得報價",gold:"國際現貨金",silver:"國際現貨銀",loading:"載入中",unavailable:"暫時無法取得",per_oz:"／金衡盎司",view_gold:"看黃金走勢圖",view_silver:"看白銀走勢圖",karat_title:"Ｋ金純度換算",karat_aria:"黃金純度",per_qian:"每錢",per_gram:"每克",per_tael:"每台兩",pro_feature:"Pro 功能",waiting:"等待報價及匯率",karat_note:"金額為新台幣（TWD），以現貨金價及重量換算，未含工費。",src:"現貨報價 Gold API · 匯率 ExchangeRate-API",back:"← 返回",advanced:"進階 K 線",periods_aria:"走勢期間",p0:"24小時",p1:"1週",p2:"1月",p3:"3月",p4:"半年",p5:"1年",locked_guide:"6 段歷史走勢為 Pro 功能，下方為鎖定預覽。",guide:"拖曳圖表查詢示範價格",guide_wait:"等待即時報價，取得報價後才會顯示示範曲線。",lock_cta:"🔒 解鎖 Pro 查看完整走勢",m_move:"區間漲跌（示範）",m_high:"最高價（示範）",m_low:"最低價（示範）",demo:"示範 Demo",chart_note:"試看模式示範曲線（即時現貨為真實報價；接入 NT$225～285/月商用 API 後切換真實歷史點位）。圖表金額為美元／金衡盎司。",slider_aria:"示範曲線時間點",pw_title:"解鎖 GoldGlance Pro",pw_body:"Pro 會員解鎖完整 6 段歷史走勢＋Ｋ金純度換算＋零廣告。",pw_note:"這是功能試看，歷史為示範資料。無須登入或付款。",pw_unlock:"試看模式一鍵體驗",pw_back:"返回",adv_title:"%1$s K 線",adv_loading:"正在載入進階 K 線…",adv_fail:"無法載入進階 K 線，請檢查網路後重試。",adv_retry:"重試",theme_light:"白底",theme_dark:"黑底",theme_aria:"切換圖表底色",lang:"語言",tv_loc:"zh_TW"},
+"zh-CN": {title:"GoldGlance Pro 试看",sub:"个人试看 · 切换方案不会收费",toggle_free:"当前：免费视角 · 切换 Pro 完整解锁",toggle_pro:"当前：Pro 完整解锁 · 切换免费视角",q_loading:"正在获取实时报价…",q_ok:"已获取实时报价",q_partial:"部分实时数据无法获取，请检查网络后重试。",q_retry:"重新获取报价",gold:"国际现货黄金",silver:"国际现货白银",loading:"加载中",unavailable:"暂时无法获取",per_oz:"／金衡盎司",view_gold:"查看黄金走势图",view_silver:"查看白银走势图",karat_title:"K 金纯度换算",karat_aria:"黄金纯度",per_qian:"每台钱",per_gram:"每克",per_tael:"每台两",pro_feature:"Pro 功能",waiting:"等待报价及汇率",karat_note:"金额为新台币（TWD），按现货金价及重量换算，未含工费。",src:"现货报价 Gold API · 汇率 ExchangeRate-API",back:"← 返回",advanced:"高级 K 线",periods_aria:"走势区间",p0:"24小时",p1:"1周",p2:"1月",p3:"3月",p4:"半年",p5:"1年",locked_guide:"6 段历史走势为 Pro 功能，下方为锁定预览。",guide:"拖动图表查询示范价格",guide_wait:"等待实时报价，取得后才会显示示范曲线。",lock_cta:"🔒 解锁 Pro 查看完整走势",m_move:"区间涨跌（示范）",m_high:"最高价（示范）",m_low:"最低价（示范）",demo:"示范 Demo",chart_note:"试看模式示范曲线（实时现货为真实报价；接入商用历史数据 API 后才会切换为真实历史点位）。图表金额为美元／金衡盎司。",slider_aria:"示范曲线时间点",pw_title:"解锁 GoldGlance Pro",pw_body:"Pro 会员解锁完整 6 段历史走势＋K 金纯度换算＋零广告。",pw_note:"这是功能试看，历史为示范数据。无需登录或付款。",pw_unlock:"试看模式一键体验",pw_back:"返回",adv_title:"%1$s K 线",adv_loading:"正在加载高级 K 线…",adv_fail:"无法加载高级 K 线，请检查网络后重试。",adv_retry:"重试",theme_light:"白底",theme_dark:"黑底",theme_aria:"切换图表底色",lang:"语言",tv_loc:"zh_CN"},
+"en": {title:"GoldGlance Pro preview",sub:"Personal preview · switching plans never charges you",toggle_free:"Now: Free view · switch to full Pro",toggle_pro:"Now: Full Pro · switch to Free view",q_loading:"Fetching live prices…",q_ok:"Live prices loaded",q_partial:"Some live data is unavailable. Check your connection and retry.",q_retry:"Retry prices",gold:"Global spot gold",silver:"Global spot silver",loading:"Loading",unavailable:"Unavailable for now",per_oz:" / troy oz",view_gold:"View gold chart",view_silver:"View silver chart",karat_title:"Karat purity converter",karat_aria:"Gold purity",per_qian:"Per Taiwan mace",per_gram:"Per gram",per_tael:"Per Taiwan tael",pro_feature:"Pro feature",waiting:"Waiting for price and FX",karat_note:"Amounts are in TWD, from the spot gold price and weight, excluding making charges.",src:"Spot prices Gold API · FX ExchangeRate-API",back:"← Back",advanced:"Advanced chart",periods_aria:"Chart range",p0:"24 hours",p1:"1 week",p2:"1 month",p3:"3 months",p4:"6 months",p5:"1 year",locked_guide:"All 6 history ranges are Pro. A locked preview is shown below.",guide:"Drag the chart to read demo prices",guide_wait:"Waiting for a live quote before the demo curve can appear.",lock_cta:"🔒 Unlock Pro for the full chart",m_move:"Range change (demo)",m_high:"High (demo)",m_low:"Low (demo)",demo:"Demo",chart_note:"Preview mode shows a demo curve (the spot price is real; real history arrives once a licensed history API is connected). Chart amounts are USD per troy ounce.",slider_aria:"Demo curve time point",pw_title:"Unlock GoldGlance Pro",pw_body:"Pro unlocks all 6 history ranges, karat conversion and zero ads.",pw_note:"This is a feature preview with demo history. No sign-in or payment.",pw_unlock:"Try it in preview mode",pw_back:"Back",adv_title:"%1$s candlesticks",adv_loading:"Loading advanced chart…",adv_fail:"The advanced chart could not load. Check your connection and retry.",adv_retry:"Retry",theme_light:"Light",theme_dark:"Dark",theme_aria:"Switch chart background",lang:"Language",tv_loc:"en"},
+"ar": {title:"معاينة GoldGlance Pro",sub:"معاينة شخصية · تبديل الخطة لا يترتب عليه أي رسوم",toggle_free:"الآن: العرض المجاني · التبديل إلى Pro الكامل",toggle_pro:"الآن: Pro الكامل · التبديل إلى العرض المجاني",q_loading:"جارٍ جلب الأسعار الفورية…",q_ok:"تم تحميل الأسعار الفورية",q_partial:"بعض البيانات الفورية غير متاحة. تحقّق من الاتصال وأعد المحاولة.",q_retry:"إعادة جلب الأسعار",gold:"السعر الفوري العالمي للذهب",silver:"السعر الفوري العالمي للفضة",loading:"جارٍ التحميل",unavailable:"غير متاح مؤقتًا",per_oz:" / أونصة ترويسية",view_gold:"عرض مخطط الذهب",view_silver:"عرض مخطط الفضة",karat_title:"تحويل عيار الذهب",karat_aria:"نقاء الذهب",per_qian:"لكل تشيان تايواني",per_gram:"لكل غرام",per_tael:"لكل تايل تايواني",pro_feature:"ميزة Pro",waiting:"بانتظار السعر وسعر الصرف",karat_note:"المبالغ بالدولار التايواني (TWD) بحسب السعر الفوري والوزن، دون أجور الصياغة.",src:"الأسعار الفورية Gold API · الصرف ExchangeRate-API",back:"→ رجوع",advanced:"مخطط متقدم",periods_aria:"النطاق الزمني",p0:"24 ساعة",p1:"أسبوع",p2:"شهر",p3:"3 أشهر",p4:"6 أشهر",p5:"سنة",locked_guide:"النطاقات الستة للتاريخ ميزة Pro. تظهر أدناه معاينة مقفلة.",guide:"اسحب على المخطط لقراءة أسعار تجريبية",guide_wait:"بانتظار سعر فوري ليظهر المنحنى التجريبي.",lock_cta:"🔒 افتح Pro لعرض المخطط الكامل",m_move:"تغيّر النطاق (تجريبي)",m_high:"الأعلى (تجريبي)",m_low:"الأدنى (تجريبي)",demo:"تجريبي Demo",chart_note:"وضع المعاينة يعرض منحنى تجريبيًا (السعر الفوري حقيقي؛ تظهر البيانات التاريخية الحقيقية عند ربط واجهة بيانات مرخّصة). المبالغ بالدولار الأمريكي للأونصة الترويسية.",slider_aria:"نقطة زمنية على المنحنى التجريبي",pw_title:"فتح GoldGlance Pro",pw_body:"يفتح Pro جميع النطاقات الستة للتاريخ وتحويل العيار وبلا إعلانات.",pw_note:"هذه معاينة للميزات ببيانات تاريخية تجريبية. دون تسجيل دخول أو دفع.",pw_unlock:"جرّبها في وضع المعاينة",pw_back:"رجوع",adv_title:"شموع %1$s",adv_loading:"جارٍ تحميل المخطط المتقدم…",adv_fail:"تعذّر تحميل المخطط المتقدم. تحقّق من الاتصال وأعد المحاولة.",adv_retry:"إعادة المحاولة",theme_light:"فاتح",theme_dark:"داكن",theme_aria:"تبديل خلفية المخطط",lang:"اللغة",tv_loc:"ar_AE"},
+"hi": {title:"GoldGlance Pro प्रीव्यू",sub:"निजी प्रीव्यू · प्लान बदलने पर कोई शुल्क नहीं",toggle_free:"अभी: निःशुल्क दृश्य · पूरा Pro खोलें",toggle_pro:"अभी: पूरा Pro · निःशुल्क दृश्य पर जाएँ",q_loading:"लाइव भाव लिए जा रहे हैं…",q_ok:"लाइव भाव मिल गए",q_partial:"कुछ लाइव डेटा उपलब्ध नहीं है। कनेक्शन जाँचकर फिर कोशिश करें।",q_retry:"भाव फिर लें",gold:"सोने का वैश्विक हाजिर भाव",silver:"चाँदी का वैश्विक हाजिर भाव",loading:"लोड हो रहा है",unavailable:"अभी उपलब्ध नहीं",per_oz:" / ट्रॉय औंस",view_gold:"सोने का चार्ट देखें",view_silver:"चाँदी का चार्ट देखें",karat_title:"कैरेट शुद्धता रूपांतरण",karat_aria:"सोने की शुद्धता",per_qian:"प्रति ताइवानी चियान",per_gram:"प्रति ग्राम",per_tael:"प्रति ताइवानी टेल",pro_feature:"Pro सुविधा",waiting:"भाव और विनिमय दर की प्रतीक्षा",karat_note:"राशि TWD में, हाजिर भाव और वज़न से, बनवाई शुल्क के बिना।",src:"हाजिर भाव Gold API · विनिमय दर ExchangeRate-API",back:"← वापस",advanced:"एडवांस चार्ट",periods_aria:"चार्ट अवधि",p0:"24 घंटे",p1:"1 सप्ताह",p2:"1 माह",p3:"3 माह",p4:"6 माह",p5:"1 वर्ष",locked_guide:"सभी 6 इतिहास अवधियाँ Pro में हैं। नीचे लॉक्ड प्रीव्यू है।",guide:"डेमो भाव देखने के लिए चार्ट खींचें",guide_wait:"डेमो वक्र के लिए लाइव भाव की प्रतीक्षा।",lock_cta:"🔒 पूरा चार्ट देखने के लिए Pro खोलें",m_move:"अवधि में बदलाव (डेमो)",m_high:"उच्चतम (डेमो)",m_low:"न्यूनतम (डेमो)",demo:"डेमो Demo",chart_note:"प्रीव्यू मोड में डेमो वक्र दिखता है (हाजिर भाव असली है; असली इतिहास लाइसेंस वाला डेटा API जुड़ने पर आएगा)। चार्ट राशि USD प्रति ट्रॉय औंस।",slider_aria:"डेमो वक्र का समय बिंदु",pw_title:"GoldGlance Pro खोलें",pw_body:"Pro में सभी 6 इतिहास अवधियाँ, कैरेट रूपांतरण और विज्ञापन-मुक्त अनुभव।",pw_note:"यह डेमो इतिहास वाला फीचर प्रीव्यू है। लॉगिन या भुगतान नहीं।",pw_unlock:"प्रीव्यू मोड में आज़माएँ",pw_back:"वापस",adv_title:"%1$s कैंडलस्टिक",adv_loading:"एडवांस चार्ट लोड हो रहा है…",adv_fail:"एडवांस चार्ट लोड नहीं हो सका। कनेक्शन जाँचकर फिर कोशिश करें।",adv_retry:"फिर कोशिश करें",theme_light:"सफ़ेद",theme_dark:"गहरा",theme_aria:"चार्ट की पृष्ठभूमि बदलें",lang:"भाषा",tv_loc:"in"},
+"id": {title:"Pratinjau GoldGlance Pro",sub:"Pratinjau pribadi · berganti paket tidak menagih biaya",toggle_free:"Saat ini: tampilan Gratis · beralih ke Pro penuh",toggle_pro:"Saat ini: Pro penuh · beralih ke tampilan Gratis",q_loading:"Mengambil harga langsung…",q_ok:"Harga langsung dimuat",q_partial:"Sebagian data langsung tidak tersedia. Periksa koneksi lalu coba lagi.",q_retry:"Ambil ulang harga",gold:"Harga spot emas global",silver:"Harga spot perak global",loading:"Memuat",unavailable:"Belum tersedia",per_oz:" / ons troy",view_gold:"Lihat grafik emas",view_silver:"Lihat grafik perak",karat_title:"Konversi kadar karat",karat_aria:"Kadar emas",per_qian:"Per qian Taiwan",per_gram:"Per gram",per_tael:"Per tael Taiwan",pro_feature:"Fitur Pro",waiting:"Menunggu harga dan kurs",karat_note:"Nilai dalam TWD dari harga spot dan berat, belum termasuk ongkos pembuatan.",src:"Harga spot Gold API · Kurs ExchangeRate-API",back:"← Kembali",advanced:"Grafik lanjutan",periods_aria:"Rentang grafik",p0:"24 jam",p1:"1 minggu",p2:"1 bulan",p3:"3 bulan",p4:"6 bulan",p5:"1 tahun",locked_guide:"Keenam rentang riwayat adalah fitur Pro. Pratinjau terkunci ada di bawah.",guide:"Seret grafik untuk melihat harga demo",guide_wait:"Menunggu harga langsung sebelum kurva demo tampil.",lock_cta:"🔒 Buka Pro untuk grafik lengkap",m_move:"Perubahan rentang (demo)",m_high:"Tertinggi (demo)",m_low:"Terendah (demo)",demo:"Demo",chart_note:"Mode pratinjau menampilkan kurva demo (harga spot asli; riwayat asli muncul setelah API riwayat berlisensi terhubung). Nilai grafik dalam USD per ons troy.",slider_aria:"Titik waktu kurva demo",pw_title:"Buka GoldGlance Pro",pw_body:"Pro membuka 6 rentang riwayat, konversi karat, dan tanpa iklan.",pw_note:"Ini pratinjau fitur dengan riwayat demo. Tanpa login atau pembayaran.",pw_unlock:"Coba di mode pratinjau",pw_back:"Kembali",adv_title:"Candlestick %1$s",adv_loading:"Memuat grafik lanjutan…",adv_fail:"Grafik lanjutan tidak dapat dimuat. Periksa koneksi lalu coba lagi.",adv_retry:"Coba lagi",theme_light:"Terang",theme_dark:"Gelap",theme_aria:"Ganti latar grafik",lang:"Bahasa",tv_loc:"id_ID"},
+"ja": {title:"GoldGlance Pro お試し",sub:"個人用お試し · プラン切替で課金されません",toggle_free:"現在：無料表示 · Pro 全機能に切替",toggle_pro:"現在：Pro 全機能 · 無料表示に切替",q_loading:"リアルタイム価格を取得中…",q_ok:"リアルタイム価格を取得しました",q_partial:"一部のデータを取得できません。接続を確認して再試行してください。",q_retry:"価格を再取得",gold:"金の国際スポット価格",silver:"銀の国際スポット価格",loading:"読み込み中",unavailable:"現在取得できません",per_oz:"／トロイオンス",view_gold:"金のチャートを見る",view_silver:"銀のチャートを見る",karat_title:"金の純度換算",karat_aria:"金の純度",per_qian:"台湾銭あたり",per_gram:"1グラムあたり",per_tael:"台湾両あたり",pro_feature:"Pro 機能",waiting:"価格と為替を待機中",karat_note:"金額は台湾ドル（TWD）。スポット価格と重量から計算し、加工費は含みません。",src:"スポット価格 Gold API · 為替 ExchangeRate-API",back:"← 戻る",advanced:"詳細チャート",periods_aria:"チャート期間",p0:"24時間",p1:"1週間",p2:"1か月",p3:"3か月",p4:"6か月",p5:"1年",locked_guide:"6 期間の履歴チャートは Pro 機能です。下はロック中のプレビューです。",guide:"チャートをドラッグしてデモ価格を確認",guide_wait:"デモ曲線の表示にはリアルタイム価格が必要です。",lock_cta:"🔒 Pro で全チャートを見る",m_move:"期間の騰落（デモ）",m_high:"高値（デモ）",m_low:"安値（デモ）",demo:"デモ Demo",chart_note:"お試しモードはデモ曲線です（スポット価格は実データ。実際の履歴はライセンス済み履歴 API 接続後に切り替わります）。チャート金額は USD／トロイオンス。",slider_aria:"デモ曲線の時点",pw_title:"GoldGlance Pro を解除",pw_body:"Pro では 6 期間の履歴、金の純度換算、広告なしが使えます。",pw_note:"機能のお試しで、履歴はデモです。ログインや支払いは不要です。",pw_unlock:"お試しモードで体験",pw_back:"戻る",adv_title:"%1$s ローソク足",adv_loading:"詳細チャートを読み込み中…",adv_fail:"詳細チャートを読み込めませんでした。接続を確認して再試行してください。",adv_retry:"再試行",theme_light:"白",theme_dark:"黒",theme_aria:"チャートの背景を切り替え",lang:"言語",tv_loc:"ja"},
+"th": {title:"GoldGlance Pro ทดลองใช้",sub:"ทดลองส่วนตัว · การสลับแผนไม่มีค่าใช้จ่าย",toggle_free:"ตอนนี้: มุมมองฟรี · สลับเป็น Pro เต็มรูปแบบ",toggle_pro:"ตอนนี้: Pro เต็มรูปแบบ · สลับเป็นมุมมองฟรี",q_loading:"กำลังดึงราคาล่าสุด…",q_ok:"โหลดราคาล่าสุดแล้ว",q_partial:"ข้อมูลบางส่วนไม่พร้อมใช้งาน โปรดตรวจสอบการเชื่อมต่อแล้วลองใหม่",q_retry:"ดึงราคาอีกครั้ง",gold:"ราคาสปอตทองคำโลก",silver:"ราคาสปอตเงินโลก",loading:"กำลังโหลด",unavailable:"ยังไม่พร้อมใช้งาน",per_oz:" / ทรอยออนซ์",view_gold:"ดูกราฟทองคำ",view_silver:"ดูกราฟเงิน",karat_title:"แปลงความบริสุทธิ์ทองคำ",karat_aria:"ความบริสุทธิ์ของทอง",per_qian:"ต่อเฉียนไต้หวัน",per_gram:"ต่อกรัม",per_tael:"ต่อตำลึงไต้หวัน",pro_feature:"ฟีเจอร์ Pro",waiting:"รอราคาและอัตราแลกเปลี่ยน",karat_note:"จำนวนเงินเป็น TWD คำนวณจากราคาสปอตและน้ำหนัก ไม่รวมค่ากำเหน็จ",src:"ราคาสปอต Gold API · อัตราแลกเปลี่ยน ExchangeRate-API",back:"← กลับ",advanced:"กราฟขั้นสูง",periods_aria:"ช่วงเวลากราฟ",p0:"24 ชั่วโมง",p1:"1 สัปดาห์",p2:"1 เดือน",p3:"3 เดือน",p4:"6 เดือน",p5:"1 ปี",locked_guide:"กราฟย้อนหลังทั้ง 6 ช่วงเป็นฟีเจอร์ Pro ด้านล่างคือตัวอย่างที่ล็อกไว้",guide:"ลากกราฟเพื่อดูราคาตัวอย่าง",guide_wait:"รอราคาล่าสุดก่อนจึงจะแสดงเส้นตัวอย่าง",lock_cta:"🔒 ปลดล็อก Pro เพื่อดูกราฟเต็ม",m_move:"การเปลี่ยนแปลงในช่วง (ตัวอย่าง)",m_high:"สูงสุด (ตัวอย่าง)",m_low:"ต่ำสุด (ตัวอย่าง)",demo:"ตัวอย่าง Demo",chart_note:"โหมดทดลองแสดงเส้นตัวอย่าง (ราคาสปอตเป็นของจริง ข้อมูลย้อนหลังจริงจะใช้เมื่อเชื่อม API ที่ได้รับอนุญาต) จำนวนเงินในกราฟเป็น USD ต่อทรอยออนซ์",slider_aria:"จุดเวลาบนเส้นตัวอย่าง",pw_title:"ปลดล็อก GoldGlance Pro",pw_body:"Pro ปลดล็อกกราฟย้อนหลัง 6 ช่วง การแปลงความบริสุทธิ์ และไม่มีโฆษณา",pw_note:"นี่คือการทดลองฟีเจอร์ ข้อมูลย้อนหลังเป็นตัวอย่าง ไม่ต้องล็อกอินหรือชำระเงิน",pw_unlock:"ลองใช้ในโหมดทดลอง",pw_back:"กลับ",adv_title:"แท่งเทียน %1$s",adv_loading:"กำลังโหลดกราฟขั้นสูง…",adv_fail:"โหลดกราฟขั้นสูงไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองใหม่",adv_retry:"ลองใหม่",theme_light:"สว่าง",theme_dark:"มืด",theme_aria:"สลับพื้นหลังกราฟ",lang:"ภาษา",tv_loc:"th"},
+"tr": {title:"GoldGlance Pro önizleme",sub:"Kişisel önizleme · plan değiştirmek ücret doğurmaz",toggle_free:"Şu an: Ücretsiz görünüm · tam Pro'ya geç",toggle_pro:"Şu an: Tam Pro · ücretsiz görünüme geç",q_loading:"Canlı fiyatlar alınıyor…",q_ok:"Canlı fiyatlar yüklendi",q_partial:"Bazı canlı veriler alınamadı. Bağlantınızı kontrol edip tekrar deneyin.",q_retry:"Fiyatları yeniden al",gold:"Küresel spot altın",silver:"Küresel spot gümüş",loading:"Yükleniyor",unavailable:"Şimdilik alınamıyor",per_oz:" / troy ons",view_gold:"Altın grafiğini gör",view_silver:"Gümüş grafiğini gör",karat_title:"Ayar saflığı dönüştürme",karat_aria:"Altın saflığı",per_qian:"Tayvan qianı başına",per_gram:"Gram başına",per_tael:"Tayvan taeli başına",pro_feature:"Pro özelliği",waiting:"Fiyat ve kur bekleniyor",karat_note:"Tutarlar TWD cinsindendir; spot fiyat ve ağırlıktan hesaplanır, işçilik hariçtir.",src:"Spot fiyat Gold API · Kur ExchangeRate-API",back:"← Geri",advanced:"Gelişmiş grafik",periods_aria:"Grafik aralığı",p0:"24 saat",p1:"1 hafta",p2:"1 ay",p3:"3 ay",p4:"6 ay",p5:"1 yıl",locked_guide:"6 geçmiş aralığının tümü Pro özelliğidir. Aşağıda kilitli bir önizleme var.",guide:"Demo fiyatları görmek için grafiği sürükleyin",guide_wait:"Demo eğri için canlı fiyat bekleniyor.",lock_cta:"🔒 Tam grafik için Pro'yu aç",m_move:"Aralık değişimi (demo)",m_high:"En yüksek (demo)",m_low:"En düşük (demo)",demo:"Demo",chart_note:"Önizleme modu demo eğri gösterir (spot fiyat gerçektir; gerçek geçmiş, lisanslı bir geçmiş API'si bağlanınca gelir). Grafik tutarları USD / troy ons.",slider_aria:"Demo eğri zaman noktası",pw_title:"GoldGlance Pro'yu aç",pw_body:"Pro, 6 geçmiş aralığını, ayar dönüştürmeyi ve reklamsız kullanımı açar.",pw_note:"Bu, demo geçmişli bir özellik önizlemesidir. Giriş veya ödeme yok.",pw_unlock:"Önizleme modunda dene",pw_back:"Geri",adv_title:"%1$s mum grafiği",adv_loading:"Gelişmiş grafik yükleniyor…",adv_fail:"Gelişmiş grafik yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",adv_retry:"Tekrar dene",theme_light:"Açık",theme_dark:"Koyu",theme_aria:"Grafik arka planını değiştir",lang:"Dil",tv_loc:"tr"},
+"vi": {title:"Xem thử GoldGlance Pro",sub:"Xem thử cá nhân · đổi gói không bị tính phí",toggle_free:"Hiện tại: Bản miễn phí · chuyển sang Pro đầy đủ",toggle_pro:"Hiện tại: Pro đầy đủ · chuyển về bản miễn phí",q_loading:"Đang lấy giá trực tiếp…",q_ok:"Đã tải giá trực tiếp",q_partial:"Một số dữ liệu trực tiếp không khả dụng. Hãy kiểm tra kết nối rồi thử lại.",q_retry:"Lấy lại giá",gold:"Giá vàng giao ngay quốc tế",silver:"Giá bạc giao ngay quốc tế",loading:"Đang tải",unavailable:"Tạm thời chưa có",per_oz:" / ounce troy",view_gold:"Xem biểu đồ vàng",view_silver:"Xem biểu đồ bạc",karat_title:"Quy đổi tuổi vàng",karat_aria:"Độ tinh khiết của vàng",per_qian:"Mỗi tiền Đài Loan",per_gram:"Mỗi gam",per_tael:"Mỗi lạng Đài Loan",pro_feature:"Tính năng Pro",waiting:"Đang chờ giá và tỷ giá",karat_note:"Số tiền tính bằng TWD theo giá giao ngay và khối lượng, chưa gồm tiền công.",src:"Giá giao ngay Gold API · Tỷ giá ExchangeRate-API",back:"← Quay lại",advanced:"Biểu đồ nâng cao",periods_aria:"Khoảng thời gian",p0:"24 giờ",p1:"1 tuần",p2:"1 tháng",p3:"3 tháng",p4:"6 tháng",p5:"1 năm",locked_guide:"Cả 6 khoảng lịch sử là tính năng Pro. Bên dưới là bản xem trước đã khóa.",guide:"Kéo biểu đồ để xem giá minh họa",guide_wait:"Đang chờ giá trực tiếp để hiển thị đường minh họa.",lock_cta:"🔒 Mở Pro để xem đầy đủ biểu đồ",m_move:"Biến động (minh họa)",m_high:"Cao nhất (minh họa)",m_low:"Thấp nhất (minh họa)",demo:"Minh họa Demo",chart_note:"Chế độ xem thử hiển thị đường minh họa (giá giao ngay là thật; lịch sử thật sẽ có khi kết nối API lịch sử được cấp phép). Số tiền trên biểu đồ là USD mỗi ounce troy.",slider_aria:"Mốc thời gian đường minh họa",pw_title:"Mở GoldGlance Pro",pw_body:"Pro mở cả 6 khoảng lịch sử, quy đổi tuổi vàng và không quảng cáo.",pw_note:"Đây là bản xem thử tính năng với lịch sử minh họa. Không cần đăng nhập hay thanh toán.",pw_unlock:"Dùng thử ở chế độ xem thử",pw_back:"Quay lại",adv_title:"Nến %1$s",adv_loading:"Đang tải biểu đồ nâng cao…",adv_fail:"Không tải được biểu đồ nâng cao. Hãy kiểm tra kết nối rồi thử lại.",adv_retry:"Thử lại",theme_light:"Sáng",theme_dark:"Tối",theme_aria:"Đổi nền biểu đồ",lang:"Ngôn ngữ",tv_loc:"vi_VN"}
+};
 const element = id => document.getElementById(id);
+function store(key, value) {
+  try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch { /* storage may be blocked */ }
+  return null;
+}
+function pickLocale(tag) {
+  const language = String(tag).split("-")[0].toLowerCase();
+  if (language === "zh") return /Hans|CN|SG/i.test(tag) ? "zh-CN" : "zh-TW";
+  if (language === "in") return "id";
+  return Object.hasOwn(I18N, language) ? language : "en";
+}
+const asked = new URLSearchParams(location.search).get("lang");
+let locale = Object.keys(I18N).find(code => code.toLowerCase() === String(asked).toLowerCase())
+  ?? (Object.hasOwn(I18N, store("goldglance-lang")) ? store("goldglance-lang") : pickLocale(navigator.language || "zh-TW"));
+const T = key => I18N[locale][key];
+const langNames = {"zh-TW":"繁體中文","zh-CN":"简体中文",en:"English",ja:"日本語",th:"ไทย",ar:"العربية",hi:"हिन्दी",id:"Indonesia",tr:"Türkçe",vi:"Tiếng Việt"};
+let theme = store("goldglance-theme") === "dark" ? "dark" : "light";
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#ffffff" : "#121215";
+  document.querySelectorAll("[data-theme-btn]").forEach(button => {
+    button.textContent = theme === "light" ? T("theme_dark") : T("theme_light");
+    button.setAttribute("aria-label", T("theme_aria"));
+  });
+}
+function applyText() {
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  document.title = T("title");
+  document.querySelectorAll("[data-i]").forEach(node => { node.textContent = T(node.dataset.i); });
+  document.querySelectorAll("[data-a]").forEach(node => node.setAttribute("aria-label", T(node.dataset.a)));
+  const select = element("lang-select");
+  if (!select.options.length) Object.entries(langNames).forEach(([code, name]) => select.add(new Option(name, code)));
+  select.value = locale;
+  select.setAttribute("aria-label", T("lang"));
+}
 const home = element("preview-home"), chart = element("preview-chart"), advanced = element("preview-advanced");
 const paywall = element("preview-paywall"), svg = element("trend");
 const products = {
-  gold: { code:"XAU", symbol:"OANDA:XAUUSD", name:"國際現貨金" },
-  silver: { code:"XAG", symbol:"OANDA:XAGUSD", name:"國際現貨銀" }
+  gold: { code:"XAU", symbol:"OANDA:XAUUSD", key:"gold" },
+  silver: { code:"XAG", symbol:"OANDA:XAGUSD", key:"silver" }
 };
 const periods = [
-  { label:"24小時", days:1 }, { label:"1週", days:7 }, { label:"1月", days:30 },
-  { label:"3月", days:90 }, { label:"半年", days:182 }, { label:"1年", days:365 }
+  { key:"p0", days:1 }, { key:"p1", days:7 }, { key:"p2", days:30 },
+  { key:"p3", days:90 }, { key:"p4", days:182 }, { key:"p5", days:365 }
 ];
-const USD = new Intl.NumberFormat("zh-TW",{style:"currency",currency:"USD",currencyDisplay:"code"});
-const amount = new Intl.NumberFormat("zh-TW",{minimumFractionDigits:2,maximumFractionDigits:2});
-const dateFormat = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
-const longDate = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",year:"numeric",month:"numeric",day:"numeric"});
+let USD, amount, dateFormat, longDate;
+function makeFormats() {
+  USD = new Intl.NumberFormat(locale,{style:"currency",currency:"USD",currencyDisplay:"code"});
+  amount = new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2});
+  dateFormat = new Intl.DateTimeFormat(locale,{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+  longDate = new Intl.DateTimeFormat(locale,{timeZone:"Asia/Taipei",year:"numeric",month:"numeric",day:"numeric"});
+}
+makeFormats();
 const prices = {};
-let exchangeRate, pro = false, karat = 24, metal = "gold", period = 0;
+let quoteState = "q_loading", exchangeRate, pro = false, karat = 24, metal = "gold", period = 0;
 let plotted = [], pointIndex = 0, pendingUnlock, frame, frameTimeout, navigationPending = false;
 
 class CommercialHistoryProvider {
@@ -163,12 +228,11 @@ class DemoHistoryProvider extends CommercialHistoryProvider {
 
 const historyProvider = new DemoHistoryProvider();
 const rangeNav = element("periods");
-periods.forEach(({ label }, index) => {
+periods.forEach((_, index) => {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.period = index;
-  button.textContent = label;
-  button.addEventListener("click", () => requirePro(index >= 3, () => { period = index; draw(); }));
+  button.addEventListener("click", () => requirePro(true, () => { period = index; draw(); }));
   rangeNav.append(button);
 });
 
@@ -184,16 +248,20 @@ async function requestJson(url) {
   }
 }
 
+function paintPrice(name) {
+  element("preview-" + name + "-price").textContent = prices[name] ? USD.format(prices[name].value) + T("per_oz") : quoteState === "q_loading" ? T("loading") : T("unavailable");
+}
 async function loadQuotes() {
   element("quote-retry").hidden = true;
-  element("quote-status").textContent = "正在取得即時報價…";
+  quoteState = "q_loading";
+  element("quote-status").textContent = T("q_loading");
   const results = await Promise.allSettled([
     ...Object.entries(products).map(async ([name, product]) => {
       const data = await requestJson("https://api.gold-api.com/price/" + product.code);
       if (!Number.isFinite(data.price) || data.price <= 0) throw new Error("Invalid spot price");
       const time = Date.parse(data.updatedAt);
       prices[name] = { value:data.price, time:Number.isFinite(time) ? time : Date.now() };
-      element("preview-" + name + "-price").textContent = USD.format(data.price) + "／金衡盎司";
+      paintPrice(name);
     }),
     requestJson("https://open.er-api.com/v6/latest/USD").then(data => {
       const rate = data.rates?.TWD;
@@ -202,9 +270,10 @@ async function loadQuotes() {
     })
   ]);
   const missing = Object.keys(products).filter(name => !prices[name]);
-  missing.forEach(name => { element("preview-" + name + "-price").textContent = "暫時無法取得"; });
+  missing.forEach(paintPrice);
   const unavailable = results.some(result => result.status === "rejected");
-  element("quote-status").textContent = unavailable ? "部分即時資料無法取得，請檢查網路後重試。" : "已取得即時報價";
+  quoteState = unavailable ? "q_partial" : "q_ok";
+  element("quote-status").textContent = T(quoteState);
   element("quote-retry").hidden = !unavailable;
   updateUnits();
   if (!chart.hidden) draw();
@@ -215,8 +284,7 @@ function setPro(value) {
   pro = value;
   const toggle = element("view-toggle");
   toggle.setAttribute("aria-pressed", pro);
-  toggle.textContent = pro ? "目前：Pro 完整解鎖 · 切換免費視角" : "目前：免費視角 · 切換 Pro 完整解鎖";
-  if (!pro && period >= 3) period = 0;
+  toggle.textContent = pro ? T("toggle_pro") : T("toggle_free");
   updateUnits();
   draw();
 }
@@ -240,7 +308,7 @@ function updateUnits() {
   });
   const gram = prices.gold?.value / 31.1034768 * exchangeRate * karat / 24;
   Object.entries({ qian:3.75, gram:1, tael:37.5 }).forEach(([unit, weight]) => {
-    element("per-" + unit).textContent = !pro ? "Pro 功能" : Number.isFinite(gram) ? amount.format(gram * weight) : "等待報價及匯率";
+    element("per-" + unit).textContent = !pro ? T("pro_feature") : Number.isFinite(gram) ? amount.format(gram * weight) : T("waiting");
   });
 }
 document.querySelectorAll("[data-karat]").forEach(button => button.addEventListener("click", () => {
@@ -264,13 +332,16 @@ function showPoint(index) {
 function draw() {
   Array.from(rangeNav.children).forEach((button, index) => {
     button.setAttribute("aria-pressed", period === index);
-    button.dataset.locked = !pro && index >= 3;
-    button.setAttribute("aria-label", periods[index].label + (!pro && index >= 3 ? "，Pro 功能" : ""));
-    button.textContent = periods[index].label + (!pro && index >= 3 ? " 🔒" : "");
+    button.dataset.locked = !pro;
+    button.setAttribute("aria-label", T(periods[index].key) + (!pro ? ", " + T("pro_feature") : ""));
+    button.textContent = T(periods[index].key) + (!pro ? " 🔒" : "");
   });
   const spot = prices[metal];
   element("chart-data").hidden = !spot;
-  element("chart-guide").textContent = spot ? "拖曳圖表查詢示範價格" : "等待即時報價，取得報價後才會顯示示範曲線。";
+  element("chart-guide").textContent = !spot ? T("guide_wait") : pro ? T("guide") : T("locked_guide");
+  element("chart-stage").dataset.locked = !pro;
+  element("lock-cta").hidden = pro;
+  svg.tabIndex = pro ? 0 : -1;
   if (!spot) return;
   const history = historyProvider.getHistory({product:products[metal],interval:periods[period],spot:spot.value,endTime:spot.time});
   const values = history.map(point => point.price);
@@ -288,6 +359,7 @@ function draw() {
 }
 
 function scrub(event) {
+  if (!pro) return;
   const box = svg.getBoundingClientRect();
   const proportion = ((event.clientX - box.left) / box.width * 360 - 12) / 336;
   showPoint(Math.round(proportion * (plotted.length - 1)));
@@ -295,6 +367,7 @@ function scrub(event) {
 svg.addEventListener("pointerdown", event => { svg.setPointerCapture(event.pointerId); scrub(event); });
 svg.addEventListener("pointermove", event => { if (svg.hasPointerCapture(event.pointerId)) scrub(event); });
 svg.addEventListener("keydown", event => {
+  if (!pro) return;
   const target = {ArrowLeft:pointIndex-1,ArrowRight:pointIndex+1,Home:0,End:plotted.length-1}[event.key];
   if (target !== undefined) { event.preventDefault(); showPoint(target); }
 });
@@ -309,12 +382,12 @@ function showScreen() {
   advanced.hidden = active !== "advanced";
   if (active) metal = screen.metal;
   if (active === "chart") {
-    element("preview-chart-title").textContent = products[metal].name;
+    element("preview-chart-title").textContent = T(products[metal].key);
     draw();
     element("preview-back").focus({preventScroll:true});
   }
   if (active === "advanced") {
-    element("advanced-title").textContent = products[metal].name + " K 線";
+    element("advanced-title").textContent = T("adv_title").replace("%1$s", T(products[metal].key));
     startAdvanced();
     element("advanced-back").focus({preventScroll:true});
   } else {
@@ -356,20 +429,21 @@ function chartState(message, retry) {
 }
 function failAdvanced() {
   clearFrame();
-  chartState("無法載入進階 K 線，請檢查網路後重試。",true);
+  chartState(T("adv_fail"),true);
 }
 function startAdvanced() {
   clearFrame();
   if (!navigator.onLine) { failAdvanced(); return; }
-  chartState("正在載入進階 K 線…", false);
-  const options = JSON.stringify({autosize:true,symbol:products[metal].symbol,interval:"D",timezone:"Asia/Taipei",theme:"dark",style:"1",locale:"zh_TW",allow_symbol_change:false,backgroundColor:"#121215"});
+  chartState(T("adv_loading"), false);
+  const palette = theme === "light" ? {background:"#ffffff",text:"#131722",link:"#2962ff"} : {background:"#121215",text:"#d5d5d5",link:"#aec3f6"};
+  const options = JSON.stringify({autosize:true,symbol:products[metal].symbol,interval:"D",timezone:"Asia/Taipei",theme,style:"1",locale:T("tv_loc"),allow_symbol_change:false,backgroundColor:palette.background});
   frame = document.createElement("iframe");
   frame.id = "advanced-frame";
-  frame.title = "TradingView 互動 K 線";
+  frame.title = "TradingView";
   frame.referrerPolicy = "no-referrer";
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
-  frame.srcdoc = `<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{height:100%;margin:0;background:#121215;color-scheme:dark;font:12px system-ui}.tradingview-widget-container{height:100%}.tradingview-widget-container__widget{height:calc(100% - 28px)}.tradingview-widget-copyright{height:28px;display:grid;place-items:center}.blue-text{color:#aec3f6}</style>
+  frame.srcdoc = `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{height:100%;margin:0;background:${palette.background};color:${palette.text};color-scheme:${theme};font:12px system-ui}.tradingview-widget-container{height:100%}.tradingview-widget-container__widget{height:calc(100% - 28px)}.tradingview-widget-copyright{height:28px;display:grid;place-items:center}.blue-text{color:${palette.link}}</style>
 <script>
 const watch=new MutationObserver(()=>{const chart=document.querySelector("iframe");if(!chart)return;watch.disconnect();chart.addEventListener("load",()=>parent.postMessage("preview-widget-loaded","*"),{once:true});});watch.observe(document.documentElement,{childList:true,subtree:true});
 addEventListener("error",event=>{if(event.target.id==="tv")parent.postMessage("preview-widget-error","*");},true);
@@ -388,7 +462,37 @@ window.addEventListener("message", event => {
     element("advanced-status").hidden = true;
   }
 });
+function relocalize() {
+  applyText();
+  applyTheme();
+  makeFormats();
+  paintPrice("gold");
+  paintPrice("silver");
+  element("quote-status").textContent = T(quoteState);
+  setPro(pro);
+  if (!chart.hidden || !advanced.hidden) showScreen();
+}
+element("lang-select").addEventListener("change", event => {
+  locale = event.target.value;
+  store("goldglance-lang", locale);
+  const next = new URL(location.href);
+  next.searchParams.set("lang", locale);
+  try { history.replaceState(history.state, "", next); } catch { /* data: documents cannot rewrite the URL */ }
+  relocalize();
+});
+document.querySelectorAll("[data-theme-btn]").forEach(button => button.addEventListener("click", () => {
+  theme = theme === "light" ? "dark" : "light";
+  store("goldglance-theme", theme);
+  applyTheme();
+  if (!advanced.hidden) startAdvanced();
+}));
+element("lock-cta").addEventListener("click", () => requirePro(true, () => draw()));
+store("goldglance-lang", locale);
+applyText();
+applyTheme();
 setPro(false);
+paintPrice("gold");
+paintPrice("silver");
 showScreen();
 loadQuotes();
 </script>

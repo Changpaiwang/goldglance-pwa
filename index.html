@@ -30,7 +30,7 @@
 <body>
   <script>if (new URLSearchParams(location.search).get("preview") === "pro") document.body.hidden = true;</script>
   <div class="shell">
-    <header class="brand"><img src="./icon-192.png" width="34" height="34" alt=""><span>GoldGlance</span></header>
+    <header class="brand"><img src="./icon-192.png" width="34" height="34" alt=""><span>GoldGlance</span><div class="select lang"><select id="lang-select"></select></div></header>
     <main>
       <section id="market" aria-labelledby="market-title">
         <h1 id="market-title" data-text="market">行情</h1>
@@ -128,7 +128,10 @@
     <header class="detail-toolbar">
       <button id="detail-back" class="outline" type="button" data-text="overlay_back" autofocus>← 返回</button>
       <h2 id="detail-title"></h2>
-      <a id="detail-external" class="outline" target="_blank" rel="noopener noreferrer" data-label="policy_open" hidden>↗</a>
+      <div class="detail-tools">
+        <button id="detail-theme" class="outline" type="button" data-label="chart_theme" aria-pressed="false" hidden></button>
+        <a id="detail-external" class="outline" target="_blank" rel="noopener noreferrer" data-label="policy_open" hidden>↗</a>
+      </div>
     </header>
     <div id="detail-content" class="detail-content">
       <div id="detail-status" class="detail-status" hidden>
