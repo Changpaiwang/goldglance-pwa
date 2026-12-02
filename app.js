@@ -65,7 +65,12 @@ const priceFormats = Object.fromEntries(currencies.map(currency => [
     maximumFractionDigits: currency === "TWD" || currency === "JPY" ? 0 : 2
   })
 ]));
-const formatMoney = (amount, currency) => priceFormats[currency].format(amount).replace(/^\$/, "US$");
+function formatMoney(amount, currency) {
+  const symbol = { TWD: "NT$", USD: "US$" }[currency];
+  return priceFormats[currency].formatToParts(amount)
+    .map(part => part.type === "currency" && symbol ? symbol : part.value)
+    .join("");
+}
 const quoteSource = key => (confirmed.has(key) ? "已接通" : "快取") +
   " · 更新 " + timestamp.format(new Date(quotes[key].time)) + " · gold-api.com";
 const fxSource = () => "匯率 " + (confirmed.has("FX") ? "" : "快取 · ") +
