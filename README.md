@@ -5,3 +5,5 @@
 以 HTTP 靜態伺服器提供此目錄即可開發，例如 `python3 -m http.server 8080`。正式安裝及 Service Worker 須使用 HTTPS 或 localhost。更新任何離線檔案時，同步更新 `sw.js` 內的快取版號及資源清單。
 
 iPhone Safari 開啟頁面後，使用「分享 → 加入主畫面」。
+
+影音由 GitHub Actions 每天台灣時間 08:17、20:17 從公開 YouTube 來源核對並更新，也可手動執行。網站與 Android 共用 `videos.json`。PWA 連線時優先讀取同一份清單，離線時讀取已儲存的清單或隨版清單，並隱藏超過 30 天的影片。

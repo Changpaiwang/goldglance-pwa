@@ -1,5 +1,5 @@
 import baseline from "./baseline.js";
-import videos from "./videos.js";
+import bundledVideos from "./videos.js";
 
 const $ = id => document.getElementById(id);
 const currencies = Object.keys(baseline.FX.rates);
@@ -86,9 +86,13 @@ function renderConverter() {
   $("purity-field").hidden = metal === "XAG";
   const purity = metal === "XAG" ? 1 : Number($("purity").value) / 24;
   const currency = $("convert-currency").value;
-  const weight = Math.max(0, $("weight").valueAsNumber || 0);
+  const weightField = $("weight");
+  const weight = weightField.valueAsNumber;
+  const validWeight = positive(weight);
+  weightField.setAttribute("aria-invalid", String(!validWeight));
   const computed = amount(metal, weight, purity, $("convert-unit").value, currency);
-  $("result").value = Number.isFinite(computed) ? formatMoney(computed, currency) : "重量超出可換算範圍";
+  $("result").value = !validWeight ? "請輸入大於 0 的重量"
+    : Number.isFinite(computed) ? formatMoney(computed, currency) : "重量超出可換算範圍";
   $("converter-source").textContent = quoteSource(metal);
   $("converter-fx").textContent = fxSource();
 }
@@ -133,12 +137,16 @@ async function refresh() {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 8000);
       try {
-        await Promise.allSettled(Object.keys(endpoints).map(key => fetchQuote(key, controller.signal)));
+        await Promise.allSettled([
+          ...Object.keys(endpoints).map(key => fetchQuote(key, controller.signal)),
+          fetchVideos(controller.signal)
+        ]);
       } finally {
         clearTimeout(timeout);
       }
       save("quotes", quotes);
     }
+    renderVideos();
     renderMarket();
     renderConverter();
   } finally {
@@ -157,14 +165,48 @@ function showPage(id) {
 
 let pinned = load("pinned-video");
 const videoList = $("video-list");
+const maxVideoAge = 30 * 24 * 60 * 60 * 1000;
+const youtubeWatch = "https://www.youtube.com/watch?v=";
+const validVideoId = /^[A-Za-z0-9_-]{11}$/;
+let currentVideos = load("videos");
+
+function freshVideos(source) {
+  if (!Array.isArray(source)) return [];
+  const now = Date.now();
+  const seen = new Set();
+  return source.filter(video => {
+    if (!video || !validVideoId.test(video.id) || video.url !== youtubeWatch + video.id ||
+        seen.has(video.id) || !video.title || !video.channel ||
+        !/^\d{4}\/\d{2}\/\d{2}$/.test(video.publishedDate)) return false;
+    const published = Date.parse(video.publishedAt);
+    if (!(published <= now && published >= now - maxVideoAge)) return false;
+    seen.add(video.id);
+    return true;
+  }).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 6);
+}
+
+async function fetchVideos(signal) {
+  const response = await fetch("./videos.json", { cache: "no-store", signal });
+  if (!response.ok) return;
+  const next = freshVideos((await response.json()).videos);
+  if (next.length) {
+    currentVideos = next;
+    save("videos", next);
+  }
+}
+
 function renderVideos() {
+  const cached = freshVideos(currentVideos);
+  const videos = cached.length ? cached : freshVideos(bundledVideos);
+  $("video-empty").hidden = videos.length > 0;
+  videoList.hidden = !videos.length;
   const first = videos.find(video => video.url === pinned);
   const ordered = first ? [first, ...videos.filter(video => video !== first)] : videos;
   const fragment = document.createDocumentFragment();
   for (const video of ordered) {
     const card = $("video-template").content.cloneNode(true);
     card.querySelector("h3").textContent = video.title;
-    card.querySelector(".meta").textContent = video.channel;
+    card.querySelector(".meta").textContent = video.channel + " · " + video.publishedDate;
     card.querySelector("a").href = video.url;
     const button = card.querySelector(".pin");
     const active = video.url === pinned;
@@ -176,8 +218,8 @@ function renderVideos() {
       renderVideos();
       const newIndex = active ? videos.indexOf(video) : 0;
       const movedButton = videoList.querySelectorAll(".pin")[newIndex];
-      movedButton.focus({ preventScroll: true });
-      movedButton.closest(".video").scrollIntoView({ block: "nearest" });
+      movedButton?.focus({ preventScroll: true });
+      movedButton?.closest(".video").scrollIntoView({ block: "nearest" });
     });
     fragment.append(card);
   }
@@ -191,6 +233,9 @@ $("market-tab").addEventListener("click", () => showPage("market"));
 $("converter-tab").addEventListener("click", () => showPage("converter"));
 $("refresh").addEventListener("click", refresh);
 window.addEventListener("online", refresh);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refresh();
+});
 renderMarket();
 renderConverter();
 renderVideos();

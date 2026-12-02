@@ -1,15 +1,20 @@
 const prefix = "goldglance-pwa-";
-const version = prefix + "2";
+const version = prefix + "3";
 const root = new URL("./", self.location);
-const shell = ["./", "./index.html", "./style.css", "./app.js", "./baseline.js", "./videos.js",
-  "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
-const shellURLs = new Set(shell.map(path => new URL(path, root).href));
+const live = ["./", "./index.html", "./style.css", "./app.js", "./videos.js", "./videos.json", "./baseline.js"];
+const shell = [...live, "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
+const absolute = paths => new Set(paths.map(path => new URL(path, root).href));
+const shellURLs = absolute(shell);
+const liveURLs = absolute(live);
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(
-    shell.map(path => new Request(new URL(path, root), { cache: "reload" }))
-  )));
+  event.waitUntil((async () => {
+    const cache = await caches.open(version);
+    await cache.addAll(shell.map(path => new Request(new URL(path, root), { cache: "reload" })));
+    await self.skipWaiting();
+  })());
 });
+
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
@@ -17,10 +22,25 @@ self.addEventListener("activate", event => {
     await self.clients.claim();
   })());
 });
+
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET" || !shellURLs.has(event.request.url)) return;
+  const url = event.request.url;
+  if (event.request.method !== "GET" || !shellURLs.has(url)) return;
   event.respondWith((async () => {
     const cache = await caches.open(version);
-    return (await cache.match(event.request)) ?? fetch(event.request);
+    if (!liveURLs.has(url)) return (await cache.match(url)) ?? fetch(event.request);
+
+    try {
+      const response = await fetch(event.request, { cache: "no-cache" });
+      if (response.ok) {
+        await cache.put(url, response.clone());
+        return response;
+      }
+      return (await cache.match(url)) ?? response;
+    } catch (error) {
+      const cached = await cache.match(url);
+      if (cached) return cached;
+      throw error;
+    }
   })());
 });
