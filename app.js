@@ -931,6 +931,7 @@ for (const [key, { trigger }] of Object.entries(details)) {
     history.pushState({ ...history.state, goldglanceOverlay: key, goldglanceScroll: window.scrollY }, "");
     syncDetail();
   });
+  trigger.inert = false;
 }
 $("detail-back").addEventListener("click", closeDetail);
 $("detail-retry").addEventListener("click", loadDetail);
