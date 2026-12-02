@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D10">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GoldGlance">
+  <meta name="description" content="查詢國際現貨金銀價格，按台錢、公克及其他常用單位即時換算。">
+  <title>GoldGlance</title>
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="brand"><img src="./icon-192.png" width="34" height="34" alt=""><span>GoldGlance</span></header>
+    <main>
+      <section id="market" aria-labelledby="market-title">
+        <h1 id="market-title">行情</h1>
+        <p class="intro">一眼掌握國際現貨金銀參考價</p>
+        <div class="filters">
+          <div class="select"><select id="market-currency" aria-label="行情幣別"></select></div>
+          <div class="select"><select id="market-unit" aria-label="行情重量單位"></select></div>
+        </div>
+        <article class="card gold">
+          <h2>國際現貨金</h2>
+          <p class="meta">XAU / USD · 美元／盎司</p>
+          <p id="gold-price" class="price"></p>
+          <p id="gold-source" class="meta"></p>
+          <div class="local">
+            <h3>當地換算參考</h3>
+            <p id="local-price" class="local-price" aria-live="polite"></p>
+            <p id="market-fx" class="meta"></p>
+          </div>
+          <button id="refresh" class="outline" type="button">更新</button>
+        </article>
+        <h2 class="section-title">其他參考</h2>
+        <div class="secondary">
+          <article class="card">
+            <h3>國際現貨銀</h3>
+            <p class="meta">XAG / USD · 美元／盎司</p>
+            <p id="silver-price" class="secondary-price"></p>
+            <p id="silver-source" class="meta"></p>
+          </article>
+          <article class="card">
+            <h3>金銀比</h3>
+            <p id="ratio" class="secondary-price"></p>
+            <p class="meta">盎司金 ÷ 盎司銀</p>
+          </article>
+        </div>
+        <div class="notes">
+          <p>國際現貨參考價，非官方或銀行牌價。</p>
+          <p>金銀報價由 gold-api.com 提供。<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">匯率由 ExchangeRate-API 提供</a>。</p>
+        </div>
+        <section id="videos" aria-labelledby="videos-title">
+          <h2 id="videos-title" class="section-title">外部公開黃金影音</h2>
+          <p class="intro">外部公開影片連結，由原頻道負責，僅供資訊參考，非投資建議或推介</p>
+          <div id="video-list" class="card video-list"></div>
+        </section>
+      </section>
+      <section id="converter" hidden aria-labelledby="converter-title">
+        <h1 id="converter-title">金銀換算</h1>
+        <p class="intro">以實際接通的國際現貨與匯率計算</p>
+        <div class="card fields">
+          <label for="weight">重量</label>
+          <input id="weight" type="number" inputmode="decimal" min="0" step="any" value="1">
+          <label for="metal">金屬</label>
+          <div class="select"><select id="metal"><option value="XAU">黃金</option><option value="XAG">白銀</option></select></div>
+          <div id="purity-field">
+            <label for="purity">純度</label>
+            <div class="select">
+              <select id="purity">
+                <option value="24">24K</option><option value="22">22K</option><option value="18">18K</option><option value="14">14K</option>
+              </select>
+            </div>
+          </div>
+          <label for="convert-unit">重量單位</label>
+          <div class="select"><select id="convert-unit"></select></div>
+          <label for="convert-currency">幣別</label>
+          <div class="select"><select id="convert-currency"></select></div>
+        </div>
+        <article class="card result">
+          <h2>換算參考值</h2>
+          <output id="result" for="weight metal purity convert-unit convert-currency" class="price" aria-live="polite"></output>
+          <p id="converter-source" class="meta"></p>
+          <p id="converter-fx" class="meta"></p>
+          <p class="meta">換算結果僅供參考，不代表官方或銀行牌價。</p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <nav class="dock" aria-label="分頁">
+    <div class="dock-inner">
+      <button id="market-tab" type="button" aria-controls="market" aria-pressed="true">行情</button>
+      <button id="converter-tab" type="button" aria-controls="converter" aria-pressed="false">換算</button>
+    </div>
+  </nav>
+  <template id="video-template">
+    <article class="video">
+      <h3></h3>
+      <p class="meta"></p>
+      <div class="video-actions">
+        <a class="outline" target="_blank" rel="noopener noreferrer">開啟影片 ↗</a>
+        <button class="outline pin" type="button"></button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

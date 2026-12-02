@@ -1,0 +1,198 @@
+import baseline from "./baseline.js";
+import videos from "./videos.js";
+
+const $ = id => document.getElementById(id);
+const currencies = Object.keys(baseline.FX.rates);
+const units = {
+  taelCash: { label: "台錢", grams: 3.75 },
+  tael: { label: "台兩", grams: 37.5 },
+  gram: { label: "公克", grams: 1 },
+  ounce: { label: "盎司", grams: 31.1034768 }
+};
+const endpoints = {
+  XAU: "https://api.gold-api.com/price/XAU",
+  XAG: "https://api.gold-api.com/price/XAG",
+  FX: "https://open.er-api.com/v6/latest/USD"
+};
+
+function load(key) {
+  try {
+    return JSON.parse(localStorage.getItem("goldglance-" + key));
+  } catch {
+    return null;
+  }
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem("goldglance-" + key, JSON.stringify(value));
+  } catch {
+    // The current view remains usable if private browsing or storage limits prevent saving.
+  }
+}
+
+const positive = value => Number.isFinite(value) && value > 0;
+const validQuote = (key, entry) => entry && positive(new Date(entry.time).getTime()) &&
+  (key === "FX" ? currencies.every(currency => positive(entry.rates?.[currency])) : positive(entry.price));
+const savedQuotes = load("quotes");
+const quotes = {};
+const confirmed = new Set();
+
+for (const key of Object.keys(endpoints)) {
+  const saved = savedQuotes?.[key];
+  quotes[key] = validQuote(key, saved) && new Date(saved.time) >= new Date(baseline[key].time)
+    ? saved : baseline[key];
+}
+
+function fillOptions(id, entries) {
+  const select = $(id);
+  for (const [value, label] of entries) select.add(new Option(label, value));
+}
+
+for (const view of ["market", "convert"]) {
+  fillOptions(view + "-currency", currencies.map(currency => [currency, currency]));
+  fillOptions(view + "-unit", Object.entries(units).map(([key, unit]) => [key, unit.label]));
+}
+
+const timestamp = new Intl.DateTimeFormat("zh-TW", {
+  timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+const priceFormats = Object.fromEntries(currencies.map(currency => [
+  currency, new Intl.NumberFormat("zh-TW", {
+    style: "currency", currency, currencyDisplay: "symbol",
+    minimumFractionDigits: currency === "TWD" || currency === "JPY" ? 0 : 2,
+    maximumFractionDigits: currency === "TWD" || currency === "JPY" ? 0 : 2
+  })
+]));
+const formatMoney = (amount, currency) => priceFormats[currency].format(amount).replace(/^\$/, "US$");
+const quoteSource = key => (confirmed.has(key) ? "已接通" : "快取") +
+  " · 更新 " + timestamp.format(new Date(quotes[key].time)) + " · gold-api.com";
+const fxSource = () => "匯率 " + (confirmed.has("FX") ? "" : "快取 · ") +
+  timestamp.format(new Date(quotes.FX.time)) + " · ExchangeRate-API";
+
+function amount(key, weight, purity, unit, currency) {
+  return quotes[key].price * (units[unit].grams / units.ounce.grams) *
+    quotes.FX.rates[currency] * weight * purity;
+}
+
+function renderConverter() {
+  const metal = $("metal").value;
+  $("purity-field").hidden = metal === "XAG";
+  const purity = metal === "XAG" ? 1 : Number($("purity").value) / 24;
+  const currency = $("convert-currency").value;
+  const weight = Math.max(0, $("weight").valueAsNumber || 0);
+  const computed = amount(metal, weight, purity, $("convert-unit").value, currency);
+  $("result").value = Number.isFinite(computed) ? formatMoney(computed, currency) : "重量超出可換算範圍";
+  $("converter-source").textContent = quoteSource(metal);
+  $("converter-fx").textContent = fxSource();
+}
+
+function renderMarket() {
+  const unit = $("market-unit").value;
+  const currency = $("market-currency").value;
+  $("gold-price").textContent = formatMoney(quotes.XAU.price, "USD");
+  $("silver-price").textContent = formatMoney(quotes.XAG.price, "USD");
+  $("ratio").textContent = (quotes.XAU.price / quotes.XAG.price).toFixed(2);
+  $("gold-source").textContent = quoteSource("XAU");
+  $("silver-source").textContent = quoteSource("XAG");
+  $("local-price").textContent = "約 " + formatMoney(amount("XAU", 1, 1, unit, currency), currency) + " / " + units[unit].label;
+  $("market-fx").textContent = fxSource();
+}
+
+async function fetchQuote(key, signal) {
+  const response = await fetch(endpoints[key], { cache: "no-store", signal });
+  if (!response.ok) throw new Error(key + " HTTP " + response.status);
+  const data = await response.json();
+  const next = key === "FX"
+    ? { rates: Object.fromEntries(currencies.map(currency => [currency, data.rates?.[currency]])),
+        time: data.time_last_update_unix * 1000 }
+    : { price: data.price, time: data.updatedAt };
+  const expected = key === "FX" ? data.result === "success" && data.base_code === "USD"
+    : data.symbol === key && data.currency === "USD";
+  if (!expected || !validQuote(key, next) || new Date(next.time) < new Date(quotes[key].time)) return;
+  quotes[key] = next;
+  confirmed.add(key);
+}
+
+async function refresh() {
+  const button = $("refresh");
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = "更新中…";
+  confirmed.clear();
+  renderMarket();
+  renderConverter();
+  try {
+    if (navigator.onLine) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      try {
+        await Promise.allSettled(Object.keys(endpoints).map(key => fetchQuote(key, controller.signal)));
+      } finally {
+        clearTimeout(timeout);
+      }
+      save("quotes", quotes);
+    }
+    renderMarket();
+    renderConverter();
+  } finally {
+    button.disabled = false;
+    button.textContent = "更新";
+  }
+}
+
+function showPage(id) {
+  for (const view of ["market", "converter"]) {
+    $(view).hidden = view !== id;
+    $(view + "-tab").setAttribute("aria-pressed", String(view === id));
+  }
+  window.scrollTo(0, 0);
+}
+
+let pinned = load("pinned-video");
+const videoList = $("video-list");
+function renderVideos() {
+  const first = videos.find(video => video.url === pinned);
+  const ordered = first ? [first, ...videos.filter(video => video !== first)] : videos;
+  const fragment = document.createDocumentFragment();
+  for (const video of ordered) {
+    const card = $("video-template").content.cloneNode(true);
+    card.querySelector("h3").textContent = video.title;
+    card.querySelector(".meta").textContent = video.channel;
+    card.querySelector("a").href = video.url;
+    const button = card.querySelector(".pin");
+    const active = video.url === pinned;
+    button.textContent = active ? "取消置頂" : "置頂";
+    button.setAttribute("aria-pressed", String(active));
+    button.addEventListener("click", () => {
+      pinned = active ? null : video.url;
+      save("pinned-video", pinned);
+      renderVideos();
+      const newIndex = active ? videos.indexOf(video) : 0;
+      const movedButton = videoList.querySelectorAll(".pin")[newIndex];
+      movedButton.focus({ preventScroll: true });
+      movedButton.closest(".video").scrollIntoView({ block: "nearest" });
+    });
+    fragment.append(card);
+  }
+  videoList.replaceChildren(fragment);
+}
+
+for (const id of ["market-currency", "market-unit"]) $(id).addEventListener("change", renderMarket);
+for (const id of ["metal", "purity", "convert-unit", "convert-currency"]) $(id).addEventListener("change", renderConverter);
+$("weight").addEventListener("input", renderConverter);
+$("market-tab").addEventListener("click", () => showPage("market"));
+$("converter-tab").addEventListener("click", () => showPage("converter"));
+$("refresh").addEventListener("click", refresh);
+window.addEventListener("online", refresh);
+renderMarket();
+renderConverter();
+renderVideos();
+refresh();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {
+    // The quote and converter views remain available online without a service worker.
+  });
+}

@@ -1,0 +1,7 @@
+# GoldGlance
+
+繁體中文金銀行情與換算 PWA。以靜態網站部署，無須 API 金鑰或帳號。報價及匯率由瀏覽器直接向資料來源取得。最近有效的資料與單一置頂偏好只存在這個瀏覽器。首次開啟時使用隨版附上的原始時間戳行情快照，離線重開使用 Service Worker 保存頁面。
+
+以 HTTP 靜態伺服器提供此目錄即可開發，例如 `python3 -m http.server 8080`。正式安裝及 Service Worker 須使用 HTTPS 或 localhost。更新任何離線檔案時，同步更新 `sw.js` 內的快取版號及資源清單。
+
+iPhone Safari 開啟頁面後，使用「分享 → 加入主畫面」。
