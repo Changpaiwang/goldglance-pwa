@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Fetch complete daily futures closes, preserving the previous snapshot on errors."""
+"""Fetch daily closes and intraday futures prices, preserving the previous snapshot on errors."""
 import json
 import math
-import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -89,7 +88,12 @@ def main():
                 raise ValueError(f"{key}: upstream would replace a newer close")
             old = previous.get("intraday", {}).get(key)
             if old and data["intraday"][key][-1]["t"] < old[-1]["t"]:
-                raise ValueError(f"{key}: upstream would replace a newer intraday sample")
+                lag = old[-1]["t"] - data["intraday"][key][-1]["t"]
+                if lag > 2 * 15 * 60:
+                    raise ValueError(f"{key}: upstream intraday data lagged the published sample by {lag}s")
+                # Yahoo can return a cached chart from an earlier 15-minute bucket.
+                print(f"{key}: upstream is {lag}s behind the published intraday series; retaining newer prices")
+                data["intraday"][key] = old
     except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
         raise SystemExit(f"History unchanged: {error}") from error
 
