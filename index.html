@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="GoldGlance">
-  <meta name="description" content="查詢國際現貨金銀價格，按台錢、公克及其他常用單位即時換算。">
+  <meta name="description" content="查詢國際現貨金銀價格，按台錢、公克及其他常用單位換算。">
   <title>GoldGlance</title>
   <link rel="icon" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -23,131 +23,94 @@
     <header class="brand"><img src="./icon-192.png" width="34" height="34" alt=""><span>GoldGlance</span></header>
     <main>
       <section id="market" aria-labelledby="market-title">
-        <h1 id="market-title">行情</h1>
-        <p class="intro">一眼掌握國際現貨金銀參考價</p>
+        <h1 id="market-title" data-text="market">行情</h1>
+        <p class="intro" data-text="market_subtitle">一眼掌握國際現貨金銀參考價</p>
         <div class="filters">
-          <div class="select"><select id="market-currency" aria-label="行情幣別"></select></div>
-          <div class="select"><select id="market-unit" aria-label="行情重量單位"></select></div>
+          <div class="select"><select id="market-currency" aria-label="行情幣別" data-label="currency"></select></div>
+          <div class="select"><select id="market-unit" aria-label="行情重量單位" data-label="weight_unit"></select></div>
         </div>
-        <article class="card gold history-card">
+        <article class="card gold">
           <div class="spot-heading" id="gold-heading">
-            <h2><img src="./spot-gold.png" width="28" height="28" alt=""><span id="gold-title">國際現貨金</span></h2>
-            <p id="gold-unit" class="meta">美元/盎司</p>
+            <h2><img src="./spot-gold.png" width="28" height="28" alt=""><span id="gold-title" data-text="spot_gold">國際現貨金</span></h2>
+            <p id="gold-unit" class="meta" data-text="spot_usd_unit">美元/盎司</p>
           </div>
           <p id="gold-price" class="price"></p>
           <p id="gold-source" class="meta"></p>
-          <p id="gold-change" class="market-change" hidden></p>
-          <button id="gold-history" class="history-toggle" type="button" aria-expanded="false" aria-controls="history-panel">歷史走勢 <span aria-hidden="true">▾</span></button>
+          <a id="gold-chart" class="outline chart-link" data-text="chart_link" href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener noreferrer">看走勢圖 ↗</a>
+          <p data-text="chart_external_note" class="meta chart-note">在 TradingView 查看公開 K 線</p>
           <div class="local">
-            <h3>當地換算參考</h3>
+            <h3 data-text="local_equivalent">當地換算參考</h3>
             <p id="local-price" class="local-price" aria-live="polite"></p>
             <p id="market-fx" class="meta"></p>
           </div>
-          <button id="refresh" class="outline" type="button">更新</button>
+          <button id="refresh" class="outline" type="button" data-text="refresh">更新</button>
         </article>
-        <h2 class="section-title">其他參考</h2>
+        <h2 class="section-title" data-text="other_quotes">其他參考</h2>
         <div class="secondary">
-          <article class="card history-card">
+          <article class="card">
             <div class="spot-heading" id="silver-heading">
-            <h3><img src="./spot-silver.png" width="28" height="28" alt=""><span id="silver-title">國際現貨銀</span></h3>
-            <p id="silver-unit" class="meta">美元/盎司</p>
+            <h3><img src="./spot-silver.png" width="28" height="28" alt=""><span id="silver-title" data-text="spot_silver">國際現貨銀</span></h3>
+            <p id="silver-unit" class="meta" data-text="spot_usd_unit">美元/盎司</p>
           </div>
             <p id="silver-price" class="secondary-price"></p>
             <p id="silver-source" class="meta"></p>
-            <p id="silver-change" class="market-change" hidden></p>
-            <button id="silver-history" class="history-toggle" type="button" aria-expanded="false" aria-controls="history-panel">歷史走勢 <span aria-hidden="true">▾</span></button>
+            <a id="silver-chart" class="outline chart-link" data-text="chart_link" href="https://www.tradingview.com/symbols/XAGUSD/" target="_blank" rel="noopener noreferrer">看走勢圖 ↗</a>
+            <p data-text="chart_external_note" class="meta chart-note">在 TradingView 查看公開 K 線</p>
           </article>
           <article class="card">
-            <h3>金銀比</h3>
+            <h3 data-text="gold_silver_ratio">金銀比</h3>
             <p id="ratio" class="secondary-price"></p>
-            <p class="meta">盎司金 ÷ 盎司銀</p>
+            <p class="meta" data-text="ratio_unit">盎司金 ÷ 盎司銀</p>
           </article>
         </div>
-        <section id="history-panel" class="card history-panel" aria-labelledby="history-title" hidden>
-          <header class="history-heading">
-            <h2 id="history-title"></h2>
-            <p id="history-unit" class="meta"></p>
-          </header>
-          <div class="periods" role="group" aria-label="走勢期間">
-            <button type="button" data-period="day" aria-pressed="false">24H</button>
-            <button type="button" data-period="week" aria-pressed="false">1W</button>
-            <button type="button" data-period="month" aria-pressed="true">1M</button>
-            <button type="button" data-period="quarter" aria-pressed="false">3M</button>
-            <button type="button" data-period="halfYear" aria-pressed="false">6M</button>
-            <button type="button" data-period="year" aria-pressed="false">1Y</button>
-          </div>
-          <p id="history-status" class="meta" role="status">正在讀取歷史期貨資料…</p>
-          <div id="history-data" hidden>
-            <p id="history-selection" class="history-selection" aria-live="polite"></p>
-            <svg id="history-plot" viewBox="0 0 320 160" tabindex="0" role="img"
-              aria-label="金銀期貨走勢。點按、滑動或用左右方向鍵查看各筆資料。">
-              <path id="history-grid" d="M12 16H308 M12 74H308 M12 132H308"></path>
-              <path id="history-area"></path>
-              <path id="history-line"></path>
-              <line id="history-guide" y1="16" y2="132"></line>
-              <circle id="history-dot" r="4"></circle>
-              <text id="history-start" x="12" y="153"></text>
-              <text id="history-end" x="308" y="153" text-anchor="end"></text>
-            </svg>
-            <dl class="history-stats">
-              <div><dt>區間最高</dt><dd id="history-high"></dd></div>
-              <div><dt>區間最低</dt><dd id="history-low"></dd></div>
-              <div><dt>區間漲跌幅</dt><dd id="history-change"></dd></div>
-            </dl>
-          </div>
-          <footer class="history-footer">
-            <p class="meta">24H 為期貨盤中取樣（台灣時間），其餘為期貨日收盤。</p>
-            <a id="history-external" class="outline" href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener noreferrer">看完整專業 K 線 ↗</a>
-          </footer>
-        </section>
         <div class="notes">
-          <p>國際現貨參考價，非官方或銀行牌價。</p>
-          <p>金銀報價由 gold-api.com 提供。</p>
+          <p data-text="disclaimer">國際現貨參考價，非官方或銀行牌價。</p>
+          <p data-text="source_line">金銀報價由 gold-api.com 提供。</p>
           <p><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Rates By Exchange Rate API</a></p>
         </div>
         <section id="videos" aria-labelledby="videos-title">
-          <h2 id="videos-title" class="section-title">外部公開黃金影音</h2>
-          <p class="intro">外部公開影片連結，由原頻道負責，僅供資訊參考，非投資建議或推介</p>
-          <p id="video-empty" class="meta" role="status" hidden>目前沒有近 30 天的影音，連線後可按更新。</p>
+          <h2 id="videos-title" class="section-title" data-text="videos_title">外部公開黃金影音</h2>
+          <p class="intro" data-text="video_disclaimer">外部公開影片連結，由原頻道負責，僅供資訊參考，非投資建議或推介</p>
+          <p id="video-empty" class="meta" role="status" hidden data-text="no_recent_videos">目前沒有近 30 天的影音，連線後可按更新。</p>
           <div id="video-list" class="card video-list"></div>
         </section>
       </section>
       <section id="converter" hidden aria-labelledby="converter-title">
-        <h1 id="converter-title">金銀換算</h1>
-        <p class="intro">以實際接通的國際現貨與匯率計算</p>
+        <h1 id="converter-title" data-text="converter_title">金銀換算</h1>
+        <p class="intro" data-text="converter_subtitle">以實際接通的國際現貨與匯率計算</p>
         <div class="card fields">
-          <label for="weight">重量</label>
+          <label for="weight" data-text="input_weight">重量</label>
           <input id="weight" type="number" inputmode="decimal" min="0" step="any" value="1" required aria-describedby="result">
-          <label for="metal">金屬</label>
-          <div class="select"><select id="metal"><option value="XAU">黃金</option><option value="XAG">白銀</option></select></div>
+          <label for="metal" data-text="metal">金屬</label>
+          <div class="select"><select id="metal"><option value="XAU" data-text="metal_gold">黃金</option><option value="XAG" data-text="metal_silver">白銀</option></select></div>
           <div id="purity-field">
-            <label for="purity">純度</label>
+            <label for="purity" data-text="purity">純度</label>
             <div class="select">
               <select id="purity">
                 <option value="24">24K</option><option value="22">22K</option><option value="18">18K</option><option value="14">14K</option>
               </select>
             </div>
           </div>
-          <label for="convert-unit">重量單位</label>
+          <label for="convert-unit" data-text="weight_unit">重量單位</label>
           <div class="select"><select id="convert-unit"></select></div>
-          <label for="convert-currency">幣別</label>
+          <label for="convert-currency" data-text="currency">幣別</label>
           <div class="select"><select id="convert-currency"></select></div>
         </div>
         <article class="card result">
-          <h2>換算參考值</h2>
+          <h2 data-text="reference_value">換算參考值</h2>
           <output id="result" for="weight metal purity convert-unit convert-currency" class="price" aria-live="polite"></output>
           <p id="converter-source" class="meta"></p>
           <p id="converter-fx" class="meta"></p>
-          <p class="meta">換算結果僅供參考，不代表官方或銀行牌價。</p>
+          <p class="meta" data-text="converter_disclaimer">換算結果僅供參考，不代表官方或銀行牌價。</p>
           <p class="meta"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Rates By Exchange Rate API</a></p>
         </article>
       </section>
     </main>
   </div>
-  <nav class="dock" aria-label="分頁">
+  <nav class="dock" aria-label="分頁" data-label="tabs">
     <div class="dock-inner">
-      <button id="market-tab" type="button" aria-controls="market" aria-pressed="true">行情</button>
-      <button id="converter-tab" type="button" aria-controls="converter" aria-pressed="false">換算</button>
+      <button id="market-tab" type="button" aria-controls="market" aria-pressed="true" data-text="market">行情</button>
+      <button id="converter-tab" type="button" aria-controls="converter" aria-pressed="false" data-text="convert">換算</button>
     </div>
   </nav>
   <template id="video-template">
@@ -155,7 +118,7 @@
       <h3></h3>
       <p class="meta"></p>
       <div class="video-actions">
-        <a class="outline" target="_blank" rel="noopener noreferrer">開啟影片 ↗</a>
+        <a class="outline" target="_blank" rel="noopener noreferrer" data-text="open_video">開啟影片 ↗</a>
         <button class="outline pin" type="button"></button>
       </div>
     </article>
