@@ -35,16 +35,12 @@ const translations = {
     "spot_usd_unit": "美元/盎司",
     "status_delayed": "快取",
     "status_realtime": "已接通",
-    "unit_g": "公克",
-    "unit_oz": "盎司",
-    "unit_qian": "台錢",
     "unpin_video": "取消置頂",
     "updated_at": "更新",
     "valid_weight": "請輸入大於 0 的重量",
     "video_disclaimer": "外部公開影片連結，由原頻道負責，僅供資訊參考，非投資建議或推介",
     "videos_title": "外部公開黃金影音",
     "weight_unit": "重量單位",
-    "unit_tael": "台兩",
     "refreshing": "更新中…",
     "invalid_range": "重量超出可換算範圍",
     "tabs": "分頁",
@@ -88,16 +84,12 @@ const translations = {
     "spot_usd_unit": "美元／金衡盎司",
     "status_delayed": "缓存",
     "status_realtime": "已连接",
-    "unit_g": "克",
-    "unit_oz": "金衡盎司",
-    "unit_qian": "台钱（3.75 克）",
     "unpin_video": "取消置顶",
     "updated_at": "更新时间",
     "valid_weight": "请输入大于 0 的重量",
     "video_disclaimer": "外部公开影片链接，由原频道负责，仅供信息参考，非投资建议或推介。",
     "videos_title": "外部公开黄金影音",
     "weight_unit": "重量单位",
-    "unit_tael": "台湾两",
     "refreshing": "更新中…",
     "invalid_range": "重量超出可换算范围",
     "tabs": "标签页",
@@ -141,16 +133,12 @@ const translations = {
     "spot_usd_unit": "USD per troy ounce",
     "status_delayed": "Cached",
     "status_realtime": "Connected",
-    "unit_g": "Gram",
-    "unit_oz": "Troy ounce",
-    "unit_qian": "Taiwan mace (3.75 g)",
     "unpin_video": "Unpin",
     "updated_at": "Updated",
     "valid_weight": "Enter a weight greater than 0",
     "video_disclaimer": "External public video links; the original channel is responsible for the content. For information only; not investment advice or a recommendation.",
     "videos_title": "External public gold videos",
     "weight_unit": "Weight unit",
-    "unit_tael": "Taiwan tael (37.5 g)",
     "refreshing": "Refreshing…",
     "invalid_range": "Weight is outside the supported range",
     "tabs": "Tabs",
@@ -194,16 +182,12 @@ const translations = {
     "spot_usd_unit": "دولار أمريكي للأونصة الترويسية",
     "status_delayed": "بيانات مخزّنة",
     "status_realtime": "متصل",
-    "unit_g": "غرام",
-    "unit_oz": "أونصة ترويسية",
-    "unit_qian": "تشيان تايواني (3.75 غرام)",
     "unpin_video": "إلغاء التثبيت",
     "updated_at": "آخر تحديث",
     "valid_weight": "أدخل وزنًا أكبر من 0",
     "video_disclaimer": "روابط فيديو عامة خارجية؛ القناة الأصلية مسؤولة عن محتواها. للمعلومات فقط؛ ليست نصيحة أو توصية استثمارية.",
     "videos_title": "فيديوهات الذهب العامة الخارجية",
     "weight_unit": "وحدة الوزن",
-    "unit_tael": "تايل تايواني (٣٧٫٥ غ)",
     "refreshing": "جارٍ التحديث…",
     "invalid_range": "الوزن خارج النطاق المدعوم",
     "tabs": "علامات التبويب",
@@ -247,16 +231,12 @@ const translations = {
     "spot_usd_unit": "अमेरिकी डॉलर प्रति ट्रॉय औंस",
     "status_delayed": "सहेजा गया डेटा",
     "status_realtime": "कनेक्ट है",
-    "unit_g": "ग्राम",
-    "unit_oz": "ट्रॉय औंस",
-    "unit_qian": "ताइवानी चियान (3.75 ग्राम)",
     "unpin_video": "पिन हटाएँ",
     "updated_at": "अपडेट",
     "valid_weight": "0 से अधिक वज़न डालें",
     "video_disclaimer": "बाहरी सार्वजनिक वीडियो लिंक; मूल चैनल सामग्री के लिए ज़िम्मेदार है। केवल जानकारी के लिए; निवेश सलाह या सिफारिश नहीं।",
     "videos_title": "बाहरी सार्वजनिक स्वर्ण वीडियो",
     "weight_unit": "वज़न की इकाई",
-    "unit_tael": "ताइवानी टेल (37.5 ग्राम)",
     "refreshing": "अपडेट हो रहा है…",
     "invalid_range": "वज़न समर्थित सीमा से बाहर है",
     "tabs": "टैब",
@@ -300,16 +280,12 @@ const translations = {
     "spot_usd_unit": "USD per ons troy",
     "status_delayed": "Data tersimpan",
     "status_realtime": "Terhubung",
-    "unit_g": "Gram",
-    "unit_oz": "Ons troy",
-    "unit_qian": "Qian Taiwan (3,75 g)",
     "unpin_video": "Lepas sematan",
     "updated_at": "Diperbarui",
     "valid_weight": "Masukkan berat lebih dari 0",
     "video_disclaimer": "Tautan video publik eksternal; kanal asli bertanggung jawab atas kontennya. Hanya untuk informasi; bukan nasihat atau rekomendasi investasi.",
     "videos_title": "Video emas publik eksternal",
     "weight_unit": "Satuan berat",
-    "unit_tael": "Tael Taiwan (37,5 g)",
     "refreshing": "Memperbarui…",
     "invalid_range": "Berat di luar rentang yang didukung",
     "tabs": "Tab",
@@ -353,16 +329,12 @@ const translations = {
     "spot_usd_unit": "米ドル／トロイオンス",
     "status_delayed": "保存済みデータ",
     "status_realtime": "接続済み",
-    "unit_g": "グラム",
-    "unit_oz": "トロイオンス",
-    "unit_qian": "台湾銭（3.75 g）",
     "unpin_video": "ピン留め解除",
     "updated_at": "更新",
     "valid_weight": "0 より大きい重量を入力",
     "video_disclaimer": "外部公開動画リンクです。内容は元のチャンネルが責任を負います。情報提供のみで、投資助言や推奨ではありません。",
     "videos_title": "外部公開の金関連動画",
     "weight_unit": "重量単位",
-    "unit_tael": "台湾両（37.5 g）",
     "refreshing": "更新中…",
     "invalid_range": "換算できる重量の範囲を超えています",
     "tabs": "タブ",
@@ -406,16 +378,12 @@ const translations = {
     "spot_usd_unit": "ดอลลาร์สหรัฐต่อทรอยออนซ์",
     "status_delayed": "ข้อมูลที่เก็บไว้",
     "status_realtime": "เชื่อมต่อแล้ว",
-    "unit_g": "กรัม",
-    "unit_oz": "ทรอยออนซ์",
-    "unit_qian": "เฉียนไต้หวัน (3.75 กรัม)",
     "unpin_video": "เลิกปักหมุด",
     "updated_at": "อัปเดต",
     "valid_weight": "ป้อนน้ำหนักมากกว่า 0",
     "video_disclaimer": "ลิงก์วิดีโอสาธารณะภายนอก โดยช่องต้นฉบับเป็นผู้รับผิดชอบเนื้อหา ใช้เพื่อข้อมูลเท่านั้น ไม่ใช่คำแนะนำหรือคำชี้แนะการลงทุน",
     "videos_title": "วิดีโอทองคำสาธารณะภายนอก",
     "weight_unit": "หน่วยน้ำหนัก",
-    "unit_tael": "ตำลึงไต้หวัน (37.5 กรัม)",
     "refreshing": "กำลังอัปเดต…",
     "invalid_range": "น้ำหนักเกินช่วงที่รองรับ",
     "tabs": "แท็บ",
@@ -459,16 +427,12 @@ const translations = {
     "spot_usd_unit": "Troy ons başına ABD doları",
     "status_delayed": "Önbellekten",
     "status_realtime": "Bağlı",
-    "unit_g": "Gram",
-    "unit_oz": "Troy ons",
-    "unit_qian": "Tayvan qianı (3,75 g)",
     "unpin_video": "Sabitlemeyi kaldır",
     "updated_at": "Güncelleme",
     "valid_weight": "0’dan büyük bir ağırlık girin",
     "video_disclaimer": "Harici herkese açık video bağlantılarıdır; içerikten orijinal kanal sorumludur. Yalnızca bilgi amaçlıdır; yatırım tavsiyesi veya önerisi değildir.",
     "videos_title": "Harici herkese açık altın videoları",
     "weight_unit": "Ağırlık birimi",
-    "unit_tael": "Tayvan taeli (37,5 g)",
     "refreshing": "Güncelleniyor…",
     "invalid_range": "Ağırlık desteklenen aralığın dışında",
     "tabs": "Sekmeler",
@@ -512,16 +476,12 @@ const translations = {
     "spot_usd_unit": "USD mỗi ounce troy",
     "status_delayed": "Dữ liệu lưu tạm",
     "status_realtime": "Đã kết nối",
-    "unit_g": "gam",
-    "unit_oz": "Ounce troy",
-    "unit_qian": "Tiền Đài Loan (3,75 g)",
     "unpin_video": "Bỏ ghim",
     "updated_at": "Cập nhật",
     "valid_weight": "Nhập trọng lượng lớn hơn 0",
     "video_disclaimer": "Liên kết video công khai bên ngoài; kênh gốc chịu trách nhiệm về nội dung. Chỉ để tham khảo; không phải lời khuyên hoặc khuyến nghị đầu tư.",
     "videos_title": "Video vàng công khai bên ngoài",
     "weight_unit": "Đơn vị khối lượng",
-    "unit_tael": "Lạng Đài Loan (37,5 g)",
     "refreshing": "Đang cập nhật…",
     "invalid_range": "Trọng lượng ngoài phạm vi hỗ trợ",
     "tabs": "Thẻ",
@@ -587,13 +547,25 @@ languageSelect.addEventListener("change", () => {
   location.replace(next);
 });
 const format = (key, ...values) => labels[key].replace(/%(\d+)\$s/g, (_, index) => values[Number(index) - 1]);
-const currencies = Object.keys(baseline.FX.rates);
-const units = {
-  taelCash: { label: labels.unit_qian, grams: 3.75 },
-  tael: { label: labels.unit_tael, grams: 37.5 },
-  gram: { label: labels.unit_g, grams: 1 },
-  ounce: { label: labels.unit_oz, grams: 31.1034768 }
+const OUNCE_GRAMS = 31.1034768;
+const unitGrams = { qian: 3.75, tael: 37.5, g: 1, g10: 10, kg: 1000, oz: OUNCE_GRAMS, baht: 15.244, salung: 3.811, tola: 11.6638, chi: 3.75, luong: 37.5 };
+// Local gold weight units and default currency per interface language. Taiwan units appear only in zh-TW.
+const localMarkets = {
+  "zh-TW": { currency: "TWD", units: { qian: "台錢 (3.75g)", tael: "台兩 (37.5g)", g: "公克 (1g)", oz: "盎司 (31.1035g)" } },
+  "zh-CN": { currency: "CNY", units: { g: "克 (1g)", oz: "金衡盎司 (31.1035g)", kg: "公斤 (1000g)" } },
+  en: { currency: "USD", units: { oz: "Troy ounce (31.1035g)", g: "Gram (1g)", kg: "Kilogram (1000g)" } },
+  ja: { currency: "JPY", units: { g: "グラム (1g)", g10: "10グラム (10g)", oz: "トロイオンス (31.1035g)" } },
+  th: { currency: "THB", units: { baht: "บาททองคำ (15.244g)", salung: "สลึง (3.811g)", g: "กรัม (1g)", oz: "ทรอยออนซ์ (31.1035g)" } },
+  hi: { currency: "INR", units: { g10: "10 ग्राम (10g)", tola: "तोला (11.6638g)", g: "ग्राम (1g)", oz: "ट्रॉय औंस (31.1035g)" } },
+  vi: { currency: "VND", units: { chi: "Chỉ (3.75g)", luong: "Lượng / Cây (37.5g)", g: "Gram (1g)", oz: "Ounce troy (31.1035g)" } },
+  ar: { currency: "AED", units: { g: "غرام (1g)", tola: "تولة (11.6638g)", oz: "أونصة ترويسية (31.1035g)" } },
+  id: { currency: "IDR", units: { g: "Gram (1g)", g10: "10 Gram (10g)", oz: "Ons troy (31.1035g)" } },
+  tr: { currency: "TRY", units: { g: "Gram (1g)", g10: "10 Gram (10g)", oz: "Troy ons (31.1035g)" } }
 };
+const market = localMarkets[locale];
+const currencies = Object.keys(baseline.FX.rates);
+const shownCurrencies = [...new Set([market.currency, "USD", "EUR", "JPY", "CNY", "HKD", "SGD", ...(locale === "zh-TW" ? ["TWD"] : [])])];
+const units = Object.fromEntries(Object.entries(market.units).map(([key, label]) => [key, { label, grams: unitGrams[key] }]));
 const endpoints = {
   XAU: "https://api.gold-api.com/price/XAU",
   XAG: "https://api.gold-api.com/price/XAG",
@@ -634,20 +606,35 @@ function fillOptions(id, entries) {
   for (const [value, label] of entries) select.add(new Option(label, value));
 }
 
+// A currency/unit the user picked by hand survives language changes whenever it exists in the new language.
+const preferences = load("selection") ?? {};
+function manualChoice(view, kind, allowed) {
+  const saved = preferences[view + "-" + kind];
+  return allowed.includes(saved) ? saved : null;
+}
 for (const view of ["market", "convert"]) {
-  fillOptions(view + "-currency", currencies.map(currency => [currency, currency]));
+  fillOptions(view + "-currency", shownCurrencies.map(currency => [currency, currency]));
   fillOptions(view + "-unit", Object.entries(units).map(([key, unit]) => [key, unit.label]));
+  $(view + "-currency").value = manualChoice(view, "currency", shownCurrencies) ?? market.currency;
+  $(view + "-unit").value = manualChoice(view, "unit", Object.keys(units)) ?? Object.keys(units)[0];
+  for (const kind of ["currency", "unit"]) {
+    $(view + "-" + kind).addEventListener("change", event => {
+      preferences[view + "-" + kind] = event.target.value;
+      save("selection", preferences);
+    });
+  }
 }
 
 const timestamp = new Intl.DateTimeFormat(locale, {
   timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 });
+const noDecimals = new Set(["TWD", "JPY", "VND", "IDR"]);
 const priceFormats = Object.fromEntries(currencies.map(currency => [
   currency, new Intl.NumberFormat(locale, {
     style: "currency", currency, currencyDisplay: "symbol",
-    minimumFractionDigits: currency === "TWD" || currency === "JPY" ? 0 : 2,
-    maximumFractionDigits: currency === "TWD" || currency === "JPY" ? 0 : 2
+    minimumFractionDigits: noDecimals.has(currency) ? 0 : 2,
+    maximumFractionDigits: noDecimals.has(currency) ? 0 : 2
   })
 ]));
 function formatMoney(amount, currency) {
@@ -665,7 +652,7 @@ const fxSource = () => (confirmed.has("FX") ? "" : labels.status_delayed + " · 
   format("fx_source_time", timestamp.format(new Date(quotes.FX.time)));
 
 function amount(key, weight, purity, unit, currency) {
-  return quotes[key].price * (units[unit].grams / units.ounce.grams) *
+  return quotes[key].price * (units[unit].grams / OUNCE_GRAMS) *
     quotes.FX.rates[currency] * weight * purity;
 }
 
@@ -756,18 +743,18 @@ const videoList = $("video-list");
 const maxVideoAge = 30 * 24 * 60 * 60 * 1000;
 const youtubeWatch = "https://www.youtube.com/watch?v=";
 const validVideoId = /^[A-Za-z0-9_-]{11}$/;
-const bundledVideos = [...(bundledFeed.hodaOriginals ?? []), ...(bundledFeed.byLocale?.[locale] ?? [])];
 let currentVideos = load("videos-" + locale);
 const hanTitle = /[\u3400-\u9fff]/;
 const kanaTitle = /[\u3040-\u30ff]/;
 // A non-Chinese interface never receives Chinese-only titles; Japanese must contain kana.
 const localeFits = video => locale.startsWith("zh") || (locale === "ja" ? kanaTitle.test(video.title) : !hanTitle.test(video.title));
 const feedFor = feed => [
-  ...(feed.hodaOriginals ?? []).filter(video => !video.locale || video.locale === locale || video.locale === "all"),
+  ...(feed.hodaOriginals ?? []).filter(video => !video.locale || video.locale === locale || video.locale === "all").map(video => ({ ...video, origin: "hoda" })),
   ...(feed.byLocale?.[locale] ?? (locale === "zh-TW" ? feed.videos : []) ?? [])
 ];
 
-function freshVideos(source) {
+const bundledVideos = feedFor(bundledFeed);
+function usableVideos(source) {
   if (!Array.isArray(source)) return [];
   const now = Date.now();
   const seen = new Set();
@@ -779,7 +766,16 @@ function freshVideos(source) {
     if (!(published <= now && published >= now - maxVideoAge)) return false;
     seen.add(video.id);
     return true;
-  }).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 6);
+  }).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+}
+
+// Hoda originals always lead; regular videos fill the remaining slots up to six.
+function freshVideos(source) {
+  if (!Array.isArray(source)) return [];
+  const originals = usableVideos(source.filter(video => video?.origin === "hoda"));
+  const ids = new Set(originals.map(video => video.id));
+  const regular = usableVideos(source.filter(video => video?.origin !== "hoda")).filter(video => !ids.has(video.id));
+  return [...originals, ...regular].slice(0, 6);
 }
 
 async function fetchVideos(signal) {
