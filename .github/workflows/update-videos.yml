@@ -1,8 +1,6 @@
-name: Update and publish GoldGlance data
+name: Publish GoldGlance static site
 
 on:
-  schedule:
-    - cron: "17 0,12 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,32 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
-      contents: write
-    outputs:
-      degraded: ${{ steps.update.outputs.degraded }}
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-      - name: Update verified videos and daily futures closes
-        if: github.event_name != 'push'
-        id: update
-        shell: bash
-        run: |
-          status=0
-          python3 scripts/update_videos.py || status=1
-          python3 scripts/update_history.py || status=1
-          echo "degraded=$status" >> "$GITHUB_OUTPUT"
-      - name: Save verified feed changes
-        if: github.event_name != 'push'
-        run: |
-          git add videos.json videos.js history.json
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh GoldGlance public data'
-            git push origin HEAD:main
-          fi
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - name: Stage the static application
         run: |
           mkdir _site
@@ -66,8 +44,3 @@ jobs:
       - name: Publish the application and verified data
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Report any unavailable source
-        if: needs.build.outputs.degraded == '1'
-        run: |
-          echo "::error::A source could not be fully refreshed. The available verified data was deployed."
-          exit 1
