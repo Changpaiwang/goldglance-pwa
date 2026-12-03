@@ -1,0 +1,4 @@
+# Case-insensitive after Unicode compatibility normalization. One regex per line.
+(?:[賺赚][錢钱](?:的[機机][會会]|陷阱)|[預预]告(?:暴|大)?[漲涨跌]|下一波.*(?:[變变]天|[漲涨跌])|一定[漲涨跌]|抄不抄底)
+起[漲涨]|[訊讯]號|[訊讯]号|信[號号]|[買买賣卖][點点]|[預预][測测判]|目[標标][價价]|[價价]格目[標标]|[漲涨]跌[預预]|抄底|逃[頂顶]|[買买][進进]建[議议]|[賣卖]出建[議议]|投[資资]建[議议]|[買买][賣卖]建[議议]|料(?:先|展|升|跌|漲|涨)|恐[創创]|必看|宜(?:低|高)?[買买賣卖]|低[買买]高[賣卖]|[誘诱][多空]|反[轉转][還还]是洗[盤盘]|[鐵铁]底[還还]是陷阱|ob\s*的位置|(?:能|將|将|有望)(?:重返|突破|[漲涨]至|回落)|(?:恐|預|预)(?:[漲涨跌]|下挫|走高|走低|為|为)|[彈弹]上\s*[0-9]|看多|看空|看好|做多|做空|[該该]不[該该][買买賣卖]|能[買买]嗎|可以[買买]嗎
+(?<![a-z])(?:predict(?:s|ion|ions|ed|ing)?|forecast(?:s|ed|ing)?|signal(?:s|led|ling)?|set[- ]?ups?|bullish|bearish|price[\s-]+targets?|targets?[\s:]+(?:price|[$€£]|[0-9])|buyers?[\s-]+beware|(?:surprise|drop|rise|crash)[\s-]+expected|buy(?:s|ing)?|sell(?:s|ing)?|investment[\s-]+advice|trade[\s-]+ideas?|calls[\s-]+to[\s-]+action)(?![a-z])

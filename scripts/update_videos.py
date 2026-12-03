@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import update_locale_videos
+from video_title_policy import allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "videos.json"
@@ -71,7 +72,7 @@ def fresh(date):
 
 def relevant(title):
     heading = title.split("#", 1)[0]
-    return (len(CJK.findall(heading)) >= 5 and TOPIC.search(heading)
+    return (allowed(title) and len(CJK.findall(heading)) >= 5 and TOPIC.search(heading)
             and not SIMPLIFIED.search(heading))
 
 
@@ -156,7 +157,10 @@ def search_candidates(query):
 
 def embed_channel(url):
     data = json.loads(read(YOUTUBE + "/oembed?" + urllib.parse.urlencode({"url": url, "format": "json"})))
-    return data.get("author_name") if data.get("title") and data.get("type") == "video" else None
+    channel = data.get("author_name")
+    if channel and data.get("type") == "video" and allowed(data.get("title", ""), channel):
+        return channel
+    return None
 
 
 def item(video_id, title, channel, published, source):
@@ -218,7 +222,7 @@ def verify(video_id, prior, atom):
 
 def main():
     previous = json.loads(FEED.read_text()) if FEED.exists() else {"videos": []}
-    prior = {video["id"]: video for video in previous["videos"] if fresh(iso(video["publishedAt"]))}
+    prior = {video["id"]: video for video in previous["videos"] if fresh(iso(video["publishedAt"])) and allowed(video["title"], video.get("channel", ""))}
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         search = [pool.submit(search_candidates, query) for query in QUERIES]
         candidates = {key: iso(video["publishedAt"]) for key, video in prior.items()}
@@ -243,9 +247,6 @@ def main():
         video["publishedDate"] = iso(video["publishedAt"]).astimezone(TAIPEI).strftime("%Y/%m/%d")
     if not videos:
         raise SystemExit("No fresh verified videos. Retained the previous file; clients discard expired entries.")
-    if videos != previous["videos"]:
-        payload = {"updatedAt": NOW.isoformat(timespec="seconds").replace("+00:00", "Z"), "videos": videos}
-        FEED.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     update_locale_videos.main(videos)  # writes byLocale + the bundled videos.js
     print(f"Feed contains {len(videos)} videos")
     if len(videos) < 4:

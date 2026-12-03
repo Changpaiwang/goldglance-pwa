@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from video_title_policy import allowed, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "videos.json"
@@ -31,7 +32,7 @@ NETWORK_ERRORS = (OSError, ValueError)
 MAX_AGE_DAYS = 29  # one day inside the app's 30-day hard rule
 PER_LOCALE = 6
 LOCALES = {
-    "en": dict(hl="en", gl="US", queries=("gold price analysis today", "gold price forecast this week"),
+    "en": dict(hl="en", gl="US", queries=("gold market news today", "gold reserves central banks"),
                topic=r"\bgold\b|\bxau\b|\bbullion\b|\bsilver\b", latin=True),
     "zh-CN": dict(hl="zh-CN", gl="SG", queries=("黄金 金价 分析", "白银 金价 走势"),
                   topic=r"黄金|金价|白银|贵金属", simplified=True),
@@ -39,15 +40,15 @@ LOCALES = {
                topic=r"ゴールド|金価格|金相場|金の|金先物|純金|金\s*価格|金\s*相場|金投資|銀", kana=True),
     "th": dict(hl="th", gl="TH", queries=("ราคาทองคำ วิเคราะห์", "ทองคำ วันนี้"),
                topic=r"ทอง", script=r"[฀-๿]"),
-    "ar": dict(hl="ar", gl="AE", queries=("سعر الذهب اليوم تحليل", "الذهب توقعات"),
+    "ar": dict(hl="ar", gl="AE", queries=("سعر الذهب اليوم تحليل", "أخبار سوق الذهب"),
                topic=r"ذهب|الذهب|فضة|الفضة", script=r"[؀-ۿ]"),
     "hi": dict(hl="hi", gl="IN", queries=("सोने का भाव आज", "सोना चांदी भाव विश्लेषण"),
                topic=r"सोन[ाे]|गोल्ड|चांदी|चाँदी", script=r"[ऀ-ॿ]"),
-    "id": dict(hl="id", gl="ID", queries=("harga emas hari ini analisis", "prediksi harga emas"),
+    "id": dict(hl="id", gl="ID", queries=("harga emas hari ini analisis", "berita pasar emas"),
                topic=r"\bemas\b|\bperak\b|antam", latin=True),
     "tr": dict(hl="tr", gl="TR", queries=("altın fiyatları yorum", "gram altın ons analiz"),
                topic=r"altın|altin|gümüş|\bons\b", latin=True),
-    "vi": dict(hl="vi", gl="VN", queries=("giá vàng hôm nay phân tích", "dự báo giá vàng"),
+    "vi": dict(hl="vi", gl="VN", queries=("giá vàng hôm nay phân tích", "tin tức thị trường vàng"),
                topic=r"\bvàng\b|\bbạc\b", latin=True),
 }
 
@@ -73,7 +74,7 @@ def iso(value):
 
 def title_ok(config, title):
     heading = title.split("#", 1)[0]
-    if not re.search(config["topic"], heading, re.IGNORECASE):
+    if not allowed(title) or not re.search(config["topic"], heading, re.IGNORECASE):
         return False
     if config.get("simplified"):
         return len(HAN.findall(heading)) >= 5 and bool(SIMPLIFIED.search(heading))
@@ -139,7 +140,7 @@ def verify(locale, config, video_id):
                 or not NOW - timedelta(days=MAX_AGE_DAYS) <= published <= NOW):
             return None
         embedded = oembed(video_id)
-        if not embedded or not title_ok(config, embedded[0]):
+        if not embedded or not title_ok(config, embedded[0]) or not allowed(*embedded):
             return None
         title, channel = embedded
         print(f"{locale} verified {video_id} {published.isoformat()} {channel}")
@@ -161,6 +162,13 @@ def build_locale(locale, config, prior):
     ids = list(dict.fromkeys([*[video["id"] for video in prior], *list(candidates)[:30]]))
     with ThreadPoolExecutor(max_workers=6) as pool:
         checked = list(pool.map(lambda video_id: verify(locale, config, video_id), ids))
+    retained = {
+        video["id"]: video for video in prior
+        if allowed(video["title"], video.get("channel", "")) and
+        NOW - timedelta(days=MAX_AGE_DAYS) <= iso(video["publishedAt"]) <= NOW
+    }
+    if not any(checked):
+        return list(retained.values())[:PER_LOCALE]
     videos = sorted((video for video in checked if video), key=lambda video: video["publishedAt"], reverse=True)
     return videos[:PER_LOCALE]
 
@@ -174,20 +182,27 @@ def main(zh_tw_videos=None):
     for locale, config in LOCALES.items():
         by_locale[locale] = build_locale(locale, config, by_locale.get(locale, []))
         print(f"{locale}: {len(by_locale[locale])} videos")
+    if not by_locale["zh-CN"]:
+        by_locale["zh-CN"] = zh_tw_videos
     payload = {
         "updatedAt": NOW.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "videos": zh_tw_videos,
         "byLocale": by_locale,
         "hodaOriginals": previous.get("hodaOriginals", []),
     }
+    write_feed(payload)
+    short = [locale for locale, videos in by_locale.items() if len(videos) < 3]
+    print("Locales with fewer than 3 fresh videos:", short or "none")
+
+
+def write_feed(payload):
+    validate(payload)
     FEED.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (ROOT / "videos.js").write_text(
         "export default " + json.dumps({
-            "byLocale": {locale: videos[:4] for locale, videos in by_locale.items()},
+            "byLocale": {locale: videos[:4] for locale, videos in payload["byLocale"].items()},
             "hodaOriginals": payload["hodaOriginals"],
         }, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
-    short = [locale for locale, videos in by_locale.items() if len(videos) < 3]
-    print("Locales with fewer than 3 fresh videos:", short or "none")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,22 @@ export default {
   "byLocale": {
     "zh-TW": [
       {
+        "id": "2XcknVdzQj0",
+        "title": "巴塞爾協定三：一條 85% 的規定，怎麼改變倫敦黃金生意？｜TRUNEY",
+        "channel": "TRUNEY 貴金屬交易中心",
+        "url": "https://www.youtube.com/watch?v=2XcknVdzQj0",
+        "publishedAt": "2026-12-02T13:00:15Z",
+        "publishedDate": "2026/12/02"
+      },
+      {
+        "id": "8AGZMOyQXOo",
+        "title": "告別96歲巴菲特：他一生證明不需黃金，可為何金價暴跌36%，各國央行卻逆勢狂買？",
+        "channel": "錬金研究室",
+        "url": "https://www.youtube.com/watch?v=8AGZMOyQXOo",
+        "publishedAt": "2026-12-02T10:15:11Z",
+        "publishedDate": "2026/12/02"
+      },
+      {
         "id": "STGhECc4Fsg",
         "title": "一條金條能借幾次？未分配帳戶與銀行的黃金生意｜TRUNEY",
         "channel": "TRUNEY 貴金屬交易中心",
@@ -10,39 +26,15 @@ export default {
         "publishedDate": "2026/12/01"
       },
       {
-        "id": "GJhFAAJwUVc",
-        "title": "【Eric Lau】金價見底彈上3900？ 港股仍未見底？ AI股資金大換馬！ 2027年3大AI受惠板塊！#劉栢言 #美股 #Nvidia #半導體 #恆指 #炒金 #金價 #黃金 #明德金融",
-        "channel": "MTF CHANNEL",
-        "url": "https://www.youtube.com/watch?v=GJhFAAJwUVc",
-        "publishedAt": "2026-12-01T10:00:15Z",
-        "publishedDate": "2026/12/01"
-      },
-      {
-        "id": "mg7L5jFGvok",
-        "title": "【每日金市分析】1/12/2026 鄭廣復:金價突破3650料展新升浪 | #鄭廣復 #金價 #炒金 #黃金 #明德金融",
-        "channel": "MTF CHANNEL",
-        "url": "https://www.youtube.com/watch?v=mg7L5jFGvok",
-        "publishedAt": "2026-12-01T04:35:19Z",
-        "publishedDate": "2026/12/01"
-      },
-      {
-        "id": "GaHuh729iB8",
-        "title": "金銀比衝破 85 後急縮！白銀一天暴漲近 7%，是跌深反彈還是起漲訊號？｜TRUNEY",
+        "id": "l-ZGe8UtxRE",
+        "title": "10 萬買黃金：金條、存摺、ETF，誰才真的在你手上？成本、稅一次比｜TRUNEY",
         "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=GaHuh729iB8",
-        "publishedAt": "2026-11-30T13:00:30Z",
-        "publishedDate": "2026/11/30"
+        "url": "https://www.youtube.com/watch?v=l-ZGe8UtxRE",
+        "publishedAt": "2026-11-28T13:00:02Z",
+        "publishedDate": "2026/11/28"
       }
     ],
     "en": [
-      {
-        "id": "TnGYVfr_A-k",
-        "title": "Gold Price Forecast: Bulls Attempt Recovery — But High Real Yields Favor Bears",
-        "channel": "FXEmpire",
-        "url": "https://www.youtube.com/watch?v=TnGYVfr_A-k",
-        "publishedAt": "2026-12-02T13:49:55Z",
-        "publishedDate": "2026/12/02"
-      },
       {
         "id": "k7ZdViX3lt0",
         "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
@@ -52,11 +44,11 @@ export default {
         "publishedDate": "2026/12/02"
       },
       {
-        "id": "eMb1aibIsnY",
-        "title": "Gold Rate Today: Buy, Sell or Wait? Step-by Step XAUUSD Analysis",
-        "channel": "Sanjay Kathuria ",
-        "url": "https://www.youtube.com/watch?v=eMb1aibIsnY",
-        "publishedAt": "2026-12-01T13:30:13Z",
+        "id": "iXjXizUj5QI",
+        "title": "Who Owns the World's Gold? (America Books It at $42)",
+        "channel": "Money Minute Daily",
+        "url": "https://www.youtube.com/watch?v=iXjXizUj5QI",
+        "publishedAt": "2026-11-30T23:51:43Z",
         "publishedDate": "2026/12/01"
       },
       {
@@ -66,39 +58,47 @@ export default {
         "url": "https://www.youtube.com/watch?v=S3f9rF89gaM",
         "publishedAt": "2026-11-30T23:22:10Z",
         "publishedDate": "2026/12/01"
+      },
+      {
+        "id": "LuuJ2XxB_BU",
+        "title": "Why is RBI bringing its gold back to India? The big shift decoded",
+        "channel": "ET Markets",
+        "url": "https://www.youtube.com/watch?v=LuuJ2XxB_BU",
+        "publishedAt": "2026-11-27T12:47:03Z",
+        "publishedDate": "2026/11/27"
       }
     ],
     "zh-CN": [
       {
-        "id": "v-bWvgLJGS8",
-        "title": "黄金3600生死保卫战：铁底还是陷阱？｜金价3627 · 点金日记",
-        "channel": "点金日记",
-        "url": "https://www.youtube.com/watch?v=v-bWvgLJGS8",
-        "publishedAt": "2026-12-02T01:00:07Z",
+        "id": "2XcknVdzQj0",
+        "title": "巴塞爾協定三：一條 85% 的規定，怎麼改變倫敦黃金生意？｜TRUNEY",
+        "channel": "TRUNEY 貴金屬交易中心",
+        "url": "https://www.youtube.com/watch?v=2XcknVdzQj0",
+        "publishedAt": "2026-12-02T13:00:15Z",
         "publishedDate": "2026/12/02"
       },
       {
-        "id": "4NxPDSlb-cs",
-        "title": "黄金暴跌35%是天大陷阱？华尔街绝不会告诉你的“四把尺子”，看懂再决定抄不抄底！",
-        "channel": "浩哥说金银",
-        "url": "https://www.youtube.com/watch?v=4NxPDSlb-cs",
-        "publishedAt": "2026-11-30T22:00:18Z",
+        "id": "8AGZMOyQXOo",
+        "title": "告別96歲巴菲特：他一生證明不需黃金，可為何金價暴跌36%，各國央行卻逆勢狂買？",
+        "channel": "錬金研究室",
+        "url": "https://www.youtube.com/watch?v=8AGZMOyQXOo",
+        "publishedAt": "2026-12-02T10:15:11Z",
+        "publishedDate": "2026/12/02"
+      },
+      {
+        "id": "STGhECc4Fsg",
+        "title": "一條金條能借幾次？未分配帳戶與銀行的黃金生意｜TRUNEY",
+        "channel": "TRUNEY 貴金屬交易中心",
+        "url": "https://www.youtube.com/watch?v=STGhECc4Fsg",
+        "publishedAt": "2026-12-01T13:00:12Z",
         "publishedDate": "2026/12/01"
       },
       {
-        "id": "gQMD4ZrNiQo",
-        "title": "黄金绝地反弹，白银暴涨9%！大底还是诱多？｜金价3668 · 点金日记",
-        "channel": "点金日记",
-        "url": "https://www.youtube.com/watch?v=gQMD4ZrNiQo",
-        "publishedAt": "2026-11-30T01:00:28Z",
-        "publishedDate": "2026/11/30"
-      },
-      {
-        "id": "jDAu9kbpP6M",
-        "title": "🔥 黄金投资者必须知道的秘密！每盎司黄金隐藏2,213美元利润？真正赚钱的机会，竟然不在金条！                         #黃金 #白銀 #投資策略 #避險資產 #美元 #贵金属",
-        "channel": "商业金话筒",
-        "url": "https://www.youtube.com/watch?v=jDAu9kbpP6M",
-        "publishedAt": "2026-11-28T09:30:27Z",
+        "id": "l-ZGe8UtxRE",
+        "title": "10 萬買黃金：金條、存摺、ETF，誰才真的在你手上？成本、稅一次比｜TRUNEY",
+        "channel": "TRUNEY 貴金屬交易中心",
+        "url": "https://www.youtube.com/watch?v=l-ZGe8UtxRE",
+        "publishedAt": "2026-11-28T13:00:02Z",
         "publishedDate": "2026/11/28"
       }
     ],
