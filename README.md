@@ -8,6 +8,22 @@ iPhone Safari 開啟頁面後，使用「分享 → 加入主畫面」。
 
 語言可由右上角選單手動切換，或以 `?lang=ja` 等參數指定（zh-TW、zh-CN、en、ja、th、ar、hi、id、tr、vi）。
 
-影音由 GitHub Actions 每天台灣時間 08:17、20:17 從公開 YouTube 來源核對並更新，也可手動執行。網站與 Android 共用 `videos.json`。PWA 連線時優先讀取同一份清單，離線時讀取已儲存的清單或隨版清單，並隱藏超過 30 天的影片。
+影音清單 `videos.json` 供 PWA 與 Android 使用。PWA 連線時讀取線上清單，離線時使用快取或隨版清單，並隱藏超過 30 天的影片。繁中和英文各有選片，簡中沿用繁中，其他七個語系沿用英文。`hodaOriginals` 預設為空。
 
-金銀卡片以外部連結開啟 TradingView 的公開走勢頁。`videos.json` 的 `byLocale` 為十個語系各自最近 30 天的在地公開黃金影片（`scripts/update_locale_videos.py` 產生），`hodaOriginals` 為禾大原創影片置頂欄位，預設為空。`pro-preview.html` 為 Pro 試看版（獨立頁面，免費版不連結）：圖表預設白底，可切換黑底；六段歷史走勢在免費預覽中鎖定。更新 `pro-preview.html` 後執行 `python3 scripts/bundle_pro_preview.py` 重新產生 `history.js`。
+金銀卡片以外部連結開啟 TradingView 的公開走勢頁。`pro-preview.html` 為 Pro 試看版（獨立頁面，免費版不連結）：圖表預設白底，可切換黑底；六段歷史走勢在免費預覽中鎖定。更新 `pro-preview.html` 後執行 `python3 scripts/bundle_pro_preview.py` 重新產生 `history.js`。
+
+## 影音清單發布檢查
+
+GitHub Actions 只會在 `main` 收到提交或手動觸發時發布已提交的靜態檔案。影音清單更新由發布者在獨立分支準備，僅將選片工具產物當作草稿。
+
+1. 準備候選 `videos.json` 和內容一致的 `videos.js`。以候選清單及當前 Android release 封裝跑 gate。若同時發布 Android 新版，改用新版候選 APK／AAB。把下列路徑換成實際存放位置。
+
+   ```sh
+   python3 /path/to/GoldGlance/evidence/v1.0.18/user_eyes_gate.py \
+     --video-title-archive /path/to/free-release.apk \
+     --video-title-feed videos.json
+   shasum -a 256 videos.json videos.js
+   ```
+
+2. Gate 通過後，由品質與資料保全主管逐一審查候選清單各語系的每則影片標題，確認沒有投資建議、買賣訊號或預測。保留 gate 輸出、兩個檔案的 SHA256 和 QA 通過紀錄。清單有變更時重新跑 gate 並送 QA。
+3. 核對待合併檔案的 SHA256 與 QA 核准的檔案一致，才合併到 `main`。網站發布後，比對正式 `videos.json` 的 SHA256 與核准版本。
