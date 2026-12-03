@@ -13,6 +13,12 @@ PATTERNS = [
     if line and not line.startswith("#")
 ]
 ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
+ENGLISH_FALLBACK_LOCALES = ("ja", "th", "ar", "hi", "id", "tr", "vi")
+
+
+def use_english_fallback(by_locale):
+    for locale in ENGLISH_FALLBACK_LOCALES:
+        by_locale[locale] = by_locale["en"]
 
 
 def allowed(title, channel=""):
@@ -41,6 +47,20 @@ def violations(payload):
         for index, video in enumerate(rows):
             if not allowed(video["title"], video.get("channel", "")):
                 yield f"{name}[{index}] {video.get('id', '')}: {video['title']}"
+    by_locale = payload.get("byLocale", {})
+    english = by_locale.get("en")
+    if not english:
+        yield "byLocale.en: missing English fallback videos"
+    for locale in ENGLISH_FALLBACK_LOCALES:
+        rows = by_locale.get(locale)
+        if rows == english and english:
+            continue
+        if not rows or all(row in (english or []) for row in rows):
+            yield f"byLocale.{locale}: expected the complete English fallback list in the same order"
+            continue
+        for row in rows:
+            if row not in (english or []):
+                yield f"byLocale.{locale} unreviewed language group {row.get('id', '')}: {row['title']}"
 
 
 def validate(payload):

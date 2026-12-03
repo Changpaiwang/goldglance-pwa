@@ -743,14 +743,15 @@ const videoList = $("video-list");
 const maxVideoAge = 30 * 24 * 60 * 60 * 1000;
 const youtubeWatch = "https://www.youtube.com/watch?v=";
 const validVideoId = /^[A-Za-z0-9_-]{11}$/;
-let currentVideos = load("videos-" + locale);
+const videoLocale = locale === "zh-TW" || locale === "zh-CN" ? locale : "en";
+try { localStorage.removeItem("goldglance-videos-" + locale); } catch { /* storage may be blocked */ }
+const videoCacheKey = "reviewed-videos-" + videoLocale;
+let currentVideos = load(videoCacheKey);
 const hanTitle = /[\u3400-\u9fff]/;
-const kanaTitle = /[\u3040-\u30ff]/;
-// A non-Chinese interface never receives Chinese-only titles; Japanese must contain kana.
-const localeFits = video => locale.startsWith("zh") || (locale === "ja" ? kanaTitle.test(video.title) : !hanTitle.test(video.title));
+const localeFits = video => videoLocale !== "en" || !hanTitle.test(video.title);
 const feedFor = feed => [
-  ...(feed.hodaOriginals ?? []).filter(video => !video.locale || video.locale === locale || video.locale === "all").map(video => ({ ...video, origin: "hoda" })),
-  ...(feed.byLocale?.[locale] ?? (locale === "zh-TW" ? feed.videos : []) ?? [])
+  ...(feed.hodaOriginals ?? []).filter(video => !video.locale || video.locale === videoLocale || video.locale === "all").map(video => ({ ...video, origin: "hoda" })),
+  ...(feed.byLocale?.[videoLocale] ?? (videoLocale === "zh-TW" ? feed.videos : []) ?? [])
 ];
 
 const bundledVideos = feedFor(bundledFeed);
@@ -784,7 +785,7 @@ async function fetchVideos(signal) {
   const next = freshVideos(feedFor(await response.json()));
   if (next.length) {
     currentVideos = next;
-    save("videos-" + locale, next);
+    save(videoCacheKey, next);
   }
 }
 
