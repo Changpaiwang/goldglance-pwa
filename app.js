@@ -38,7 +38,7 @@ const translations = {
     "unpin_video": "取消置頂",
     "updated_at": "更新",
     "valid_weight": "請輸入大於 0 的重量",
-    "video_disclaimer": "所有影片僅供參考，不構成任何投資建議或推介，本網頁不保證影片內容正確。標示「本台出品」者為本公司自製頻道「環球黃金投資頻道」的內容；其餘為第三方 YouTube 創作者內容，不代表本網頁立場，亦非本網頁背書。YouTube 為 Google LLC 之商標。本網頁與 YouTube、Google 及第三方影片頻道無隸屬、贊助或背書關係。",
+    "video_disclaimer": "所有影片僅供參考，不構成任何投資建議或推介，本網頁不保證影片內容正確。標示「本台出品」者為我們自製頻道「環球黃金投資頻道」的內容；其餘為第三方 YouTube 創作者內容，不代表本網頁立場，亦非本網頁背書。YouTube 為 Google LLC 之商標。本網頁與 YouTube、Google 及第三方影片頻道無隸屬、贊助或背書關係。",
     "videos_title": "黃金影音",
     "weight_unit": "重量單位",
     "refreshing": "更新中…",
@@ -87,7 +87,7 @@ const translations = {
     "unpin_video": "取消置顶",
     "updated_at": "更新时间",
     "valid_weight": "请输入大于 0 的重量",
-    "video_disclaimer": "所有视频仅供参考，不构成任何投资建议或推介，本网页不保证视频内容正确。标示“本台出品”者为本公司自制频道“环球黄金投资频道”的内容；其余为第三方 YouTube 创作者内容，不代表本网页立场，亦非本网页背书。YouTube 为 Google LLC 之商标。本网页与 YouTube、Google 及第三方视频频道无隶属、赞助或背书关系。",
+    "video_disclaimer": "所有视频仅供参考，不构成任何投资建议或推介，本网页不保证视频内容正确。标示“本台出品”者为我们自制频道“环球黄金投资频道”的内容；其余为第三方 YouTube 创作者内容，不代表本网页立场，亦非本网页背书。YouTube 为 Google LLC 之商标。本网页与 YouTube、Google 及第三方视频频道无隶属、赞助或背书关系。",
     "videos_title": "黄金影音",
     "weight_unit": "重量单位",
     "refreshing": "更新中…",
@@ -136,7 +136,7 @@ const translations = {
     "unpin_video": "Unpin",
     "updated_at": "Updated",
     "valid_weight": "Enter a weight greater than 0",
-    "video_disclaimer": "External public video links; the original channel is responsible for the content. For information only; not investment advice or a recommendation.",
+    "video_disclaimer": "External public video links; the original channel is responsible for the content. For information only; not investment advice or a recommendation. The views in these videos are those of their channels, not of this page. YouTube is a trademark of Google LLC. This page is not affiliated with, sponsored by or endorsed by YouTube, Google or these channels, and does not endorse them.",
     "videos_title": "External public gold videos",
     "weight_unit": "Weight unit",
     "refreshing": "Refreshing…",
@@ -185,7 +185,7 @@ const translations = {
     "unpin_video": "إلغاء التثبيت",
     "updated_at": "آخر تحديث",
     "valid_weight": "أدخل وزنًا أكبر من 0",
-    "video_disclaimer": "روابط فيديو عامة خارجية؛ القناة الأصلية مسؤولة عن محتواها. للمعلومات فقط؛ ليست نصيحة أو توصية استثمارية.",
+    "video_disclaimer": "روابط فيديو عامة خارجية؛ القناة الأصلية مسؤولة عن محتواها. للمعلومات فقط؛ ليست نصيحة أو توصية استثمارية. الآراء الواردة في الفيديوهات تخص قنواتها ولا تمثل هذه الصفحة. YouTube علامة تجارية لشركة Google LLC. هذه الصفحة غير تابعة لـ YouTube أو Google أو هذه القنوات، وليست برعايتها أو معتمدة منها، ولا تؤيد محتواها.",
     "videos_title": "فيديوهات الذهب العامة الخارجية",
     "weight_unit": "وحدة الوزن",
     "refreshing": "جارٍ التحديث…",
@@ -234,7 +234,7 @@ const translations = {
     "unpin_video": "पिन हटाएँ",
     "updated_at": "अपडेट",
     "valid_weight": "0 से अधिक वज़न डालें",
-    "video_disclaimer": "बाहरी सार्वजनिक वीडियो लिंक; मूल चैनल सामग्री के लिए ज़िम्मेदार है। केवल जानकारी के लिए; निवेश सलाह या सिफारिश नहीं।",
+    "video_disclaimer": "बाहरी सार्वजनिक वीडियो लिंक; मूल चैनल सामग्री के लिए ज़िम्मेदार है। केवल जानकारी के लिए; निवेश सलाह या सिफारिश नहीं। वीडियो में व्यक्त विचार संबंधित चैनलों के हैं, इस पेज के नहीं। YouTube, Google LLC का ट्रेडमार्क है। यह पेज YouTube, Google या इन चैनलों से संबद्ध, प्रायोजित या समर्थित नहीं है और उनका समर्थन नहीं करता।",
     "videos_title": "बाहरी सार्वजनिक स्वर्ण वीडियो",
     "weight_unit": "वज़न की इकाई",
     "refreshing": "अपडेट हो रहा है…",
@@ -283,7 +283,7 @@ const translations = {
     "unpin_video": "Lepas sematan",
     "updated_at": "Diperbarui",
     "valid_weight": "Masukkan berat lebih dari 0",
-    "video_disclaimer": "Tautan video publik eksternal; kanal asli bertanggung jawab atas kontennya. Hanya untuk informasi; bukan nasihat atau rekomendasi investasi.",
+    "video_disclaimer": "Tautan video publik eksternal; kanal asli bertanggung jawab atas kontennya. Hanya untuk informasi; bukan nasihat atau rekomendasi investasi. Pandangan dalam video adalah milik kanal masing-masing, bukan halaman ini. YouTube adalah merek dagang Google LLC. Halaman ini tidak berafiliasi dengan, disponsori, atau didukung oleh YouTube, Google, maupun kanal tersebut, dan tidak mendukung isinya.",
     "videos_title": "Video emas publik eksternal",
     "weight_unit": "Satuan berat",
     "refreshing": "Memperbarui…",
@@ -332,7 +332,7 @@ const translations = {
     "unpin_video": "ピン留め解除",
     "updated_at": "更新",
     "valid_weight": "0 より大きい重量を入力",
-    "video_disclaimer": "外部公開動画リンクです。内容は元のチャンネルが責任を負います。情報提供のみで、投資助言や推奨ではありません。",
+    "video_disclaimer": "外部公開動画リンクです。内容は元のチャンネルが責任を負います。情報提供のみで、投資助言や推奨ではありません。動画内の見解は各チャンネルのものであり、本ページの見解ではありません。YouTube は Google LLC の商標です。本ページは YouTube、Google および各チャンネルと提携・後援・承認の関係になく、動画の内容を保証・推奨するものでもありません。",
     "videos_title": "外部公開の金関連動画",
     "weight_unit": "重量単位",
     "refreshing": "更新中…",
@@ -381,7 +381,7 @@ const translations = {
     "unpin_video": "เลิกปักหมุด",
     "updated_at": "อัปเดต",
     "valid_weight": "ป้อนน้ำหนักมากกว่า 0",
-    "video_disclaimer": "ลิงก์วิดีโอสาธารณะภายนอก โดยช่องต้นฉบับเป็นผู้รับผิดชอบเนื้อหา ใช้เพื่อข้อมูลเท่านั้น ไม่ใช่คำแนะนำหรือคำชี้แนะการลงทุน",
+    "video_disclaimer": "ลิงก์วิดีโอสาธารณะภายนอก โดยช่องต้นฉบับเป็นผู้รับผิดชอบเนื้อหา ใช้เพื่อข้อมูลเท่านั้น ไม่ใช่คำแนะนำหรือคำชี้แนะการลงทุน ความเห็นในวิดีโอเป็นของช่องนั้น ๆ ไม่ใช่ของหน้านี้ YouTube เป็นเครื่องหมายการค้าของ Google LLC หน้านี้ไม่มีความเกี่ยวข้อง ไม่ได้รับการสนับสนุนหรือรับรองจาก YouTube, Google หรือช่องเหล่านี้ และไม่ได้รับรองเนื้อหาของช่อง",
     "videos_title": "วิดีโอทองคำสาธารณะภายนอก",
     "weight_unit": "หน่วยน้ำหนัก",
     "refreshing": "กำลังอัปเดต…",
@@ -430,7 +430,7 @@ const translations = {
     "unpin_video": "Sabitlemeyi kaldır",
     "updated_at": "Güncelleme",
     "valid_weight": "0’dan büyük bir ağırlık girin",
-    "video_disclaimer": "Harici herkese açık video bağlantılarıdır; içerikten orijinal kanal sorumludur. Yalnızca bilgi amaçlıdır; yatırım tavsiyesi veya önerisi değildir.",
+    "video_disclaimer": "Harici herkese açık video bağlantılarıdır; içerikten orijinal kanal sorumludur. Yalnızca bilgi amaçlıdır; yatırım tavsiyesi veya önerisi değildir. Videolardaki görüşler ilgili kanallara aittir, bu sayfanın görüşü değildir. YouTube, Google LLC'nin ticari markasıdır. Bu sayfanın YouTube, Google veya bu kanallarla bağlantısı, sponsorluk ya da onay ilişkisi yoktur ve içeriklerini onaylamaz.",
     "videos_title": "Harici herkese açık altın videoları",
     "weight_unit": "Ağırlık birimi",
     "refreshing": "Güncelleniyor…",
@@ -479,7 +479,7 @@ const translations = {
     "unpin_video": "Bỏ ghim",
     "updated_at": "Cập nhật",
     "valid_weight": "Nhập trọng lượng lớn hơn 0",
-    "video_disclaimer": "Liên kết video công khai bên ngoài; kênh gốc chịu trách nhiệm về nội dung. Chỉ để tham khảo; không phải lời khuyên hoặc khuyến nghị đầu tư.",
+    "video_disclaimer": "Liên kết video công khai bên ngoài; kênh gốc chịu trách nhiệm về nội dung. Chỉ để tham khảo; không phải lời khuyên hoặc khuyến nghị đầu tư. Quan điểm trong video là của các kênh đó, không phải của trang này. YouTube là nhãn hiệu của Google LLC. Trang này không liên kết với, không được tài trợ hay xác nhận bởi YouTube, Google hoặc các kênh này, và không xác nhận nội dung của họ.",
     "videos_title": "Video vàng công khai bên ngoài",
     "weight_unit": "Đơn vị khối lượng",
     "refreshing": "Đang cập nhật…",
@@ -833,7 +833,10 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") refresh();
 });
 $("channels").hidden = !locale.startsWith("zh");
-if (locale === "zh-CN") $("channels-title").textContent = "更多频道";
+if (locale === "zh-CN") {
+  $("channels-title").textContent = "我们的频道";
+  $("channels-note").textContent = "以上为我们自制的频道，内容仅供参考，不构成投资建议。";
+}
 renderMarket();
 renderConverter();
 renderVideos();
