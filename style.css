@@ -227,3 +227,6 @@ body:has(.detail-overlay[open]) { overflow: hidden; }
 .detail-overlay[data-theme="light"] .detail-toolbar { background: #f7f5ef; border-bottom-color: #d4cfc2; }
 .detail-overlay[data-theme="light"] .detail-toolbar .outline,
 .detail-overlay[data-theme="light"] .detail-status .outline { color: #735011; border-color: #9a7b47; background: transparent; }
+
+.channels { display: grid; gap: 8px; margin-bottom: 22px; }
+.channels .section-title { margin-bottom: 1px; }

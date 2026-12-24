@@ -38,8 +38,8 @@ const translations = {
     "unpin_video": "取消置頂",
     "updated_at": "更新",
     "valid_weight": "請輸入大於 0 的重量",
-    "video_disclaimer": "外部公開影片連結，由原頻道負責，僅供資訊參考，非投資建議或推介",
-    "videos_title": "外部公開黃金影音",
+    "video_disclaimer": "影片連到 YouTube，由各頻道負責，僅供資訊參考，非投資建議或推介",
+    "videos_title": "黃金影音",
     "weight_unit": "重量單位",
     "refreshing": "更新中…",
     "invalid_range": "重量超出可換算範圍",
@@ -87,8 +87,8 @@ const translations = {
     "unpin_video": "取消置顶",
     "updated_at": "更新时间",
     "valid_weight": "请输入大于 0 的重量",
-    "video_disclaimer": "外部公开影片链接，由原频道负责，仅供信息参考，非投资建议或推介。",
-    "videos_title": "外部公开黄金影音",
+    "video_disclaimer": "影片连到 YouTube，由各频道负责，仅供信息参考，非投资建议或推介。",
+    "videos_title": "黄金影音",
     "weight_unit": "重量单位",
     "refreshing": "更新中…",
     "invalid_range": "重量超出可换算范围",
@@ -764,7 +764,9 @@ function usableVideos(source) {
         seen.has(video.id) || !video.title || !video.channel ||
         !/^\d{4}\/\d{2}\/\d{2}$/.test(video.publishedDate) || !localeFits(video)) return false;
     const published = Date.parse(video.publishedAt);
-    if (!(published <= now && published >= now - maxVideoAge)) return false;
+    // Hoda originals and entries marked keep stay listed; others expire after 30 days.
+    const evergreen = video.origin === "hoda" || video.keep === true;
+    if (!(published <= now && (evergreen || published >= now - maxVideoAge))) return false;
     seen.add(video.id);
     return true;
   }).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
@@ -830,6 +832,8 @@ window.addEventListener("online", refresh);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") refresh();
 });
+$("channels").hidden = !locale.startsWith("zh");
+if (locale === "zh-CN") $("channels-title").textContent = "更多频道";
 renderMarket();
 renderConverter();
 renderVideos();

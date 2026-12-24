@@ -8,7 +8,7 @@ iPhone Safari 開啟頁面後，使用「分享 → 加入主畫面」。
 
 語言可由右上角選單手動切換，或以 `?lang=ja` 等參數指定（zh-TW、zh-CN、en、ja、th、ar、hi、id、tr、vi）。
 
-影音清單 `videos.json` 供 PWA 與 Android 使用。PWA 連線時讀取線上清單，離線時使用快取或隨版清單，並隱藏超過 30 天的影片。繁中和英文各有選片，簡中沿用繁中，其他七個語系沿用英文。`hodaOriginals` 預設為空。
+影音清單 `videos.json` 供 PWA 與 Android 使用。PWA 連線時讀取線上清單，離線時使用快取或隨版清單，並隱藏超過 30 天的影片；自家影片（`hodaOriginals`）與標了 `keep: true` 的影片不受 30 天限制，要手動拿掉。繁中和英文各有選片，簡中沿用繁中，其他七個語系沿用英文。`hodaOriginals` 固定排最前，可用 `locale` 指定語系。
 
 金銀卡片以外部連結開啟 TradingView 的公開走勢頁。`pro-preview.html` 為 Pro 試看版（獨立頁面，免費版不連結）：圖表預設白底，可切換黑底；金銀的六段走勢圖永久免費，Android 與網頁試看版的 Pro 方案均不得鎖定走勢圖，付費牆與 Pro 規劃也不把走勢圖列為付費功能。更新 `pro-preview.html` 後執行 `python3 scripts/bundle_pro_preview.py` 重新產生 `history.js`。
 

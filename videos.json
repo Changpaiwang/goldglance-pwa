@@ -1,13 +1,14 @@
 {
-  "updatedAt": "2026-12-03T05:20:47Z",
+  "updatedAt": "2026-12-24T02:30:57Z",
   "videos": [
     {
-      "id": "2XcknVdzQj0",
-      "title": "巴塞爾協定三：一條 85% 的規定，怎麼改變倫敦黃金生意？｜TRUNEY",
-      "channel": "TRUNEY 貴金屬交易中心",
-      "url": "https://www.youtube.com/watch?v=2XcknVdzQj0",
-      "publishedAt": "2026-12-02T13:00:15Z",
-      "publishedDate": "2026/12/02"
+      "id": "RLsUYS1fhfw",
+      "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
+      "channel": "USTV 非凡電視",
+      "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw",
+      "publishedAt": "2026-12-16T11:20:08Z",
+      "publishedDate": "2026/12/16",
+      "keep": true
     },
     {
       "id": "8AGZMOyQXOo",
@@ -15,42 +16,29 @@
       "channel": "錬金研究室",
       "url": "https://www.youtube.com/watch?v=8AGZMOyQXOo",
       "publishedAt": "2026-12-02T10:15:11Z",
-      "publishedDate": "2026/12/02"
+      "publishedDate": "2026/12/02",
+      "keep": true
     },
     {
-      "id": "STGhECc4Fsg",
-      "title": "一條金條能借幾次？未分配帳戶與銀行的黃金生意｜TRUNEY",
-      "channel": "TRUNEY 貴金屬交易中心",
-      "url": "https://www.youtube.com/watch?v=STGhECc4Fsg",
-      "publishedAt": "2026-12-01T13:00:12Z",
-      "publishedDate": "2026/12/01"
-    },
-    {
-      "id": "l-ZGe8UtxRE",
-      "title": "10 萬買黃金：金條、存摺、ETF，誰才真的在你手上？成本、稅一次比｜TRUNEY",
-      "channel": "TRUNEY 貴金屬交易中心",
-      "url": "https://www.youtube.com/watch?v=l-ZGe8UtxRE",
-      "publishedAt": "2026-11-28T13:00:02Z",
-      "publishedDate": "2026/11/28"
-    },
-    {
-      "id": "b92SuhUB5ks",
-      "title": "散戶在賣，央行在買：為什麼各國央行加速囤黃金？｜TRUNEY",
-      "channel": "TRUNEY 貴金屬交易中心",
-      "url": "https://www.youtube.com/watch?v=b92SuhUB5ks",
-      "publishedAt": "2026-11-27T13:00:33Z",
-      "publishedDate": "2026/11/27"
+      "id": "RZ0MuMOzyyc",
+      "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
+      "channel": "時光跳蚤",
+      "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
+      "publishedAt": "2026-11-25T11:28:48Z",
+      "publishedDate": "2026/11/25",
+      "keep": true
     }
   ],
   "byLocale": {
     "zh-TW": [
       {
-        "id": "2XcknVdzQj0",
-        "title": "巴塞爾協定三：一條 85% 的規定，怎麼改變倫敦黃金生意？｜TRUNEY",
-        "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=2XcknVdzQj0",
-        "publishedAt": "2026-12-02T13:00:15Z",
-        "publishedDate": "2026/12/02"
+        "id": "RLsUYS1fhfw",
+        "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
+        "channel": "USTV 非凡電視",
+        "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw",
+        "publishedAt": "2026-12-16T11:20:08Z",
+        "publishedDate": "2026/12/16",
+        "keep": true
       },
       {
         "id": "8AGZMOyQXOo",
@@ -58,31 +46,17 @@
         "channel": "錬金研究室",
         "url": "https://www.youtube.com/watch?v=8AGZMOyQXOo",
         "publishedAt": "2026-12-02T10:15:11Z",
-        "publishedDate": "2026/12/02"
+        "publishedDate": "2026/12/02",
+        "keep": true
       },
       {
-        "id": "STGhECc4Fsg",
-        "title": "一條金條能借幾次？未分配帳戶與銀行的黃金生意｜TRUNEY",
-        "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=STGhECc4Fsg",
-        "publishedAt": "2026-12-01T13:00:12Z",
-        "publishedDate": "2026/12/01"
-      },
-      {
-        "id": "l-ZGe8UtxRE",
-        "title": "10 萬買黃金：金條、存摺、ETF，誰才真的在你手上？成本、稅一次比｜TRUNEY",
-        "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=l-ZGe8UtxRE",
-        "publishedAt": "2026-11-28T13:00:02Z",
-        "publishedDate": "2026/11/28"
-      },
-      {
-        "id": "b92SuhUB5ks",
-        "title": "散戶在賣，央行在買：為什麼各國央行加速囤黃金？｜TRUNEY",
-        "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=b92SuhUB5ks",
-        "publishedAt": "2026-11-27T13:00:33Z",
-        "publishedDate": "2026/11/27"
+        "id": "RZ0MuMOzyyc",
+        "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
+        "channel": "時光跳蚤",
+        "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
+        "publishedAt": "2026-11-25T11:28:48Z",
+        "publishedDate": "2026/11/25",
+        "keep": true
       }
     ],
     "en": [
@@ -137,12 +111,13 @@
     ],
     "zh-CN": [
       {
-        "id": "2XcknVdzQj0",
-        "title": "巴塞爾協定三：一條 85% 的規定，怎麼改變倫敦黃金生意？｜TRUNEY",
-        "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=2XcknVdzQj0",
-        "publishedAt": "2026-12-02T13:00:15Z",
-        "publishedDate": "2026/12/02"
+        "id": "RLsUYS1fhfw",
+        "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
+        "channel": "USTV 非凡電視",
+        "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw",
+        "publishedAt": "2026-12-16T11:20:08Z",
+        "publishedDate": "2026/12/16",
+        "keep": true
       },
       {
         "id": "8AGZMOyQXOo",
@@ -150,31 +125,17 @@
         "channel": "錬金研究室",
         "url": "https://www.youtube.com/watch?v=8AGZMOyQXOo",
         "publishedAt": "2026-12-02T10:15:11Z",
-        "publishedDate": "2026/12/02"
+        "publishedDate": "2026/12/02",
+        "keep": true
       },
       {
-        "id": "STGhECc4Fsg",
-        "title": "一條金條能借幾次？未分配帳戶與銀行的黃金生意｜TRUNEY",
-        "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=STGhECc4Fsg",
-        "publishedAt": "2026-12-01T13:00:12Z",
-        "publishedDate": "2026/12/01"
-      },
-      {
-        "id": "l-ZGe8UtxRE",
-        "title": "10 萬買黃金：金條、存摺、ETF，誰才真的在你手上？成本、稅一次比｜TRUNEY",
-        "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=l-ZGe8UtxRE",
-        "publishedAt": "2026-11-28T13:00:02Z",
-        "publishedDate": "2026/11/28"
-      },
-      {
-        "id": "b92SuhUB5ks",
-        "title": "散戶在賣，央行在買：為什麼各國央行加速囤黃金？｜TRUNEY",
-        "channel": "TRUNEY 貴金屬交易中心",
-        "url": "https://www.youtube.com/watch?v=b92SuhUB5ks",
-        "publishedAt": "2026-11-27T13:00:33Z",
-        "publishedDate": "2026/11/27"
+        "id": "RZ0MuMOzyyc",
+        "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
+        "channel": "時光跳蚤",
+        "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
+        "publishedAt": "2026-11-25T11:28:48Z",
+        "publishedDate": "2026/11/25",
+        "keep": true
       }
     ],
     "ja": [
@@ -528,5 +489,60 @@
       }
     ]
   },
-  "hodaOriginals": []
+  "hodaOriginals": [
+    {
+      "id": "bMcxtA8crxo",
+      "title": "通膨飆高，黃金為何反而跌？實質利率一次講懂｜金價速覽 EP01",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=bMcxtA8crxo",
+      "publishedAt": "2026-12-16T16:15:52Z",
+      "publishedDate": "2026/12/17",
+      "locale": "zh-TW"
+    },
+    {
+      "id": "V0wR7VxVPUw",
+      "title": "少犯大錯，就贏九成的人｜霍華・馬克斯 56 年投資心法",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=V0wR7VxVPUw",
+      "publishedAt": "2026-12-18T17:15:20Z",
+      "publishedDate": "2026/12/19",
+      "locale": "zh-TW"
+    },
+    {
+      "id": "-GR07fAYu5o",
+      "title": "「大賣空」貝瑞說 AI 泡沫已破：他對過什麼、錯過什麼？",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=-GR07fAYu5o",
+      "publishedAt": "2026-12-22T05:05:49Z",
+      "publishedDate": "2026/12/22",
+      "locale": "zh-TW"
+    },
+    {
+      "id": "bMcxtA8crxo",
+      "title": "通膨飆高，黃金為何反而跌？實質利率一次講懂｜金價速覽 EP01",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=bMcxtA8crxo",
+      "publishedAt": "2026-12-16T16:15:52Z",
+      "publishedDate": "2026/12/17",
+      "locale": "zh-CN"
+    },
+    {
+      "id": "V0wR7VxVPUw",
+      "title": "少犯大錯，就贏九成的人｜霍華・馬克斯 56 年投資心法",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=V0wR7VxVPUw",
+      "publishedAt": "2026-12-18T17:15:20Z",
+      "publishedDate": "2026/12/19",
+      "locale": "zh-CN"
+    },
+    {
+      "id": "-GR07fAYu5o",
+      "title": "「大賣空」貝瑞說 AI 泡沫已破：他對過什麼、錯過什麼？",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=-GR07fAYu5o",
+      "publishedAt": "2026-12-22T05:05:49Z",
+      "publishedDate": "2026/12/22",
+      "locale": "zh-CN"
+    }
+  ]
 }
