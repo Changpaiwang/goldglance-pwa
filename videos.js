@@ -2,14 +2,6 @@ export default {
   "byLocale": {
     "ar": [
       {
-        "channel": "Gold Bulletin",
-        "id": "k7ZdViX3lt0",
-        "publishedAt": "2026-12-02T05:04:53Z",
-        "publishedDate": "2026/12/02",
-        "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
-        "url": "https://www.youtube.com/watch?v=k7ZdViX3lt0"
-      },
-      {
         "channel": "Money Minute Daily",
         "id": "iXjXizUj5QI",
         "publishedAt": "2026-11-30T23:51:43Z",
@@ -51,14 +43,6 @@ export default {
       }
     ],
     "en": [
-      {
-        "channel": "Gold Bulletin",
-        "id": "k7ZdViX3lt0",
-        "publishedAt": "2026-12-02T05:04:53Z",
-        "publishedDate": "2026/12/02",
-        "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
-        "url": "https://www.youtube.com/watch?v=k7ZdViX3lt0"
-      },
       {
         "channel": "Money Minute Daily",
         "id": "iXjXizUj5QI",
@@ -102,14 +86,6 @@ export default {
     ],
     "hi": [
       {
-        "channel": "Gold Bulletin",
-        "id": "k7ZdViX3lt0",
-        "publishedAt": "2026-12-02T05:04:53Z",
-        "publishedDate": "2026/12/02",
-        "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
-        "url": "https://www.youtube.com/watch?v=k7ZdViX3lt0"
-      },
-      {
         "channel": "Money Minute Daily",
         "id": "iXjXizUj5QI",
         "publishedAt": "2026-11-30T23:51:43Z",
@@ -151,14 +127,6 @@ export default {
       }
     ],
     "id": [
-      {
-        "channel": "Gold Bulletin",
-        "id": "k7ZdViX3lt0",
-        "publishedAt": "2026-12-02T05:04:53Z",
-        "publishedDate": "2026/12/02",
-        "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
-        "url": "https://www.youtube.com/watch?v=k7ZdViX3lt0"
-      },
       {
         "channel": "Money Minute Daily",
         "id": "iXjXizUj5QI",
@@ -202,14 +170,6 @@ export default {
     ],
     "ja": [
       {
-        "channel": "Gold Bulletin",
-        "id": "k7ZdViX3lt0",
-        "publishedAt": "2026-12-02T05:04:53Z",
-        "publishedDate": "2026/12/02",
-        "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
-        "url": "https://www.youtube.com/watch?v=k7ZdViX3lt0"
-      },
-      {
         "channel": "Money Minute Daily",
         "id": "iXjXizUj5QI",
         "publishedAt": "2026-11-30T23:51:43Z",
@@ -251,14 +211,6 @@ export default {
       }
     ],
     "th": [
-      {
-        "channel": "Gold Bulletin",
-        "id": "k7ZdViX3lt0",
-        "publishedAt": "2026-12-02T05:04:53Z",
-        "publishedDate": "2026/12/02",
-        "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
-        "url": "https://www.youtube.com/watch?v=k7ZdViX3lt0"
-      },
       {
         "channel": "Money Minute Daily",
         "id": "iXjXizUj5QI",
@@ -302,14 +254,6 @@ export default {
     ],
     "tr": [
       {
-        "channel": "Gold Bulletin",
-        "id": "k7ZdViX3lt0",
-        "publishedAt": "2026-12-02T05:04:53Z",
-        "publishedDate": "2026/12/02",
-        "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
-        "url": "https://www.youtube.com/watch?v=k7ZdViX3lt0"
-      },
-      {
         "channel": "Money Minute Daily",
         "id": "iXjXizUj5QI",
         "publishedAt": "2026-11-30T23:51:43Z",
@@ -351,14 +295,6 @@ export default {
       }
     ],
     "vi": [
-      {
-        "channel": "Gold Bulletin",
-        "id": "k7ZdViX3lt0",
-        "publishedAt": "2026-12-02T05:04:53Z",
-        "publishedDate": "2026/12/02",
-        "title": "Gold Price Analysis & Trend For 2nd December 2026 Before USA ADP Nonfarm Employment Change",
-        "url": "https://www.youtube.com/watch?v=k7ZdViX3lt0"
-      },
       {
         "channel": "Money Minute Daily",
         "id": "iXjXizUj5QI",
@@ -404,20 +340,10 @@ export default {
       {
         "channel": "USTV 非凡電視",
         "id": "RLsUYS1fhfw",
-        "keep": true,
         "publishedAt": "2026-12-16T11:20:08Z",
         "publishedDate": "2026/12/16",
         "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
         "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw"
-      },
-      {
-        "channel": "錬金研究室",
-        "id": "8AGZMOyQXOo",
-        "keep": true,
-        "publishedAt": "2026-12-02T10:15:11Z",
-        "publishedDate": "2026/12/02",
-        "title": "告別96歲巴菲特：他一生證明不需黃金，可為何金價暴跌36%，各國央行卻逆勢狂買？",
-        "url": "https://www.youtube.com/watch?v=8AGZMOyQXOo"
       },
       {
         "channel": "時光跳蚤",
@@ -433,20 +359,10 @@ export default {
       {
         "channel": "USTV 非凡電視",
         "id": "RLsUYS1fhfw",
-        "keep": true,
         "publishedAt": "2026-12-16T11:20:08Z",
         "publishedDate": "2026/12/16",
         "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
         "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw"
-      },
-      {
-        "channel": "錬金研究室",
-        "id": "8AGZMOyQXOo",
-        "keep": true,
-        "publishedAt": "2026-12-02T10:15:11Z",
-        "publishedDate": "2026/12/02",
-        "title": "告別96歲巴菲特：他一生證明不需黃金，可為何金價暴跌36%，各國央行卻逆勢狂買？",
-        "url": "https://www.youtube.com/watch?v=8AGZMOyQXOo"
       },
       {
         "channel": "時光跳蚤",
@@ -520,20 +436,10 @@ export default {
     {
       "channel": "USTV 非凡電視",
       "id": "RLsUYS1fhfw",
-      "keep": true,
       "publishedAt": "2026-12-16T11:20:08Z",
       "publishedDate": "2026/12/16",
       "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
       "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw"
-    },
-    {
-      "channel": "錬金研究室",
-      "id": "8AGZMOyQXOo",
-      "keep": true,
-      "publishedAt": "2026-12-02T10:15:11Z",
-      "publishedDate": "2026/12/02",
-      "title": "告別96歲巴菲特：他一生證明不需黃金，可為何金價暴跌36%，各國央行卻逆勢狂買？",
-      "url": "https://www.youtube.com/watch?v=8AGZMOyQXOo"
     },
     {
       "channel": "時光跳蚤",

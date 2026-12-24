@@ -38,7 +38,7 @@ const translations = {
     "unpin_video": "取消置頂",
     "updated_at": "更新",
     "valid_weight": "請輸入大於 0 的重量",
-    "video_disclaimer": "影片連到 YouTube，由各頻道負責，僅供資訊參考，非投資建議或推介",
+    "video_disclaimer": "所有影片僅供參考，不構成任何投資建議或推介，本網頁不保證影片內容正確。標示「本台出品」者為本公司自製頻道「環球黃金投資頻道」的內容；其餘為第三方 YouTube 創作者內容，不代表本網頁立場，亦非本網頁背書。YouTube 為 Google LLC 之商標。本網頁與 YouTube、Google 及第三方影片頻道無隸屬、贊助或背書關係。",
     "videos_title": "黃金影音",
     "weight_unit": "重量單位",
     "refreshing": "更新中…",
@@ -87,7 +87,7 @@ const translations = {
     "unpin_video": "取消置顶",
     "updated_at": "更新时间",
     "valid_weight": "请输入大于 0 的重量",
-    "video_disclaimer": "影片连到 YouTube，由各频道负责，仅供信息参考，非投资建议或推介。",
+    "video_disclaimer": "所有视频仅供参考，不构成任何投资建议或推介，本网页不保证视频内容正确。标示“本台出品”者为本公司自制频道“环球黄金投资频道”的内容；其余为第三方 YouTube 创作者内容，不代表本网页立场，亦非本网页背书。YouTube 为 Google LLC 之商标。本网页与 YouTube、Google 及第三方视频频道无隶属、赞助或背书关系。",
     "videos_title": "黄金影音",
     "weight_unit": "重量单位",
     "refreshing": "更新中…",
@@ -802,7 +802,7 @@ function renderVideos() {
   for (const video of ordered) {
     const card = $("video-template").content.cloneNode(true);
     card.querySelector("h3").textContent = video.title;
-    card.querySelector(".meta").textContent = video.channel + " · " + video.publishedDate;
+    card.querySelector(".meta").textContent = (video.origin === "hoda" ? "本台出品 · " : "") + video.channel + " · " + video.publishedDate;
     card.querySelector("a").href = video.url;
     const button = card.querySelector(".pin");
     const active = video.url === pinned;
