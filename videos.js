@@ -1,42 +1,29 @@
 export default {
-  "updatedAt": "2026-12-25T02:25:49Z",
-  "videos": [
-    {
-      "id": "RLsUYS1fhfw",
-      "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
-      "channel": "USTV 非凡電視",
-      "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw",
-      "publishedAt": "2026-12-16T11:20:08Z",
-      "publishedDate": "2026/12/16"
-    },
-    {
-      "id": "RZ0MuMOzyyc",
-      "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
-      "channel": "時光跳蚤",
-      "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
-      "publishedAt": "2026-11-25T11:28:48Z",
-      "publishedDate": "2026/11/25",
-      "keep": true
-    }
-  ],
   "byLocale": {
     "zh-TW": [
       {
-        "id": "RLsUYS1fhfw",
-        "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
-        "channel": "USTV 非凡電視",
-        "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw",
-        "publishedAt": "2026-12-16T11:20:08Z",
-        "publishedDate": "2026/12/16"
+        "id": "accnH_cIXGM",
+        "title": "10萬元黃金剩6.8萬，為什麼各國央行還一直買？",
+        "channel": "金錢背後",
+        "url": "https://www.youtube.com/watch?v=accnH_cIXGM",
+        "publishedAt": "2026-12-24T12:45:42Z",
+        "publishedDate": "2026/12/24"
       },
       {
-        "id": "RZ0MuMOzyyc",
-        "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
-        "channel": "時光跳蚤",
-        "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
-        "publishedAt": "2026-11-25T11:28:48Z",
-        "publishedDate": "2026/11/25",
-        "keep": true
+        "id": "COpCgNPqcDg",
+        "title": "黃金為什麼這麼值錢？一次搞懂黃金背後的經濟學",
+        "channel": "閒閒沒事幹",
+        "url": "https://www.youtube.com/watch?v=COpCgNPqcDg",
+        "publishedAt": "2026-12-23T15:18:57Z",
+        "publishedDate": "2026/12/23"
+      },
+      {
+        "id": "X0dhTi50rtY",
+        "title": "央行「羊年套幣」亮相! 每套2450元 限量7萬套｜TVBS新聞 @TVBSNEWS02",
+        "channel": "TVBS選新聞",
+        "url": "https://www.youtube.com/watch?v=X0dhTi50rtY",
+        "publishedAt": "2026-12-23T04:50:10Z",
+        "publishedDate": "2026/12/23"
       }
     ],
     "en": [
@@ -71,41 +58,32 @@ export default {
         "url": "https://www.youtube.com/watch?v=ctM8EfyocMg",
         "publishedAt": "2026-12-22T17:28:37Z",
         "publishedDate": "2026/12/23"
-      },
-      {
-        "id": "SiOQQ8ATsEc",
-        "title": "Why Central Banks Are Quietly Hoarding Gold Right Now",
-        "channel": "Mr Invests Guy",
-        "url": "https://www.youtube.com/watch?v=SiOQQ8ATsEc",
-        "publishedAt": "2026-12-22T12:30:16Z",
-        "publishedDate": "2026/12/22"
-      },
-      {
-        "id": "JqSxP6gbez8",
-        "title": "Why Countries Are Pulling Their Gold Out of the Federal Reserve",
-        "channel": "Geopolitics Rulebook",
-        "url": "https://www.youtube.com/watch?v=JqSxP6gbez8",
-        "publishedAt": "2026-12-21T22:18:19Z",
-        "publishedDate": "2026/12/22"
       }
     ],
     "zh-CN": [
       {
-        "id": "RLsUYS1fhfw",
-        "title": "全球央行囤金潮 澳央卻拋36噸套現72億澳幣  升息5次澳幣3個月仍貶10% 澳央變現要穩匯?｜非凡財經新聞｜20261216",
-        "channel": "USTV 非凡電視",
-        "url": "https://www.youtube.com/watch?v=RLsUYS1fhfw",
-        "publishedAt": "2026-12-16T11:20:08Z",
-        "publishedDate": "2026/12/16"
+        "id": "accnH_cIXGM",
+        "title": "10萬元黃金剩6.8萬，為什麼各國央行還一直買？",
+        "channel": "金錢背後",
+        "url": "https://www.youtube.com/watch?v=accnH_cIXGM",
+        "publishedAt": "2026-12-24T12:45:42Z",
+        "publishedDate": "2026/12/24"
       },
       {
-        "id": "RZ0MuMOzyyc",
-        "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
-        "channel": "時光跳蚤",
-        "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
-        "publishedAt": "2026-11-25T11:28:48Z",
-        "publishedDate": "2026/11/25",
-        "keep": true
+        "id": "COpCgNPqcDg",
+        "title": "黃金為什麼這麼值錢？一次搞懂黃金背後的經濟學",
+        "channel": "閒閒沒事幹",
+        "url": "https://www.youtube.com/watch?v=COpCgNPqcDg",
+        "publishedAt": "2026-12-23T15:18:57Z",
+        "publishedDate": "2026/12/23"
+      },
+      {
+        "id": "X0dhTi50rtY",
+        "title": "央行「羊年套幣」亮相! 每套2450元 限量7萬套｜TVBS新聞 @TVBSNEWS02",
+        "channel": "TVBS選新聞",
+        "url": "https://www.youtube.com/watch?v=X0dhTi50rtY",
+        "publishedAt": "2026-12-23T04:50:10Z",
+        "publishedDate": "2026/12/23"
       }
     ],
     "ja": [
@@ -140,22 +118,6 @@ export default {
         "url": "https://www.youtube.com/watch?v=ctM8EfyocMg",
         "publishedAt": "2026-12-22T17:28:37Z",
         "publishedDate": "2026/12/23"
-      },
-      {
-        "id": "SiOQQ8ATsEc",
-        "title": "Why Central Banks Are Quietly Hoarding Gold Right Now",
-        "channel": "Mr Invests Guy",
-        "url": "https://www.youtube.com/watch?v=SiOQQ8ATsEc",
-        "publishedAt": "2026-12-22T12:30:16Z",
-        "publishedDate": "2026/12/22"
-      },
-      {
-        "id": "JqSxP6gbez8",
-        "title": "Why Countries Are Pulling Their Gold Out of the Federal Reserve",
-        "channel": "Geopolitics Rulebook",
-        "url": "https://www.youtube.com/watch?v=JqSxP6gbez8",
-        "publishedAt": "2026-12-21T22:18:19Z",
-        "publishedDate": "2026/12/22"
       }
     ],
     "th": [
@@ -190,22 +152,6 @@ export default {
         "url": "https://www.youtube.com/watch?v=ctM8EfyocMg",
         "publishedAt": "2026-12-22T17:28:37Z",
         "publishedDate": "2026/12/23"
-      },
-      {
-        "id": "SiOQQ8ATsEc",
-        "title": "Why Central Banks Are Quietly Hoarding Gold Right Now",
-        "channel": "Mr Invests Guy",
-        "url": "https://www.youtube.com/watch?v=SiOQQ8ATsEc",
-        "publishedAt": "2026-12-22T12:30:16Z",
-        "publishedDate": "2026/12/22"
-      },
-      {
-        "id": "JqSxP6gbez8",
-        "title": "Why Countries Are Pulling Their Gold Out of the Federal Reserve",
-        "channel": "Geopolitics Rulebook",
-        "url": "https://www.youtube.com/watch?v=JqSxP6gbez8",
-        "publishedAt": "2026-12-21T22:18:19Z",
-        "publishedDate": "2026/12/22"
       }
     ],
     "ar": [
@@ -240,22 +186,6 @@ export default {
         "url": "https://www.youtube.com/watch?v=ctM8EfyocMg",
         "publishedAt": "2026-12-22T17:28:37Z",
         "publishedDate": "2026/12/23"
-      },
-      {
-        "id": "SiOQQ8ATsEc",
-        "title": "Why Central Banks Are Quietly Hoarding Gold Right Now",
-        "channel": "Mr Invests Guy",
-        "url": "https://www.youtube.com/watch?v=SiOQQ8ATsEc",
-        "publishedAt": "2026-12-22T12:30:16Z",
-        "publishedDate": "2026/12/22"
-      },
-      {
-        "id": "JqSxP6gbez8",
-        "title": "Why Countries Are Pulling Their Gold Out of the Federal Reserve",
-        "channel": "Geopolitics Rulebook",
-        "url": "https://www.youtube.com/watch?v=JqSxP6gbez8",
-        "publishedAt": "2026-12-21T22:18:19Z",
-        "publishedDate": "2026/12/22"
       }
     ],
     "hi": [
@@ -290,22 +220,6 @@ export default {
         "url": "https://www.youtube.com/watch?v=ctM8EfyocMg",
         "publishedAt": "2026-12-22T17:28:37Z",
         "publishedDate": "2026/12/23"
-      },
-      {
-        "id": "SiOQQ8ATsEc",
-        "title": "Why Central Banks Are Quietly Hoarding Gold Right Now",
-        "channel": "Mr Invests Guy",
-        "url": "https://www.youtube.com/watch?v=SiOQQ8ATsEc",
-        "publishedAt": "2026-12-22T12:30:16Z",
-        "publishedDate": "2026/12/22"
-      },
-      {
-        "id": "JqSxP6gbez8",
-        "title": "Why Countries Are Pulling Their Gold Out of the Federal Reserve",
-        "channel": "Geopolitics Rulebook",
-        "url": "https://www.youtube.com/watch?v=JqSxP6gbez8",
-        "publishedAt": "2026-12-21T22:18:19Z",
-        "publishedDate": "2026/12/22"
       }
     ],
     "id": [
@@ -340,22 +254,6 @@ export default {
         "url": "https://www.youtube.com/watch?v=ctM8EfyocMg",
         "publishedAt": "2026-12-22T17:28:37Z",
         "publishedDate": "2026/12/23"
-      },
-      {
-        "id": "SiOQQ8ATsEc",
-        "title": "Why Central Banks Are Quietly Hoarding Gold Right Now",
-        "channel": "Mr Invests Guy",
-        "url": "https://www.youtube.com/watch?v=SiOQQ8ATsEc",
-        "publishedAt": "2026-12-22T12:30:16Z",
-        "publishedDate": "2026/12/22"
-      },
-      {
-        "id": "JqSxP6gbez8",
-        "title": "Why Countries Are Pulling Their Gold Out of the Federal Reserve",
-        "channel": "Geopolitics Rulebook",
-        "url": "https://www.youtube.com/watch?v=JqSxP6gbez8",
-        "publishedAt": "2026-12-21T22:18:19Z",
-        "publishedDate": "2026/12/22"
       }
     ],
     "tr": [
@@ -390,22 +288,6 @@ export default {
         "url": "https://www.youtube.com/watch?v=ctM8EfyocMg",
         "publishedAt": "2026-12-22T17:28:37Z",
         "publishedDate": "2026/12/23"
-      },
-      {
-        "id": "SiOQQ8ATsEc",
-        "title": "Why Central Banks Are Quietly Hoarding Gold Right Now",
-        "channel": "Mr Invests Guy",
-        "url": "https://www.youtube.com/watch?v=SiOQQ8ATsEc",
-        "publishedAt": "2026-12-22T12:30:16Z",
-        "publishedDate": "2026/12/22"
-      },
-      {
-        "id": "JqSxP6gbez8",
-        "title": "Why Countries Are Pulling Their Gold Out of the Federal Reserve",
-        "channel": "Geopolitics Rulebook",
-        "url": "https://www.youtube.com/watch?v=JqSxP6gbez8",
-        "publishedAt": "2026-12-21T22:18:19Z",
-        "publishedDate": "2026/12/22"
       }
     ],
     "vi": [
@@ -440,42 +322,26 @@ export default {
         "url": "https://www.youtube.com/watch?v=ctM8EfyocMg",
         "publishedAt": "2026-12-22T17:28:37Z",
         "publishedDate": "2026/12/23"
-      },
-      {
-        "id": "SiOQQ8ATsEc",
-        "title": "Why Central Banks Are Quietly Hoarding Gold Right Now",
-        "channel": "Mr Invests Guy",
-        "url": "https://www.youtube.com/watch?v=SiOQQ8ATsEc",
-        "publishedAt": "2026-12-22T12:30:16Z",
-        "publishedDate": "2026/12/22"
-      },
-      {
-        "id": "JqSxP6gbez8",
-        "title": "Why Countries Are Pulling Their Gold Out of the Federal Reserve",
-        "channel": "Geopolitics Rulebook",
-        "url": "https://www.youtube.com/watch?v=JqSxP6gbez8",
-        "publishedAt": "2026-12-21T22:18:19Z",
-        "publishedDate": "2026/12/22"
       }
     ]
   },
   "hodaOriginals": [
     {
-      "id": "bMcxtA8crxo",
-      "title": "通膨飆高，黃金為何反而跌？實質利率一次講懂｜金價速覽 EP01",
+      "id": "iZt_JqF6OoQ",
+      "title": "離婚、喪子、基金腰斬，查理・蒙格怎麼站起來？｜蒙格上集：人生與逆境（投資大師精選）",
       "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=bMcxtA8crxo",
-      "publishedAt": "2026-12-16T16:15:52Z",
-      "publishedDate": "2026/12/17",
+      "url": "https://www.youtube.com/watch?v=iZt_JqF6OoQ",
+      "publishedAt": "2026-12-25T10:00:07Z",
+      "publishedDate": "2026/12/25",
       "locale": "zh-TW"
     },
     {
-      "id": "V0wR7VxVPUw",
-      "title": "少犯大錯，就贏九成的人｜霍華・馬克斯 56 年投資心法",
+      "id": "d4w8-EGZHHs",
+      "title": "美債利率又破5%，黃金為什麼比一年前跌了快兩成？（12/24） #黃金 #Shorts",
       "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=V0wR7VxVPUw",
-      "publishedAt": "2026-12-18T17:15:20Z",
-      "publishedDate": "2026/12/19",
+      "url": "https://www.youtube.com/watch?v=d4w8-EGZHHs",
+      "publishedAt": "2026-12-24T00:48:24Z",
+      "publishedDate": "2026/12/24",
       "locale": "zh-TW"
     },
     {
@@ -488,21 +354,21 @@ export default {
       "locale": "zh-TW"
     },
     {
-      "id": "bMcxtA8crxo",
-      "title": "通膨飆高，黃金為何反而跌？實質利率一次講懂｜金價速覽 EP01",
+      "id": "iZt_JqF6OoQ",
+      "title": "離婚、喪子、基金腰斬，查理・蒙格怎麼站起來？｜蒙格上集：人生與逆境（投資大師精選）",
       "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=bMcxtA8crxo",
-      "publishedAt": "2026-12-16T16:15:52Z",
-      "publishedDate": "2026/12/17",
+      "url": "https://www.youtube.com/watch?v=iZt_JqF6OoQ",
+      "publishedAt": "2026-12-25T10:00:07Z",
+      "publishedDate": "2026/12/25",
       "locale": "zh-CN"
     },
     {
-      "id": "V0wR7VxVPUw",
-      "title": "少犯大錯，就贏九成的人｜霍華・馬克斯 56 年投資心法",
+      "id": "d4w8-EGZHHs",
+      "title": "美債利率又破5%，黃金為什麼比一年前跌了快兩成？（12/24） #黃金 #Shorts",
       "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=V0wR7VxVPUw",
-      "publishedAt": "2026-12-18T17:15:20Z",
-      "publishedDate": "2026/12/19",
+      "url": "https://www.youtube.com/watch?v=d4w8-EGZHHs",
+      "publishedAt": "2026-12-24T00:48:24Z",
+      "publishedDate": "2026/12/24",
       "locale": "zh-CN"
     },
     {
