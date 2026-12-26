@@ -2,38 +2,38 @@ export default {
   "byLocale": {
     "zh-TW": [
       {
-        "id": "accnH_cIXGM",
-        "title": "10萬元黃金剩6.8萬，為什麼各國央行還一直買？",
-        "channel": "金錢背後",
-        "url": "https://www.youtube.com/watch?v=accnH_cIXGM",
-        "publishedAt": "2026-12-24T12:45:42Z",
-        "publishedDate": "2026/12/24"
+        "id": "mskawx5du3I",
+        "title": "風雲國際｜【一張紙憑甚麼統治世界？】1971年美元甩掉黃金 為何至今仍不倒？ 歐元 人民幣 金磚 黃金 穩定幣 誰能取代它？｜陶傑 鮑偉聰 風雲谷",
+        "channel": "風雲谷 Whirling Clouds Valley",
+        "url": "https://www.youtube.com/watch?v=mskawx5du3I",
+        "publishedAt": "2026-12-26T00:00:00Z",
+        "publishedDate": "2026/12/26"
       },
       {
-        "id": "COpCgNPqcDg",
-        "title": "黃金為什麼這麼值錢？一次搞懂黃金背後的經濟學",
-        "channel": "閒閒沒事幹",
-        "url": "https://www.youtube.com/watch?v=COpCgNPqcDg",
-        "publishedAt": "2026-12-23T15:18:57Z",
-        "publishedDate": "2026/12/23"
+        "id": "QG9mESUNKKk",
+        "title": "蔣介石運到台灣的黃金，光給新台幣打底就留了80萬兩，剩下的呢？才一年，竟只夠再撐三個月！【大國拆局EP57】",
+        "channel": "焦點深鏡",
+        "url": "https://www.youtube.com/watch?v=QG9mESUNKKk",
+        "publishedAt": "2026-12-25T00:00:00Z",
+        "publishedDate": "2026/12/25"
       },
       {
-        "id": "X0dhTi50rtY",
-        "title": "央行「羊年套幣」亮相! 每套2450元 限量7萬套｜TVBS新聞 @TVBSNEWS02",
-        "channel": "TVBS選新聞",
-        "url": "https://www.youtube.com/watch?v=X0dhTi50rtY",
-        "publishedAt": "2026-12-23T04:50:10Z",
-        "publishedDate": "2026/12/23"
+        "id": "FdYCGRdWIiA",
+        "title": "網購只排第5！台灣被騙走最多錢的 10 種詐騙，前幾名都在「放長線」，一開始都不急著跟你要錢",
+        "channel": "人生這一題",
+        "url": "https://www.youtube.com/watch?v=FdYCGRdWIiA",
+        "publishedAt": "2026-12-25T00:00:00Z",
+        "publishedDate": "2026/12/25"
       }
     ],
     "en": [
       {
-        "id": "Woukk_BQbHA",
-        "title": "Australia Sold Its Gold at the Bottom, TWICE | Mike Maloney",
-        "channel": "Mike Maloney & Freedom Farms",
-        "url": "https://www.youtube.com/watch?v=Woukk_BQbHA",
-        "publishedAt": "2026-12-24T10:08:14Z",
-        "publishedDate": "2026/12/24"
+        "id": "Vk9Vkk4AK7Y",
+        "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
+        "channel": "Geogram",
+        "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
+        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedDate": "2026/12/21"
       },
       {
         "id": "ZsQCv8n3bW4",
@@ -62,38 +62,38 @@ export default {
     ],
     "zh-CN": [
       {
-        "id": "accnH_cIXGM",
-        "title": "10萬元黃金剩6.8萬，為什麼各國央行還一直買？",
-        "channel": "金錢背後",
-        "url": "https://www.youtube.com/watch?v=accnH_cIXGM",
-        "publishedAt": "2026-12-24T12:45:42Z",
-        "publishedDate": "2026/12/24"
+        "id": "mskawx5du3I",
+        "title": "風雲國際｜【一張紙憑甚麼統治世界？】1971年美元甩掉黃金 為何至今仍不倒？ 歐元 人民幣 金磚 黃金 穩定幣 誰能取代它？｜陶傑 鮑偉聰 風雲谷",
+        "channel": "風雲谷 Whirling Clouds Valley",
+        "url": "https://www.youtube.com/watch?v=mskawx5du3I",
+        "publishedAt": "2026-12-26T00:00:00Z",
+        "publishedDate": "2026/12/26"
       },
       {
-        "id": "COpCgNPqcDg",
-        "title": "黃金為什麼這麼值錢？一次搞懂黃金背後的經濟學",
-        "channel": "閒閒沒事幹",
-        "url": "https://www.youtube.com/watch?v=COpCgNPqcDg",
-        "publishedAt": "2026-12-23T15:18:57Z",
-        "publishedDate": "2026/12/23"
+        "id": "QG9mESUNKKk",
+        "title": "蔣介石運到台灣的黃金，光給新台幣打底就留了80萬兩，剩下的呢？才一年，竟只夠再撐三個月！【大國拆局EP57】",
+        "channel": "焦點深鏡",
+        "url": "https://www.youtube.com/watch?v=QG9mESUNKKk",
+        "publishedAt": "2026-12-25T00:00:00Z",
+        "publishedDate": "2026/12/25"
       },
       {
-        "id": "X0dhTi50rtY",
-        "title": "央行「羊年套幣」亮相! 每套2450元 限量7萬套｜TVBS新聞 @TVBSNEWS02",
-        "channel": "TVBS選新聞",
-        "url": "https://www.youtube.com/watch?v=X0dhTi50rtY",
-        "publishedAt": "2026-12-23T04:50:10Z",
-        "publishedDate": "2026/12/23"
+        "id": "FdYCGRdWIiA",
+        "title": "網購只排第5！台灣被騙走最多錢的 10 種詐騙，前幾名都在「放長線」，一開始都不急著跟你要錢",
+        "channel": "人生這一題",
+        "url": "https://www.youtube.com/watch?v=FdYCGRdWIiA",
+        "publishedAt": "2026-12-25T00:00:00Z",
+        "publishedDate": "2026/12/25"
       }
     ],
     "ja": [
       {
-        "id": "Woukk_BQbHA",
-        "title": "Australia Sold Its Gold at the Bottom, TWICE | Mike Maloney",
-        "channel": "Mike Maloney & Freedom Farms",
-        "url": "https://www.youtube.com/watch?v=Woukk_BQbHA",
-        "publishedAt": "2026-12-24T10:08:14Z",
-        "publishedDate": "2026/12/24"
+        "id": "Vk9Vkk4AK7Y",
+        "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
+        "channel": "Geogram",
+        "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
+        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedDate": "2026/12/21"
       },
       {
         "id": "ZsQCv8n3bW4",
@@ -122,12 +122,12 @@ export default {
     ],
     "th": [
       {
-        "id": "Woukk_BQbHA",
-        "title": "Australia Sold Its Gold at the Bottom, TWICE | Mike Maloney",
-        "channel": "Mike Maloney & Freedom Farms",
-        "url": "https://www.youtube.com/watch?v=Woukk_BQbHA",
-        "publishedAt": "2026-12-24T10:08:14Z",
-        "publishedDate": "2026/12/24"
+        "id": "Vk9Vkk4AK7Y",
+        "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
+        "channel": "Geogram",
+        "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
+        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedDate": "2026/12/21"
       },
       {
         "id": "ZsQCv8n3bW4",
@@ -156,12 +156,12 @@ export default {
     ],
     "ar": [
       {
-        "id": "Woukk_BQbHA",
-        "title": "Australia Sold Its Gold at the Bottom, TWICE | Mike Maloney",
-        "channel": "Mike Maloney & Freedom Farms",
-        "url": "https://www.youtube.com/watch?v=Woukk_BQbHA",
-        "publishedAt": "2026-12-24T10:08:14Z",
-        "publishedDate": "2026/12/24"
+        "id": "Vk9Vkk4AK7Y",
+        "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
+        "channel": "Geogram",
+        "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
+        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedDate": "2026/12/21"
       },
       {
         "id": "ZsQCv8n3bW4",
@@ -190,12 +190,12 @@ export default {
     ],
     "hi": [
       {
-        "id": "Woukk_BQbHA",
-        "title": "Australia Sold Its Gold at the Bottom, TWICE | Mike Maloney",
-        "channel": "Mike Maloney & Freedom Farms",
-        "url": "https://www.youtube.com/watch?v=Woukk_BQbHA",
-        "publishedAt": "2026-12-24T10:08:14Z",
-        "publishedDate": "2026/12/24"
+        "id": "Vk9Vkk4AK7Y",
+        "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
+        "channel": "Geogram",
+        "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
+        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedDate": "2026/12/21"
       },
       {
         "id": "ZsQCv8n3bW4",
@@ -224,12 +224,12 @@ export default {
     ],
     "id": [
       {
-        "id": "Woukk_BQbHA",
-        "title": "Australia Sold Its Gold at the Bottom, TWICE | Mike Maloney",
-        "channel": "Mike Maloney & Freedom Farms",
-        "url": "https://www.youtube.com/watch?v=Woukk_BQbHA",
-        "publishedAt": "2026-12-24T10:08:14Z",
-        "publishedDate": "2026/12/24"
+        "id": "Vk9Vkk4AK7Y",
+        "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
+        "channel": "Geogram",
+        "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
+        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedDate": "2026/12/21"
       },
       {
         "id": "ZsQCv8n3bW4",
@@ -258,12 +258,12 @@ export default {
     ],
     "tr": [
       {
-        "id": "Woukk_BQbHA",
-        "title": "Australia Sold Its Gold at the Bottom, TWICE | Mike Maloney",
-        "channel": "Mike Maloney & Freedom Farms",
-        "url": "https://www.youtube.com/watch?v=Woukk_BQbHA",
-        "publishedAt": "2026-12-24T10:08:14Z",
-        "publishedDate": "2026/12/24"
+        "id": "Vk9Vkk4AK7Y",
+        "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
+        "channel": "Geogram",
+        "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
+        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedDate": "2026/12/21"
       },
       {
         "id": "ZsQCv8n3bW4",
@@ -292,12 +292,12 @@ export default {
     ],
     "vi": [
       {
-        "id": "Woukk_BQbHA",
-        "title": "Australia Sold Its Gold at the Bottom, TWICE | Mike Maloney",
-        "channel": "Mike Maloney & Freedom Farms",
-        "url": "https://www.youtube.com/watch?v=Woukk_BQbHA",
-        "publishedAt": "2026-12-24T10:08:14Z",
-        "publishedDate": "2026/12/24"
+        "id": "Vk9Vkk4AK7Y",
+        "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
+        "channel": "Geogram",
+        "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
+        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedDate": "2026/12/21"
       },
       {
         "id": "ZsQCv8n3bW4",
@@ -327,6 +327,15 @@ export default {
   },
   "hodaOriginals": [
     {
+      "id": "zR4-_8XKvYA",
+      "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=zR4-_8XKvYA",
+      "publishedAt": "2026-12-26T00:00:00Z",
+      "publishedDate": "2026/12/26",
+      "locale": "zh-TW"
+    },
+    {
       "id": "iZt_JqF6OoQ",
       "title": "離婚、喪子、基金腰斬，查理・蒙格怎麼站起來？｜蒙格上集：人生與逆境（投資大師精選）",
       "channel": "環球黃金投資頻道",
@@ -345,13 +354,13 @@ export default {
       "locale": "zh-TW"
     },
     {
-      "id": "-GR07fAYu5o",
-      "title": "「大賣空」貝瑞說 AI 泡沫已破：他對過什麼、錯過什麼？",
+      "id": "zR4-_8XKvYA",
+      "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
       "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=-GR07fAYu5o",
-      "publishedAt": "2026-12-22T05:05:49Z",
-      "publishedDate": "2026/12/22",
-      "locale": "zh-TW"
+      "url": "https://www.youtube.com/watch?v=zR4-_8XKvYA",
+      "publishedAt": "2026-12-26T00:00:00Z",
+      "publishedDate": "2026/12/26",
+      "locale": "zh-CN"
     },
     {
       "id": "iZt_JqF6OoQ",
@@ -369,15 +378,6 @@ export default {
       "url": "https://www.youtube.com/watch?v=d4w8-EGZHHs",
       "publishedAt": "2026-12-24T00:48:24Z",
       "publishedDate": "2026/12/24",
-      "locale": "zh-CN"
-    },
-    {
-      "id": "-GR07fAYu5o",
-      "title": "「大賣空」貝瑞說 AI 泡沫已破：他對過什麼、錯過什麼？",
-      "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=-GR07fAYu5o",
-      "publishedAt": "2026-12-22T05:05:49Z",
-      "publishedDate": "2026/12/22",
       "locale": "zh-CN"
     }
   ]
