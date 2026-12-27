@@ -2,29 +2,28 @@ export default {
   "byLocale": {
     "zh-TW": [
       {
+        "id": "7NUaa7w8C8g",
+        "title": "央行買675噸，黃金今年卻跌16%？",
+        "channel": "鈞淵的加密筆記",
+        "url": "https://www.youtube.com/watch?v=7NUaa7w8C8g",
+        "publishedAt": "2026-12-26T00:00:00Z",
+        "publishedDate": "2026/12/26"
+      },
+      {
+        "id": "ZT7HL71eBOE",
+        "title": "央行狂買黃金，金價點解仲跌三成五？金礦股、實質利率一次過講清楚｜經濟點郁美股 EP14",
+        "channel": "Kingacademic 王者教室",
+        "url": "https://www.youtube.com/watch?v=ZT7HL71eBOE",
+        "publishedAt": "2026-12-26T00:00:00Z",
+        "publishedDate": "2026/12/26"
+      },
+      {
         "id": "mskawx5du3I",
         "title": "風雲國際｜【一張紙憑甚麼統治世界？】1971年美元甩掉黃金 為何至今仍不倒？ 歐元 人民幣 金磚 黃金 穩定幣 誰能取代它？｜陶傑 鮑偉聰 風雲谷",
         "channel": "風雲谷 Whirling Clouds Valley",
         "url": "https://www.youtube.com/watch?v=mskawx5du3I",
         "publishedAt": "2026-12-26T00:00:00Z",
         "publishedDate": "2026/12/26"
-      },
-      {
-        "id": "QG9mESUNKKk",
-        "title": "蔣介石運到台灣的黃金，光給新台幣打底就留了80萬兩，剩下的呢？才一年，竟只夠再撐三個月！【大國拆局EP57】",
-        "channel": "焦點深鏡",
-        "url": "https://www.youtube.com/watch?v=QG9mESUNKKk",
-        "publishedAt": "2026-12-25T00:00:00Z",
-        "publishedDate": "2026/12/25"
-      },
-      {
-        "id": "RZ0MuMOzyyc",
-        "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
-        "channel": "時光跳蚤",
-        "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
-        "publishedAt": "2026-11-25T11:28:48Z",
-        "publishedDate": "2026/11/25",
-        "keep": true
       }
     ],
     "en": [
@@ -63,29 +62,28 @@ export default {
     ],
     "zh-CN": [
       {
+        "id": "7NUaa7w8C8g",
+        "title": "央行買675噸，黃金今年卻跌16%？",
+        "channel": "鈞淵的加密筆記",
+        "url": "https://www.youtube.com/watch?v=7NUaa7w8C8g",
+        "publishedAt": "2026-12-26T00:00:00Z",
+        "publishedDate": "2026/12/26"
+      },
+      {
+        "id": "ZT7HL71eBOE",
+        "title": "央行狂買黃金，金價點解仲跌三成五？金礦股、實質利率一次過講清楚｜經濟點郁美股 EP14",
+        "channel": "Kingacademic 王者教室",
+        "url": "https://www.youtube.com/watch?v=ZT7HL71eBOE",
+        "publishedAt": "2026-12-26T00:00:00Z",
+        "publishedDate": "2026/12/26"
+      },
+      {
         "id": "mskawx5du3I",
         "title": "風雲國際｜【一張紙憑甚麼統治世界？】1971年美元甩掉黃金 為何至今仍不倒？ 歐元 人民幣 金磚 黃金 穩定幣 誰能取代它？｜陶傑 鮑偉聰 風雲谷",
         "channel": "風雲谷 Whirling Clouds Valley",
         "url": "https://www.youtube.com/watch?v=mskawx5du3I",
         "publishedAt": "2026-12-26T00:00:00Z",
         "publishedDate": "2026/12/26"
-      },
-      {
-        "id": "QG9mESUNKKk",
-        "title": "蔣介石運到台灣的黃金，光給新台幣打底就留了80萬兩，剩下的呢？才一年，竟只夠再撐三個月！【大國拆局EP57】",
-        "channel": "焦點深鏡",
-        "url": "https://www.youtube.com/watch?v=QG9mESUNKKk",
-        "publishedAt": "2026-12-25T00:00:00Z",
-        "publishedDate": "2026/12/25"
-      },
-      {
-        "id": "RZ0MuMOzyyc",
-        "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
-        "channel": "時光跳蚤",
-        "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
-        "publishedAt": "2026-11-25T11:28:48Z",
-        "publishedDate": "2026/11/25",
-        "keep": true
       }
     ],
     "ja": [
@@ -329,6 +327,15 @@ export default {
   },
   "hodaOriginals": [
     {
+      "id": "a-8h8pQGwm4",
+      "title": "黃金跌了一成六，達利歐還是說放 10～15%？#Shorts",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=a-8h8pQGwm4",
+      "publishedAt": "2026-12-27T00:17:47Z",
+      "publishedDate": "2026/12/27",
+      "locale": "zh-TW"
+    },
+    {
       "id": "zR4-_8XKvYA",
       "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
       "channel": "環球黃金投資頻道",
@@ -347,13 +354,13 @@ export default {
       "locale": "zh-TW"
     },
     {
-      "id": "d4w8-EGZHHs",
-      "title": "美債利率又破5%，黃金為什麼比一年前跌了快兩成？（12/24） #黃金 #Shorts",
+      "id": "a-8h8pQGwm4",
+      "title": "黃金跌了一成六，達利歐還是說放 10～15%？#Shorts",
       "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=d4w8-EGZHHs",
-      "publishedAt": "2026-12-24T00:48:24Z",
-      "publishedDate": "2026/12/24",
-      "locale": "zh-TW"
+      "url": "https://www.youtube.com/watch?v=a-8h8pQGwm4",
+      "publishedAt": "2026-12-27T00:17:47Z",
+      "publishedDate": "2026/12/27",
+      "locale": "zh-CN"
     },
     {
       "id": "zR4-_8XKvYA",
@@ -371,15 +378,6 @@ export default {
       "url": "https://www.youtube.com/watch?v=iZt_JqF6OoQ",
       "publishedAt": "2026-12-25T10:00:07Z",
       "publishedDate": "2026/12/25",
-      "locale": "zh-CN"
-    },
-    {
-      "id": "d4w8-EGZHHs",
-      "title": "美債利率又破5%，黃金為什麼比一年前跌了快兩成？（12/24） #黃金 #Shorts",
-      "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=d4w8-EGZHHs",
-      "publishedAt": "2026-12-24T00:48:24Z",
-      "publishedDate": "2026/12/24",
       "locale": "zh-CN"
     }
   ]
