@@ -2,12 +2,13 @@ export default {
   "byLocale": {
     "zh-TW": [
       {
-        "id": "7NUaa7w8C8g",
-        "title": "央行買675噸，黃金今年卻跌16%？",
-        "channel": "鈞淵的加密筆記",
-        "url": "https://www.youtube.com/watch?v=7NUaa7w8C8g",
-        "publishedAt": "2026-12-26T00:00:00Z",
-        "publishedDate": "2026/12/26"
+        "id": "RZ0MuMOzyyc",
+        "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
+        "channel": "時光跳蚤",
+        "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
+        "publishedAt": "2026-11-25T11:28:48Z",
+        "publishedDate": "2026/11/25",
+        "keep": true
       },
       {
         "id": "ZT7HL71eBOE",
@@ -62,12 +63,13 @@ export default {
     ],
     "zh-CN": [
       {
-        "id": "7NUaa7w8C8g",
-        "title": "央行買675噸，黃金今年卻跌16%？",
-        "channel": "鈞淵的加密筆記",
-        "url": "https://www.youtube.com/watch?v=7NUaa7w8C8g",
-        "publishedAt": "2026-12-26T00:00:00Z",
-        "publishedDate": "2026/12/26"
+        "id": "RZ0MuMOzyyc",
+        "title": "金瓜石地下還有 200 多噸黃金，為什麼不挖？從飯碗洗出砂金到台糖接手，手握著金山 30 多年【淘金熱】",
+        "channel": "時光跳蚤",
+        "url": "https://www.youtube.com/watch?v=RZ0MuMOzyyc",
+        "publishedAt": "2026-11-25T11:28:48Z",
+        "publishedDate": "2026/11/25",
+        "keep": true
       },
       {
         "id": "ZT7HL71eBOE",
