@@ -22,8 +22,8 @@ export default {
         "title": "央行狂買黃金，金價點解仲跌三成五？金礦股、實質利率一次過講清楚｜經濟點郁美股 EP14",
         "channel": "Kingacademic 王者教室",
         "url": "https://www.youtube.com/watch?v=ZT7HL71eBOE",
-        "publishedAt": "2026-12-26T00:00:00Z",
-        "publishedDate": "2026/12/26"
+        "publishedAt": "2026-12-26T17:44:30Z",
+        "publishedDate": "2026/12/27"
       }
     ],
     "en": [
@@ -32,7 +32,7 @@ export default {
         "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
         "channel": "Geogram",
         "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
-        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedAt": "2026-12-21T07:15:05Z",
         "publishedDate": "2026/12/21"
       },
       {
@@ -82,8 +82,8 @@ export default {
         "title": "央行狂買黃金，金價點解仲跌三成五？金礦股、實質利率一次過講清楚｜經濟點郁美股 EP14",
         "channel": "Kingacademic 王者教室",
         "url": "https://www.youtube.com/watch?v=ZT7HL71eBOE",
-        "publishedAt": "2026-12-26T00:00:00Z",
-        "publishedDate": "2026/12/26"
+        "publishedAt": "2026-12-26T17:44:30Z",
+        "publishedDate": "2026/12/27"
       }
     ],
     "ja": [
@@ -92,7 +92,7 @@ export default {
         "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
         "channel": "Geogram",
         "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
-        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedAt": "2026-12-21T07:15:05Z",
         "publishedDate": "2026/12/21"
       },
       {
@@ -126,7 +126,7 @@ export default {
         "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
         "channel": "Geogram",
         "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
-        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedAt": "2026-12-21T07:15:05Z",
         "publishedDate": "2026/12/21"
       },
       {
@@ -160,7 +160,7 @@ export default {
         "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
         "channel": "Geogram",
         "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
-        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedAt": "2026-12-21T07:15:05Z",
         "publishedDate": "2026/12/21"
       },
       {
@@ -194,7 +194,7 @@ export default {
         "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
         "channel": "Geogram",
         "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
-        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedAt": "2026-12-21T07:15:05Z",
         "publishedDate": "2026/12/21"
       },
       {
@@ -228,7 +228,7 @@ export default {
         "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
         "channel": "Geogram",
         "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
-        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedAt": "2026-12-21T07:15:05Z",
         "publishedDate": "2026/12/21"
       },
       {
@@ -262,7 +262,7 @@ export default {
         "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
         "channel": "Geogram",
         "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
-        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedAt": "2026-12-21T07:15:05Z",
         "publishedDate": "2026/12/21"
       },
       {
@@ -296,7 +296,7 @@ export default {
         "title": "Why Are Central Banks Stockpiling Gold? The Global Power Shift Explained.",
         "channel": "Geogram",
         "url": "https://www.youtube.com/watch?v=Vk9Vkk4AK7Y",
-        "publishedAt": "2026-12-21T00:00:00Z",
+        "publishedAt": "2026-12-21T07:15:05Z",
         "publishedDate": "2026/12/21"
       },
       {
