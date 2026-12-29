@@ -2,27 +2,19 @@ export default {
   "byLocale": {
     "zh-TW": [
       {
+        "id": "j3r1duE1HbU",
+        "title": "金價下跌投資騙局多 台中7旬夫婦險遭詐120萬｜20261228 公視午間新聞",
+        "channel": "公視新聞網",
+        "url": "https://www.youtube.com/watch?v=j3r1duE1HbU",
+        "publishedAt": "2026-12-28T07:53:59Z",
+        "publishedDate": "2026/12/28"
+      },
+      {
         "id": "0lKSDnfudqU",
         "title": "路邊銀樓從來沒看到客人，為什麼不會倒？金價今年跌了快三成，它還越開越多！",
         "channel": "這門生意",
         "url": "https://www.youtube.com/watch?v=0lKSDnfudqU",
         "publishedAt": "2026-12-27T11:00:03Z",
-        "publishedDate": "2026/12/27"
-      },
-      {
-        "id": "f0y6Gwsj4G0",
-        "title": "黃金跌了33%！避險資產也會跌三成？黃金、名錶、房子誰才真保值",
-        "channel": "Q小姐說MISS'Q Talk",
-        "url": "https://www.youtube.com/watch?v=f0y6Gwsj4G0",
-        "publishedAt": "2026-12-27T12:00:30Z",
-        "publishedDate": "2026/12/27"
-      },
-      {
-        "id": "ZT7HL71eBOE",
-        "title": "央行狂買黃金，金價點解仲跌三成五？金礦股、實質利率一次過講清楚｜經濟點郁美股 EP14",
-        "channel": "Kingacademic 王者教室",
-        "url": "https://www.youtube.com/watch?v=ZT7HL71eBOE",
-        "publishedAt": "2026-12-26T17:44:30Z",
         "publishedDate": "2026/12/27"
       }
     ],
@@ -62,27 +54,19 @@ export default {
     ],
     "zh-CN": [
       {
+        "id": "j3r1duE1HbU",
+        "title": "金價下跌投資騙局多 台中7旬夫婦險遭詐120萬｜20261228 公視午間新聞",
+        "channel": "公視新聞網",
+        "url": "https://www.youtube.com/watch?v=j3r1duE1HbU",
+        "publishedAt": "2026-12-28T07:53:59Z",
+        "publishedDate": "2026/12/28"
+      },
+      {
         "id": "0lKSDnfudqU",
         "title": "路邊銀樓從來沒看到客人，為什麼不會倒？金價今年跌了快三成，它還越開越多！",
         "channel": "這門生意",
         "url": "https://www.youtube.com/watch?v=0lKSDnfudqU",
         "publishedAt": "2026-12-27T11:00:03Z",
-        "publishedDate": "2026/12/27"
-      },
-      {
-        "id": "f0y6Gwsj4G0",
-        "title": "黃金跌了33%！避險資產也會跌三成？黃金、名錶、房子誰才真保值",
-        "channel": "Q小姐說MISS'Q Talk",
-        "url": "https://www.youtube.com/watch?v=f0y6Gwsj4G0",
-        "publishedAt": "2026-12-27T12:00:30Z",
-        "publishedDate": "2026/12/27"
-      },
-      {
-        "id": "ZT7HL71eBOE",
-        "title": "央行狂買黃金，金價點解仲跌三成五？金礦股、實質利率一次過講清楚｜經濟點郁美股 EP14",
-        "channel": "Kingacademic 王者教室",
-        "url": "https://www.youtube.com/watch?v=ZT7HL71eBOE",
-        "publishedAt": "2026-12-26T17:44:30Z",
         "publishedDate": "2026/12/27"
       }
     ],
@@ -332,7 +316,7 @@ export default {
       "channel": "環球黃金投資頻道",
       "url": "https://www.youtube.com/watch?v=6cbpJJGoK8g",
       "publishedAt": "2026-12-27T23:51:43Z",
-      "publishedDate": "2026/12/27",
+      "publishedDate": "2026/12/28",
       "locale": "zh-TW"
     },
     {
@@ -349,8 +333,26 @@ export default {
       "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
       "channel": "環球黃金投資頻道",
       "url": "https://www.youtube.com/watch?v=zR4-_8XKvYA",
-      "publishedAt": "2026-12-26T00:00:00Z",
+      "publishedAt": "2026-12-26T00:35:44Z",
       "publishedDate": "2026/12/26",
+      "locale": "zh-TW"
+    },
+    {
+      "id": "irwR-2MF3mM",
+      "title": "29 歲離婚、31 歲喪子，查理・蒙格怎麼撐過來？ #Shorts",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=irwR-2MF3mM",
+      "publishedAt": "2026-12-25T12:00:07Z",
+      "publishedDate": "2026/12/25",
+      "locale": "zh-TW"
+    },
+    {
+      "id": "-GR07fAYu5o",
+      "title": "「大賣空」貝瑞說 AI 泡沫已破：他對過什麼、錯過什麼？黃金投資人該怎麼做",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=-GR07fAYu5o",
+      "publishedAt": "2026-12-22T05:05:49Z",
+      "publishedDate": "2026/12/22",
       "locale": "zh-TW"
     },
     {
@@ -359,7 +361,7 @@ export default {
       "channel": "環球黃金投資頻道",
       "url": "https://www.youtube.com/watch?v=6cbpJJGoK8g",
       "publishedAt": "2026-12-27T23:51:43Z",
-      "publishedDate": "2026/12/27",
+      "publishedDate": "2026/12/28",
       "locale": "zh-CN"
     },
     {
@@ -376,8 +378,26 @@ export default {
       "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
       "channel": "環球黃金投資頻道",
       "url": "https://www.youtube.com/watch?v=zR4-_8XKvYA",
-      "publishedAt": "2026-12-26T00:00:00Z",
+      "publishedAt": "2026-12-26T00:35:44Z",
       "publishedDate": "2026/12/26",
+      "locale": "zh-CN"
+    },
+    {
+      "id": "irwR-2MF3mM",
+      "title": "29 歲離婚、31 歲喪子，查理・蒙格怎麼撐過來？ #Shorts",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=irwR-2MF3mM",
+      "publishedAt": "2026-12-25T12:00:07Z",
+      "publishedDate": "2026/12/25",
+      "locale": "zh-CN"
+    },
+    {
+      "id": "-GR07fAYu5o",
+      "title": "「大賣空」貝瑞說 AI 泡沫已破：他對過什麼、錯過什麼？黃金投資人該怎麼做",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=-GR07fAYu5o",
+      "publishedAt": "2026-12-22T05:05:49Z",
+      "publishedDate": "2026/12/22",
       "locale": "zh-CN"
     }
   ]
