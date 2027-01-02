@@ -814,12 +814,14 @@ async function fetchVideos(signal) {
 function renderVideos() {
   const cached = dailyVideos(currentVideos);
   const videos = cached.length ? cached : dailyVideos(bundledVideos);
-  $("video-day").textContent = (locale.startsWith("zh") ? "今日片單 " : "") +
+  $("video-day").hidden = !videos.length;
+  $("video-day").textContent = ({ "zh-TW": "今日片單 ", "zh-CN": "今日片单 " }[locale] ?? "") +
     new Intl.DateTimeFormat(locale, { timeZone: "Asia/Taipei", dateStyle: "medium" }).format(new Date());
   $("video-empty").hidden = videos.length > 0;
   videoList.hidden = !videos.length;
-  const first = videos.find(video => video.url === pinned);
-  const ordered = first ? [first, ...videos.filter(video => video !== first)] : videos;
+  // A pinned video stays first even on days it is not part of the rotation.
+  const first = freshVideos(cached.length ? currentVideos : bundledVideos).find(video => video.url === pinned);
+  const ordered = first ? [first, ...videos.filter(video => video.id !== first.id)].slice(0, 6) : videos;
   const fragment = document.createDocumentFragment();
   for (const video of ordered) {
     const card = $("video-template").content.cloneNode(true);
