@@ -772,13 +772,32 @@ function usableVideos(source) {
   }).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
 
-// Hoda originals always lead; regular videos fill the remaining slots up to six.
+// Changes at midnight Taiwan time, so the list turns over daily without publishing anything.
+const videoDay = (now = Date.now()) => Math.floor((now + 8 * 3600 * 1000) / 86400000);
+const rotate = (list, day) => list.map((_, index) => list[(day + index) % list.length]);
+const newVideoAge = 3 * 24 * 60 * 60 * 1000;
+
+// The reviewed pool can hold more than six videos; each day shows a different selection.
+// Hoda originals lead (five when regular videos exist) and one under three days old stays first.
+function dailyVideos(source) {
+  const day = videoDay();
+  const pool = freshVideos(source);
+  const originals = pool.filter(video => video.origin === "hoda");
+  const regular = rotate(pool.filter(video => video.origin !== "hoda"), day);
+  const start = day + 4; // so the first rotated list (2027-01-02) differs from the one before it
+  const isNew = originals.length > 0 && Date.parse(originals[0].publishedAt) >= Date.now() - newVideoAge;
+  const ordered = isNew ? [originals[0], ...rotate(originals.slice(1), start)] : rotate(originals, start);
+  const own = ordered.slice(0, regular.length ? 5 : 6);
+  return [...own, ...regular].slice(0, 6);
+}
+
+// Every usable reviewed video, hoda originals first, newest first.
 function freshVideos(source) {
   if (!Array.isArray(source)) return [];
   const originals = usableVideos(source.filter(video => video?.origin === "hoda"));
   const ids = new Set(originals.map(video => video.id));
   const regular = usableVideos(source.filter(video => video?.origin !== "hoda")).filter(video => !ids.has(video.id));
-  return [...originals, ...regular].slice(0, 6);
+  return [...originals, ...regular];
 }
 
 async function fetchVideos(signal) {
@@ -788,12 +807,15 @@ async function fetchVideos(signal) {
   if (next.length) {
     currentVideos = next;
     save(videoCacheKey, next);
+    renderVideos(); // do not wait for slow quote sources
   }
 }
 
 function renderVideos() {
-  const cached = freshVideos(currentVideos);
-  const videos = cached.length ? cached : freshVideos(bundledVideos);
+  const cached = dailyVideos(currentVideos);
+  const videos = cached.length ? cached : dailyVideos(bundledVideos);
+  $("video-day").textContent = (locale.startsWith("zh") ? "今日片單 " : "") +
+    new Intl.DateTimeFormat(locale, { timeZone: "Asia/Taipei", dateStyle: "medium" }).format(new Date());
   $("video-empty").hidden = videos.length > 0;
   videoList.hidden = !videos.length;
   const first = videos.find(video => video.url === pinned);
@@ -832,6 +854,8 @@ window.addEventListener("online", refresh);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") refresh();
 });
+// iPhone can restore the page from memory without a visibility change.
+window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
 $("channels").hidden = !locale.startsWith("zh");
 if (locale === "zh-CN") {
   $("channels-title").textContent = "我们的频道";

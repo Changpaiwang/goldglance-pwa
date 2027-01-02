@@ -2,6 +2,22 @@ export default {
   "byLocale": {
     "zh-TW": [
       {
+        "id": "4Wy4cOwCZSo",
+        "title": "金價下跌，央行為何有人買有人賣？你的存款一分沒少，購買力卻正在縮水！#黃金 #金價 #央行 #通貨膨脹",
+        "channel": "世事有帳",
+        "url": "https://www.youtube.com/watch?v=4Wy4cOwCZSo",
+        "publishedAt": "2026-12-30T06:05:19Z",
+        "publishedDate": "2026/12/30"
+      },
+      {
+        "id": "DS7F4b8Dl0A",
+        "title": "九份地下還有黃金，地主為什麼想賣山？",
+        "channel": "時光跳蚤",
+        "url": "https://www.youtube.com/watch?v=DS7F4b8Dl0A",
+        "publishedAt": "2026-12-29T11:00:25Z",
+        "publishedDate": "2026/12/29"
+      },
+      {
         "id": "FaQb_j9mxhU",
         "title": "黃金一錢少了6530元！爸媽說「最保值」是真的嗎？｜舊帳新算 VOL.51",
         "channel": "舊帳新算",
@@ -10,12 +26,12 @@ export default {
         "publishedDate": "2026/12/29"
       },
       {
-        "id": "0lKSDnfudqU",
-        "title": "路邊銀樓從來沒看到客人，為什麼不會倒？金價今年跌了快三成，它還越開越多！",
-        "channel": "這門生意",
-        "url": "https://www.youtube.com/watch?v=0lKSDnfudqU",
-        "publishedAt": "2026-12-27T11:00:03Z",
-        "publishedDate": "2026/12/27"
+        "id": "aEMNAYwiInE",
+        "title": "各國央行買了321噸，也沒撐住金價",
+        "channel": "金錢的邏輯",
+        "url": "https://www.youtube.com/watch?v=aEMNAYwiInE",
+        "publishedAt": "2026-12-28T12:00:22Z",
+        "publishedDate": "2026/12/28"
       }
     ],
     "en": [
@@ -54,6 +70,22 @@ export default {
     ],
     "zh-CN": [
       {
+        "id": "4Wy4cOwCZSo",
+        "title": "金價下跌，央行為何有人買有人賣？你的存款一分沒少，購買力卻正在縮水！#黃金 #金價 #央行 #通貨膨脹",
+        "channel": "世事有帳",
+        "url": "https://www.youtube.com/watch?v=4Wy4cOwCZSo",
+        "publishedAt": "2026-12-30T06:05:19Z",
+        "publishedDate": "2026/12/30"
+      },
+      {
+        "id": "DS7F4b8Dl0A",
+        "title": "九份地下還有黃金，地主為什麼想賣山？",
+        "channel": "時光跳蚤",
+        "url": "https://www.youtube.com/watch?v=DS7F4b8Dl0A",
+        "publishedAt": "2026-12-29T11:00:25Z",
+        "publishedDate": "2026/12/29"
+      },
+      {
         "id": "FaQb_j9mxhU",
         "title": "黃金一錢少了6530元！爸媽說「最保值」是真的嗎？｜舊帳新算 VOL.51",
         "channel": "舊帳新算",
@@ -62,12 +94,12 @@ export default {
         "publishedDate": "2026/12/29"
       },
       {
-        "id": "0lKSDnfudqU",
-        "title": "路邊銀樓從來沒看到客人，為什麼不會倒？金價今年跌了快三成，它還越開越多！",
-        "channel": "這門生意",
-        "url": "https://www.youtube.com/watch?v=0lKSDnfudqU",
-        "publishedAt": "2026-12-27T11:00:03Z",
-        "publishedDate": "2026/12/27"
+        "id": "aEMNAYwiInE",
+        "title": "各國央行買了321噸，也沒撐住金價",
+        "channel": "金錢的邏輯",
+        "url": "https://www.youtube.com/watch?v=aEMNAYwiInE",
+        "publishedAt": "2026-12-28T12:00:22Z",
+        "publishedDate": "2026/12/28"
       }
     ],
     "ja": [
@@ -399,6 +431,24 @@ export default {
       "publishedAt": "2026-12-22T05:05:49Z",
       "publishedDate": "2026/12/22",
       "locale": "zh-CN"
+    },
+    {
+      "locale": "zh-TW",
+      "id": "zR4-_8XKvYA",
+      "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=zR4-_8XKvYA",
+      "publishedAt": "2026-12-26T00:35:44Z",
+      "publishedDate": "2026/12/26"
+    },
+    {
+      "locale": "zh-CN",
+      "id": "zR4-_8XKvYA",
+      "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=zR4-_8XKvYA",
+      "publishedAt": "2026-12-26T00:35:44Z",
+      "publishedDate": "2026/12/26"
     }
   ]
 };
