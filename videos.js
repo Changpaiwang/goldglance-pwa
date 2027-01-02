@@ -2,12 +2,12 @@ export default {
   "byLocale": {
     "zh-TW": [
       {
-        "id": "j3r1duE1HbU",
-        "title": "金價下跌投資騙局多 台中7旬夫婦險遭詐120萬｜20261228 公視午間新聞",
-        "channel": "公視新聞網",
-        "url": "https://www.youtube.com/watch?v=j3r1duE1HbU",
-        "publishedAt": "2026-12-28T07:53:59Z",
-        "publishedDate": "2026/12/28"
+        "id": "FaQb_j9mxhU",
+        "title": "黃金一錢少了6530元！爸媽說「最保值」是真的嗎？｜舊帳新算 VOL.51",
+        "channel": "舊帳新算",
+        "url": "https://www.youtube.com/watch?v=FaQb_j9mxhU",
+        "publishedAt": "2026-12-29T04:00:04Z",
+        "publishedDate": "2026/12/29"
       },
       {
         "id": "0lKSDnfudqU",
@@ -54,12 +54,12 @@ export default {
     ],
     "zh-CN": [
       {
-        "id": "j3r1duE1HbU",
-        "title": "金價下跌投資騙局多 台中7旬夫婦險遭詐120萬｜20261228 公視午間新聞",
-        "channel": "公視新聞網",
-        "url": "https://www.youtube.com/watch?v=j3r1duE1HbU",
-        "publishedAt": "2026-12-28T07:53:59Z",
-        "publishedDate": "2026/12/28"
+        "id": "FaQb_j9mxhU",
+        "title": "黃金一錢少了6530元！爸媽說「最保值」是真的嗎？｜舊帳新算 VOL.51",
+        "channel": "舊帳新算",
+        "url": "https://www.youtube.com/watch?v=FaQb_j9mxhU",
+        "publishedAt": "2026-12-29T04:00:04Z",
+        "publishedDate": "2026/12/29"
       },
       {
         "id": "0lKSDnfudqU",
@@ -320,30 +320,30 @@ export default {
       "locale": "zh-TW"
     },
     {
+      "id": "iZt_JqF6OoQ",
+      "title": "離婚、喪子、基金腰斬，查理・蒙格怎麼站起來？｜蒙格上集：人生與逆境（投資大師精選）",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=iZt_JqF6OoQ",
+      "publishedAt": "2026-12-25T10:00:07Z",
+      "publishedDate": "2026/12/25",
+      "locale": "zh-TW"
+    },
+    {
+      "id": "bMcxtA8crxo",
+      "title": "通膨飆高，黃金為何反而跌？實質利率一次講懂｜金價速覽 EP01",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=bMcxtA8crxo",
+      "publishedAt": "2026-12-16T16:15:52Z",
+      "publishedDate": "2026/12/17",
+      "locale": "zh-TW"
+    },
+    {
       "id": "a-8h8pQGwm4",
       "title": "黃金跌了一成六，達利歐還是說放 10～15%？#Shorts",
       "channel": "環球黃金投資頻道",
       "url": "https://www.youtube.com/watch?v=a-8h8pQGwm4",
       "publishedAt": "2026-12-27T00:17:47Z",
       "publishedDate": "2026/12/27",
-      "locale": "zh-TW"
-    },
-    {
-      "id": "zR4-_8XKvYA",
-      "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
-      "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=zR4-_8XKvYA",
-      "publishedAt": "2026-12-26T00:35:44Z",
-      "publishedDate": "2026/12/26",
-      "locale": "zh-TW"
-    },
-    {
-      "id": "irwR-2MF3mM",
-      "title": "29 歲離婚、31 歲喪子，查理・蒙格怎麼撐過來？ #Shorts",
-      "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=irwR-2MF3mM",
-      "publishedAt": "2026-12-25T12:00:07Z",
-      "publishedDate": "2026/12/25",
       "locale": "zh-TW"
     },
     {
@@ -365,30 +365,30 @@ export default {
       "locale": "zh-CN"
     },
     {
+      "id": "iZt_JqF6OoQ",
+      "title": "離婚、喪子、基金腰斬，查理・蒙格怎麼站起來？｜蒙格上集：人生與逆境（投資大師精選）",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=iZt_JqF6OoQ",
+      "publishedAt": "2026-12-25T10:00:07Z",
+      "publishedDate": "2026/12/25",
+      "locale": "zh-CN"
+    },
+    {
+      "id": "bMcxtA8crxo",
+      "title": "通膨飆高，黃金為何反而跌？實質利率一次講懂｜金價速覽 EP01",
+      "channel": "環球黃金投資頻道",
+      "url": "https://www.youtube.com/watch?v=bMcxtA8crxo",
+      "publishedAt": "2026-12-16T16:15:52Z",
+      "publishedDate": "2026/12/17",
+      "locale": "zh-CN"
+    },
+    {
       "id": "a-8h8pQGwm4",
       "title": "黃金跌了一成六，達利歐還是說放 10～15%？#Shorts",
       "channel": "環球黃金投資頻道",
       "url": "https://www.youtube.com/watch?v=a-8h8pQGwm4",
       "publishedAt": "2026-12-27T00:17:47Z",
       "publishedDate": "2026/12/27",
-      "locale": "zh-CN"
-    },
-    {
-      "id": "zR4-_8XKvYA",
-      "title": "黃金從近半世紀最強變 2013 年以來最差？ #Shorts",
-      "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=zR4-_8XKvYA",
-      "publishedAt": "2026-12-26T00:35:44Z",
-      "publishedDate": "2026/12/26",
-      "locale": "zh-CN"
-    },
-    {
-      "id": "irwR-2MF3mM",
-      "title": "29 歲離婚、31 歲喪子，查理・蒙格怎麼撐過來？ #Shorts",
-      "channel": "環球黃金投資頻道",
-      "url": "https://www.youtube.com/watch?v=irwR-2MF3mM",
-      "publishedAt": "2026-12-25T12:00:07Z",
-      "publishedDate": "2026/12/25",
       "locale": "zh-CN"
     },
     {
